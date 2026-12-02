@@ -141,3 +141,15 @@
   detail: 13 progressions · Jazz backing · 中文
   zh_detail: 13 组进行 · 爵士伴奏 · 中文
   url: /apps/guitar-practice/
+
+- id: geometry-and-design
+  group: arts-life-travel
+  title: Rediscovering Design Through Geometry
+  zh_title: 用几何来重新发现设计
+  category: Illustrated essay
+  zh_category: 图文随笔
+  description: Follow a bird’s wing, a gorilla’s shoulder and the handle of a kettle through four Rikyū logo studies.
+  zh_description: 从鸟翼、大猩猩的肩膀到水壶的提梁，对照四组 Rikyū 标志的构造图、成品与动画。
+  detail: 8 images · 2 animations
+  zh_detail: 8 张图片 · 2 段动画
+  url: /apps/geometry-and-design/
