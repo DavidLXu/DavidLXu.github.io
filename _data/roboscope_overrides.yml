@@ -160,3 +160,10 @@
     embodiment: [single_arm]
     data: [force, teleop, simulation, vision]
   reason: "Sections III–IV train a neural actuator model through differentiable simulation on leader-follower teleoperated single-arm OpenManipulator-X, SO-101, and offline Franka Panda data with proprioception, actuator telemetry, and F/T or payload force labels, then evaluate force-aware behavior cloning and RGB silhouette visual supervision."
+/posts/2026/10/softmimicgen-paper-notes/:
+  facets:
+    task: [deformable, manipulation]
+    method: [imitation, generative_policy, sim2real]
+    embodiment: [single_arm, bimanual, humanoid]
+    data: [vision, simulation, teleop]
+  reason: "Sections IV–V warp 1–3 source demonstrations via non-rigid registration in Isaac Lab simulation across Franka, bimanual YAM, surgical, and GR1 humanoid deformable-object tasks, train BC-RNN-GMM and Diffusion Policy, and transfer to real robots with RGB-D Point Bridge observations."
