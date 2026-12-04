@@ -167,3 +167,10 @@
     embodiment: [single_arm, bimanual, humanoid]
     data: [vision, simulation, teleop]
   reason: "Sections IV–V warp 1–3 source demonstrations via non-rigid registration in Isaac Lab simulation across Franka, bimanual YAM, surgical, and GR1 humanoid deformable-object tasks, train BC-RNN-GMM and Diffusion Policy, and transfer to real robots with RGB-D Point Bridge observations."
+/posts/2026/12/neso-paper-notes/:
+  facets:
+    task: [grasp, manipulation, long_horizon]
+    method: [rl, sim2real]
+    embodiment: [single_arm, bimanual]
+    data: [vision, force, language, simulation]
+  reason: "Sections 2–3 train multi-turn LLM robot-use agents (Neso-27B and distilled Neso-4B) via simulation-only RL on single-arm Franka LIBERO-Spatial grasping and placement tasks, then evaluate zero-shot on dual-arm ARX-X5 RoboDojo and physical dual-arm OpenArm with RGB (and optional RGB-D) views, proprioceptive EEF/gripper state, and language instructions."
