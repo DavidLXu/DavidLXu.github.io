@@ -1,0 +1,634 @@
+---
+layout: null
+title: "Liquid Glass — 实时光学液态玻璃实验室"
+permalink: /apps/liquid-glass/
+author_profile: false
+excerpt: "基于 WebGL2 实时折射、超椭圆 SDF、7 采样光谱色散与弹簧物理的 Apple Liquid Glass 交互展示。"
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="{{ page.excerpt }}">
+  <title>{{ page.title }}</title>
+  <link rel="canonical" href="{{ site.url | default: 'https://davidlxu.github.io' }}{{ page.url | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/apps/liquid-glass/style.css' | relative_url }}?v=20261206-1">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div class="brand">
+      <a class="brand-back" href="{{ '/apps/' | relative_url }}">← Apps</a>
+      <span class="brand-orb" aria-hidden="true"></span>
+      <span>Liquid Glass</span>
+    </div>
+    <nav class="mast-nav" aria-label="Showcase sections">
+      <a href="#hero">Lens</a>
+      <a href="#optics-lab">Optics Lab</a>
+      <a href="#controls">Controls</a>
+      <a href="#spatial">Spatial OS</a>
+      <a href="#dock">Dock &amp; Island</a>
+      <a href="#anatomy">Anatomy</a>
+    </nav>
+    <div class="mast-actions">
+      <button type="button" class="pill-btn" id="theme-toggle" aria-pressed="false" title="Toggle light / dark page">◐ Theme</button>
+      <a class="pill-btn" href="https://glisse.kelvinzhang.com/" target="_blank" rel="noopener">Glisse ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ====================================================================
+       01 · HERO STAGE: DRAGGABLE OPTICAL LENSES
+       ==================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="wrap">
+      <div class="hero-intro">
+        <div>
+          <p class="eyebrow">01 / REAL-TIME WEBGL2 OPTICAL ENGINE</p>
+          <h1>Liquid <span>Glass.</span></h1>
+        </div>
+        <p class="hero-sub">不是普通的 CSS 模糊。用 WebGL2 实时计算超椭圆倒角折射、7 采样光谱色散、9 点高斯 Mipmap 磨砂与双轴镜面高光——拖动下方镜片划过文字与光环，感受真正的液态光学。</p>
+      </div>
+
+      <div class="lg-stage" id="hero-stage" data-scene="ventura">
+        <div class="lg-dom hero-stage-dom">
+          <div class="lg-surface hero-lens" id="hero-lens" tabindex="0" role="img" aria-label="Draggable magnifying liquid glass lens. Drag or use arrow keys.">
+            <span class="lens-hint">DRAG · 拖动镜片</span>
+          </div>
+
+          <div class="lg-surface hero-pill" id="hero-pill" tabindex="0" role="img" aria-label="Draggable squircle glass prism.">
+            <div>
+              <strong>Squircle Prism</strong>
+              <small>e = 4.0 · 7-tap RGB</small>
+            </div>
+          </div>
+
+          <div class="lg-surface hero-toolbar" id="hero-toolbar" role="toolbar" aria-label="Hero material and backdrop controls">
+            <div class="hero-group" role="group" aria-label="Glass material">
+              <button type="button" class="glass-chip" data-hero-material="crystal" aria-pressed="true">Crystal</button>
+              <button type="button" class="glass-chip" data-hero-material="clear" aria-pressed="false">Clear</button>
+              <button type="button" class="glass-chip" data-hero-material="frosted" aria-pressed="false">Frosted</button>
+              <button type="button" class="glass-chip" data-hero-material="tinted" aria-pressed="false">Tinted</button>
+            </div>
+            <span class="hero-divider" aria-hidden="true"></span>
+            <div class="hero-group" role="group" aria-label="Backdrop scene">
+              <button type="button" class="scene-swatch swatch-ventura" data-hero-scene="ventura" aria-pressed="true" title="Ventura Silk"></button>
+              <button type="button" class="scene-swatch swatch-sonoma" data-hero-scene="sonoma" aria-pressed="false" title="Sonoma Twilight"></button>
+              <button type="button" class="scene-swatch swatch-prism" data-hero-scene="prism" aria-pressed="false" title="iPadOS Prism"></button>
+              <button type="button" class="scene-swatch swatch-aurora" data-hero-scene="aurora" aria-pressed="false" title="Live Aurora"></button>
+              <button type="button" class="scene-swatch swatch-editorial" data-hero-scene="editorial" aria-pressed="false" title="Editorial Paper"></button>
+              <label class="upload-label" title="Upload your own photo as backdrop">
+                + Photo
+                <input type="file" id="hero-upload" accept="image/*">
+              </label>
+            </div>
+            <span class="hero-divider" aria-hidden="true"></span>
+            <div class="hero-group">
+              <button type="button" class="glass-chip" id="hero-reset" title="Reset lens positions">↺ Reset</button>
+              <span class="fps-pill" id="hero-fps">60 FPS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       02 · OPTICAL PHYSICS LAB & SUPERELLIPSE STUDIO
+       ==================================================================== -->
+  <section class="showcase-section" id="optics-lab">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">02 / OPTICAL PHYSICS &amp; CORNER-SHAPE STUDIO</p>
+          <h2>把折射率、色散与超椭圆曲率，交给双手实时微调。</h2>
+        </div>
+        <p class="section-desc">左侧是球面透镜，右侧是可变曲率超椭圆玻璃卡片。将它们拖过网格、色条与“Aa 折射”字样，甚至可以把折射率调成负值体验凹透镜效果。</p>
+      </header>
+
+      <div class="lab-layout">
+        <div class="lg-stage" id="lab-stage" data-scene="editorial">
+          <div class="lg-dom lab-stage-dom">
+            <div class="lg-surface lab-lens" id="lab-lens" tabindex="0" aria-label="Spherical optical lens specimen">
+              <span class="lab-specimen-tag">Sphere Lens</span>
+            </div>
+            <div class="lg-surface lab-squircle" id="lab-squircle" tabindex="0" aria-label="Superellipse optical card specimen">
+              <span class="lab-specimen-tag">Superellipse Card</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lab-panel" aria-label="Optical parameters">
+          <div>
+            <p class="lab-block-title">Material Presets · 光学预设</p>
+            <div class="preset-grid">
+              <button type="button" class="pill-btn" data-lab-preset="appleClear" aria-pressed="false">Apple Clear</button>
+              <button type="button" class="pill-btn" data-lab-preset="thickCrystal" aria-pressed="true">Thick Crystal</button>
+              <button type="button" class="pill-btn" data-lab-preset="frostedVelvet" aria-pressed="false">Frosted Velvet</button>
+              <button type="button" class="pill-btn" data-lab-preset="prismJewel" aria-pressed="false">Prism Jewel</button>
+              <button type="button" class="pill-btn" data-lab-preset="waterDroplet" aria-pressed="false">Water Droplet</button>
+              <button type="button" class="pill-btn" data-lab-preset="concaveLens" aria-pressed="false">Concave (−)</button>
+            </div>
+          </div>
+
+          <div class="sliders-grid">
+            <label class="param-row">
+              <span class="param-head"><span>Bezel Depth · 边缘厚度</span><output id="out-depth">36px</output></span>
+              <input id="opt-depth" type="range" min="4" max="64" step="1" value="36">
+            </label>
+            <label class="param-row">
+              <span class="param-head"><span>Refraction Bend · 折射弯曲</span><output id="out-bend">34px</output></span>
+              <input id="opt-bend" type="range" min="-34" max="58" step="1" value="34">
+            </label>
+            <label class="param-row">
+              <span class="param-head"><span>Dispersion · 光谱色散</span><output id="out-split">1.00</output></span>
+              <input id="opt-split" type="range" min="0" max="2.4" step="0.05" value="1.00">
+            </label>
+            <label class="param-row">
+              <span class="param-head"><span>Optical Zoom · 透镜放大</span><output id="out-zoom">1.28×</output></span>
+              <input id="opt-zoom" type="range" min="0.78" max="1.75" step="0.02" value="1.28">
+            </label>
+            <label class="param-row">
+              <span class="param-head"><span>Frost Blur · 高斯磨砂</span><output id="out-soft">0.0</output></span>
+              <input id="opt-soft" type="range" min="0" max="4.4" step="0.1" value="0.0">
+            </label>
+            <label class="param-row">
+              <span class="param-head"><span>Corner Curve (e) · 超椭圆</span><output id="out-curve">4.0</output></span>
+              <input id="opt-curve" type="range" min="2.0" max="6.5" step="0.1" value="4.0">
+            </label>
+            <label class="param-row">
+              <span class="param-head"><span>Specular Rim · 边缘高光</span><output id="out-rim">0.80</output></span>
+              <input id="opt-rim" type="range" min="0" max="1.0" step="0.02" value="0.80">
+            </label>
+            <label class="param-row">
+              <span class="param-head"><span>Iridescence · 虹彩边缘</span><output id="out-irid">0.48</output></span>
+              <input id="opt-irid" type="range" min="0" max="1.0" step="0.02" value="0.48">
+            </label>
+          </div>
+
+          <div class="formula-bar" id="lab-curve-label">|x|^4.0 + |y|^4.0 = 1 · Apple Squircle</div>
+
+          <div class="tint-row">
+            <div>
+              <p class="lab-block-title">Glass Tint</p>
+              <div class="tint-dots">
+                <button type="button" class="tint-dot" data-lab-tint="clear" aria-pressed="true" title="Clear" style="background:linear-gradient(135deg,#fff,#cbd5e1)"></button>
+                <button type="button" class="tint-dot" data-lab-tint="ice" aria-pressed="false" title="Ice Blue" style="background:#60a5fa"></button>
+                <button type="button" class="tint-dot" data-lab-tint="amber" aria-pressed="false" title="Warm Amber" style="background:#f59e0b"></button>
+                <button type="button" class="tint-dot" data-lab-tint="rose" aria-pressed="false" title="Rose" style="background:#f43f5e"></button>
+                <button type="button" class="tint-dot" data-lab-tint="emerald" aria-pressed="false" title="Emerald" style="background:#10b981"></button>
+                <button type="button" class="tint-dot" data-lab-tint="obsidian" aria-pressed="false" title="Obsidian" style="background:#111827"></button>
+              </div>
+            </div>
+            <div>
+              <p class="lab-block-title">Target Backdrop</p>
+              <div class="preset-grid">
+                <button type="button" class="pill-btn" data-lab-scene="editorial-light" aria-pressed="true">Paper</button>
+                <button type="button" class="pill-btn" data-lab-scene="editorial-dark" aria-pressed="false">Slate</button>
+                <button type="button" class="pill-btn" data-lab-scene="ventura" aria-pressed="false">Ventura</button>
+                <button type="button" class="pill-btn" data-lab-scene="prism" aria-pressed="false">Prism</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       03 · INTERACTIVE LIQUID CONTROLS SUITE (Glisse Signature Gallery)
+       ==================================================================== -->
+  <section class="showcase-section" id="controls">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">03 / TACTILE COMPONENT SUITE · INSPIRED BY GLISSE</p>
+          <h2>按住拖动，看控件在指尖化作透明液滴。</h2>
+        </div>
+        <p class="section-desc">iOS 26 风格的 Refracting Tab Bar、按住会变透明放大镜的 Switch 与 Slider、双层玻璃折射菜单（右键画布任意处也可唤起 Context Menu）。</p>
+      </header>
+
+      <div class="preview-bar">
+        <span class="preview-bar-hint">切换组件画布背景，测试 Liquid Glass 在深浅色与强对比壁纸上的自适应表现：</span>
+        <div class="swatch-group" role="group" aria-label="Controls stage wallpaper">
+          <button type="button" class="scene-swatch swatch-sonoma" data-ctrl-scene="sonoma" aria-pressed="true" title="Sonoma"></button>
+          <button type="button" class="scene-swatch swatch-ventura" data-ctrl-scene="ventura" aria-pressed="false" title="Ventura"></button>
+          <button type="button" class="scene-swatch swatch-prism" data-ctrl-scene="prism" aria-pressed="false" title="Prism"></button>
+          <button type="button" class="scene-swatch swatch-aurora" data-ctrl-scene="aurora" aria-pressed="false" title="Aurora"></button>
+          <button type="button" class="scene-swatch swatch-editorial" data-ctrl-scene="editorial" aria-pressed="false" title="Light Surface"></button>
+        </div>
+      </div>
+
+      <div class="lg-stage" id="controls-stage" data-scene="sonoma">
+        <div class="lg-dom">
+          <div class="controls-grid">
+            <!-- Card A: Refracting Tab Bar & Segmented Control -->
+            <div class="lg-surface lg-ctrl-card">
+              <div class="ctrl-card-head">
+                <h3>Refracting Tab Bar</h3>
+                <span id="lg-tab-status">Explore · 按住左右拖拽</span>
+              </div>
+              <div class="lg-surface lg-tab-bar" id="lg-tab-bar" role="tablist" aria-label="Liquid Glass Tab Bar">
+                <div class="lg-surface lg-tab-lens" id="lg-tab-lens" aria-hidden="true"></div>
+                <button type="button" class="lg-tab-item" role="tab" aria-selected="true" data-tab-label="Explore · 探索光学">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                  <span>Explore</span>
+                </button>
+                <button type="button" class="lg-tab-item" role="tab" aria-selected="false" data-tab-label="Spatial · 空间图层">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                  <span>Spatial</span>
+                </button>
+                <button type="button" class="lg-tab-item" role="tab" aria-selected="false" data-tab-label="Optics · 折射色散">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9z"/></svg>
+                  <span>Optics</span>
+                </button>
+                <button type="button" class="lg-tab-item" role="tab" aria-selected="false" data-tab-label="Library · 组件收藏">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+                  <span>Library</span>
+                </button>
+              </div>
+
+              <div class="ctrl-card-head" style="margin-top:6px;">
+                <h3>Segmented Control</h3>
+                <span>Spring Glide</span>
+              </div>
+              <div class="lg-surface lg-segmented" id="lg-segmented" role="group" aria-label="Time range">
+                <div class="lg-surface lg-seg-pill" id="lg-seg-pill" aria-hidden="true"></div>
+                <button type="button" aria-pressed="true">Day</button>
+                <button type="button" aria-pressed="false">Week</button>
+                <button type="button" aria-pressed="false">Month</button>
+                <button type="button" aria-pressed="false">Year</button>
+              </div>
+            </div>
+
+            <!-- Card B: Liquid Droplet Switches -->
+            <div class="lg-surface lg-ctrl-card">
+              <div class="ctrl-card-head">
+                <h3>Liquid Droplet Switches</h3>
+                <span>按住观察液滴透明化</span>
+              </div>
+              <div class="switch-list">
+                <div class="switch-row">
+                  <span>Snell Edge Refraction</span>
+                  <button type="button" class="lg-switch" role="switch" aria-checked="true" aria-label="Snell Edge Refraction">
+                    <span class="lg-surface lg-switch-thumb"></span>
+                  </button>
+                </div>
+                <div class="switch-row">
+                  <span>Chromatic Prism Split</span>
+                  <button type="button" class="lg-switch" role="switch" aria-checked="true" aria-label="Chromatic Prism Split">
+                    <span class="lg-surface lg-switch-thumb"></span>
+                  </button>
+                </div>
+                <div class="switch-row">
+                  <span>Pointer Specular Tracking</span>
+                  <button type="button" class="lg-switch" role="switch" aria-checked="false" aria-label="Pointer Specular Tracking">
+                    <span class="lg-surface lg-switch-thumb"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card C: Elastic Glass Sliders -->
+            <div class="lg-surface lg-ctrl-card">
+              <div class="ctrl-card-head">
+                <h3>Elastic Glass Sliders</h3>
+                <span>拖动时胶囊液态伸展</span>
+              </div>
+              <div class="slider-stack">
+                <div>
+                  <div class="slider-label-row"><span>Luminance Gain</span><output id="ctrl-out-1">68%</output></div>
+                  <div class="lg-slider" data-value="68" data-output="ctrl-out-1" role="slider" aria-label="Luminance Gain">
+                    <div class="lg-slider-track"><div class="lg-slider-fill"></div></div>
+                    <div class="lg-surface lg-slider-thumb"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="slider-label-row"><span>Refractive Exposure</span><output id="ctrl-out-2">42%</output></div>
+                  <div class="lg-slider" data-value="42" data-output="ctrl-out-2" role="slider" aria-label="Refractive Exposure">
+                    <div class="lg-slider-track"><div class="lg-slider-fill"></div></div>
+                    <div class="lg-surface lg-slider-thumb"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card D: Glass Buttons & Floating Popover Menu -->
+            <div class="lg-surface lg-ctrl-card">
+              <div class="ctrl-card-head">
+                <h3>Buttons &amp; Floating Menu</h3>
+                <span>点击菜单 / 右键画布</span>
+              </div>
+              <div class="btn-showcase">
+                <button type="button" class="lg-surface lg-btn" data-variant="clear">Glass Button</button>
+                <button type="button" class="lg-surface lg-btn" data-variant="accent">Accent Tint</button>
+                <button type="button" class="lg-surface lg-btn" data-variant="clear" id="lg-menu-trigger">Menu ▾</button>
+                <button type="button" class="lg-surface lg-btn lg-btn--icon" data-variant="icon" aria-label="Like">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button type="button" class="lg-surface lg-btn lg-btn--icon" data-variant="icon" aria-label="Share">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+                <button type="button" class="lg-surface lg-btn" data-variant="destructive">Delete</button>
+                <button type="button" class="lg-surface lg-btn" data-variant="clear"><span class="spinner-ring" aria-hidden="true"></span>Syncing</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 1 Floating Liquid Glass Menu -->
+          <div class="lg-surface lg-context-menu" id="lg-context-menu" role="menu" aria-label="Liquid Glass Actions">
+            <button type="button" role="menuitem" data-action="New Glass Surface"><span>New Glass Surface</span><kbd>⌘N</kbd></button>
+            <button type="button" role="menuitem" data-action="Inspect Refraction"><span>Inspect Refraction</span><kbd>⌘I</kbd></button>
+            <button type="button" role="menuitem" data-action="Copy Shader Params"><span>Copy Shader Params</span><kbd>⌘C</kbd></button>
+            <div class="lg-menu-sep"></div>
+            <button type="button" role="menuitem" class="lg-menu-danger" data-action="Reset Material"><span>Reset Material</span><kbd>⌫</kbd></button>
+          </div>
+          <div class="menu-toast" id="lg-menu-toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       04 · SPATIAL MEDIA & CONTROL CENTER
+       ==================================================================== -->
+  <section class="showcase-section" id="spatial">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">04 / SPATIAL DESKTOP &amp; LIVE SPECTRUM REFRACTION</p>
+          <h2>当流体声波在玻璃背后跳动。</h2>
+        </div>
+        <p class="section-desc">实时音频频谱直接渲染在玻璃卡片后方，每一次脉冲都在卡片倒角处发生光学弯曲；右侧是可上下拖动的控制中心胶囊滑块，以及支持双层玻璃叠加折射的浮层 Sheet。</p>
+      </header>
+
+      <div class="lg-stage" id="spatial-stage" data-scene="prism">
+        <div class="lg-dom">
+          <div class="spatial-grid">
+            <!-- Left: Glass Sidebar Window -->
+            <div class="lg-surface sp-glass-panel">
+              <div class="sp-sidebar-head">
+                <div class="sp-window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span style="font-family:var(--font-mono);font-size:11px;opacity:.7;">SPATIAL STUDIO</span>
+              </div>
+              <div class="sp-search">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Search tracks &amp; optics…</span>
+              </div>
+              <div class="sp-list" role="listbox" aria-label="Playlist">
+                <button type="button" class="sp-note-item is-active">
+                  <strong>Glasshouse Reverie</strong>
+                  <small>Solstice Ensemble · 4:12 · Cyan / Violet Spectrum</small>
+                </button>
+                <button type="button" class="sp-note-item">
+                  <strong>Chromatic Horizon</strong>
+                  <small>K. Takahashi · 3:48 · Emerald / Aqua Spectrum</small>
+                </button>
+                <button type="button" class="sp-note-item">
+                  <strong>Ventura Nocturne</strong>
+                  <small>Pacific Optics · 5:04 · Amber / Rose Spectrum</small>
+                </button>
+              </div>
+              <div style="margin-top:auto;">
+                <button type="button" class="pill-btn" id="sp-open-sheet" style="width:100%;justify-content:center;padding:11px 16px;background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.28);color:#fff;">
+                  Open Layer-2 Glass Sheet ↗
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Now Playing + Control Center -->
+            <div class="spatial-right">
+              <div class="lg-surface sp-glass-panel">
+                <div class="sp-player-top">
+                  <div class="sp-album-art" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  </div>
+                  <div class="sp-player-meta">
+                    <h3 id="sp-track-title">Glasshouse Reverie</h3>
+                    <p id="sp-track-artist">Solstice Ensemble</p>
+                  </div>
+                </div>
+                <div class="sp-progress" id="sp-progress" role="progressbar" aria-label="Track progress">
+                  <div class="sp-progress-fill" id="sp-progress-fill"></div>
+                </div>
+                <div class="sp-transport">
+                  <button type="button" id="sp-prev" aria-label="Previous track">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2" height="16"/></svg>
+                  </button>
+                  <button type="button" id="sp-play" aria-pressed="true" aria-label="Play or pause">
+                    <svg class="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                  </button>
+                  <button type="button" id="sp-next" aria-label="Next track">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="2" height="16"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sp-cc-row">
+                <div class="sp-tiles">
+                  <button type="button" class="lg-surface sp-tile" data-active-tint="blue" aria-pressed="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                    <div><strong>Wi-Fi</strong><small>Studio 6E</small></div>
+                  </button>
+                  <button type="button" class="lg-surface sp-tile" data-active-tint="emerald" aria-pressed="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+                    <div><strong>AirDrop</strong><small>Contacts</small></div>
+                  </button>
+                  <button type="button" class="lg-surface sp-tile" data-active-tint="purple" aria-pressed="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <div><strong>Focus</strong><small>Deep Work</small></div>
+                  </button>
+                  <button type="button" class="lg-surface sp-tile" data-active-tint="amber" aria-pressed="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
+                    <div><strong>Warmth</strong><small>True Tone</small></div>
+                  </button>
+                </div>
+
+                <div class="lg-surface sp-capsule" data-value="78" role="slider" aria-label="Display brightness">
+                  <div class="sp-capsule-fill"></div>
+                  <span class="sp-capsule-pct">78%</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </div>
+
+                <div class="lg-surface sp-capsule" data-value="62" role="slider" aria-label="Audio volume">
+                  <div class="sp-capsule-fill"></div>
+                  <span class="sp-capsule-pct">62%</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 1 Glass-over-Glass Modal Sheet -->
+          <div class="sp-sheet-backdrop" id="sp-sheet-backdrop"></div>
+          <div class="lg-surface sp-sheet" id="sp-sheet" role="dialog" aria-modal="true" aria-labelledby="sp-sheet-title">
+            <p class="eyebrow" style="margin-bottom:6px;">LAYER 1 · GLASS-OVER-GLASS FBO</p>
+            <h3 id="sp-sheet-title">双层液态玻璃实时叠加折射</h3>
+            <p>这张浮层 Sheet 渲染在第二层 Mipmap FBO 上——它不仅折射背后的极光与音频频谱，还把下方已经渲染好的所有 Layer-0 玻璃面板一并收入折射场中。</p>
+            <div style="display:flex;justify-content:flex-end;gap:10px;">
+              <button type="button" class="pill-btn" id="sp-close-sheet" style="background:#fff;color:#0b0f19;border-color:#fff;">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       05 · MAGNETIC LIQUID GLASS DOCK & MORPHING DYNAMIC ISLAND
+       ==================================================================== -->
+  <section class="showcase-section" id="dock">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">05 / MORPHING ISLAND &amp; MAGNETIC DOCK</p>
+          <h2>灵动形变与磁吸放大的液态底座。</h2>
+        </div>
+        <p class="section-desc">上方点击切换灵动岛的四种形态，观察超椭圆容器平滑拉伸与光学边缘高光重组；下方滑过 Dock 图标，感受抛物线磁吸放大与自适应延展的玻璃底座。</p>
+      </header>
+
+      <div class="lg-stage" id="dock-stage" data-scene="aurora">
+        <div class="lg-dom dock-stage-dom">
+          <div class="island-zone">
+            <div class="lg-surface lg-island" id="lg-island" data-mode="compact">
+              <div class="island-view" data-island-view="compact">
+                <span style="display:inline-flex;align-items:center;gap:8px;font-weight:600;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;"></span>
+                  Liquid Island
+                </span>
+                <span style="font-family:var(--font-mono);font-size:11px;opacity:.7;">120Hz</span>
+              </div>
+
+              <div class="island-view" data-island-view="music" hidden>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#818cf8,#f472b6);display:block;flex-shrink:0;"></span>
+                  <div>
+                    <strong style="display:block;font-size:14px;">Glasshouse Reverie</strong>
+                    <small style="opacity:.7;">Spatial Audio · Lossless</small>
+                  </div>
+                </div>
+                <div class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="island-view" data-island-view="timer" hidden>
+                <span style="display:inline-flex;align-items:center;gap:8px;color:#fbbf24;font-weight:600;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+                  Focus Timer
+                </span>
+                <span style="font-family:var(--font-mono);font-size:20px;font-weight:700;letter-spacing:0.02em;color:#fbbf24;">04:18</span>
+              </div>
+
+              <div class="island-view" data-island-view="airdrop" hidden>
+                <div>
+                  <strong style="display:block;font-size:14px;">AirDrop · Studio Mac</strong>
+                  <small style="opacity:.72;">Receiving optics-shader.glsl · 78%</small>
+                </div>
+                <span style="width:36px;height:36px;border-radius:50%;border:3px solid rgba(255,255,255,0.2);border-top-color:#38bdf8;border-right-color:#38bdf8;display:block;flex-shrink:0;"></span>
+              </div>
+            </div>
+
+            <div class="island-switcher" role="group" aria-label="Dynamic Island states">
+              <button type="button" class="glass-chip" data-island-mode="compact" aria-pressed="true">Compact</button>
+              <button type="button" class="glass-chip" data-island-mode="music" aria-pressed="false">Now Playing</button>
+              <button type="button" class="glass-chip" data-island-mode="timer" aria-pressed="false">Timer</button>
+              <button type="button" class="glass-chip" data-island-mode="airdrop" aria-pressed="false">AirDrop</button>
+            </div>
+          </div>
+
+          <div class="dock-wrap">
+            <div class="lg-surface lg-dock" id="lg-dock" role="toolbar" aria-label="Magnetic Liquid Glass Dock">
+              <button type="button" class="lg-dock-item has-dot" aria-label="Finder" style="background:linear-gradient(160deg,#38bdf8,#2563eb);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 9h.01M15 9h.01M8 14c1.5 2 6.5 2 8 0"/></svg>
+              </button>
+              <button type="button" class="lg-dock-item has-dot" aria-label="Optics" style="background:linear-gradient(160deg,#a78bfa,#6d28d9);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button type="button" class="lg-dock-item" aria-label="Music" style="background:linear-gradient(160deg,#fb7185,#e11d48);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </button>
+              <button type="button" class="lg-dock-item" aria-label="Photos" style="background:linear-gradient(160deg,#fbbf24,#f97316);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+              </button>
+              <button type="button" class="lg-dock-item has-dot" aria-label="Safari" style="background:linear-gradient(160deg,#22d3ee,#0284c7);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>
+              </button>
+              <button type="button" class="lg-dock-item" aria-label="Terminal" style="background:linear-gradient(160deg,#334155,#0f172a);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </button>
+              <button type="button" class="lg-dock-item" aria-label="Notes" style="background:linear-gradient(160deg,#34d399,#059669);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </button>
+              <button type="button" class="lg-dock-item" aria-label="Settings" style="background:linear-gradient(160deg,#94a3b8,#475569);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </button>
+            </div>
+            <span class="dock-tip">SWEEP POINTER ACROSS DOCK · CLICK ANY ICON TO BOUNCE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       06 · ANATOMY OF LIQUID GLASS (CSS vs WebGL2 Live Pass Breakdown)
+       ==================================================================== -->
+  <section class="showcase-section" id="anatomy">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">06 / ANATOMY OF OPTICAL LIQUID GLASS</p>
+          <h2>为什么它看起来不像普通的毛玻璃？</h2>
+        </div>
+        <p class="section-desc">同一份动态背景，左边是传统 CSS <code>backdrop-filter: blur()</code>，右边是实时 WebGL2 光学着色器。逐一勾选下方光学管线层，亲眼拆解 Liquid Glass 的每一层秘密。</p>
+      </header>
+
+      <div class="lg-stage" id="anatomy-stage" data-scene="ventura">
+        <div class="lg-dom anatomy-grid">
+          <div class="anatomy-col">
+            <div class="anatomy-card anatomy-card--css" id="anatomy-fake">
+              <span class="anatomy-badge">Standard CSS</span>
+              <div>
+                <h3>backdrop-filter: blur(14px)</h3>
+                <p>均匀平面模糊 · 无边缘折射 · 无色散 · 静态描边</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="anatomy-col">
+            <div class="lg-surface anatomy-card" id="anatomy-real">
+              <span class="anatomy-badge">WebGL2 Optical Shader</span>
+              <div>
+                <h3>Liquid Glass Material</h3>
+                <p>超椭圆倒角折射 · 7 采样色散 · 9 点高斯 · 动态镜面高光</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="anatomy-toggles" role="group" aria-label="Toggle optical shader layers">
+        <label class="layer-toggle"><input type="checkbox" id="an-frost" checked> 01 · Gaussian Mipmap Frost (高斯磨砂)</label>
+        <label class="layer-toggle"><input type="checkbox" id="an-refract" checked> 02 · Dome Bezel Refraction (倒角折射与放大)</label>
+        <label class="layer-toggle"><input type="checkbox" id="an-dispersion" checked> 03 · 7-Tap Spectral Dispersion (7 采样色散)</label>
+        <label class="layer-toggle"><input type="checkbox" id="an-rim" checked> 04 · Dual-Axis Specular Rim (双轴镜面高光)</label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="wrap footer-inner">
+    <span>LIQUID GLASS LAB · WebGL2 Optical Study · Inspired by <a href="https://glisse.kelvinzhang.com/" target="_blank" rel="noopener">Glisse by Kelvin Zhang</a></span>
+    <a href="{{ '/apps/' | relative_url }}">← 返回 Apps</a>
+  </div>
+</footer>
+
+<script src="{{ '/assets/apps/liquid-glass/engine.js' | relative_url }}?v=20261206-1" defer></script>
+<script src="{{ '/assets/apps/liquid-glass/app.js' | relative_url }}?v=20261206-1" defer></script>
+</body>
+</html>

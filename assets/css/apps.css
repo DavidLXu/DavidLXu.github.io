@@ -71,3 +71,4 @@
 @media (prefers-reduced-motion: reduce) { .apps-hub .app-card { transition: none; } .apps-hub .app-card:hover { transform: none; } }
 
 .app-preview--guitar-practice { background: #f8f6f1; }
+.app-preview--liquid-glass { background: #0b1838; }
