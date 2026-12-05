@@ -174,3 +174,10 @@
     embodiment: [single_arm, bimanual]
     data: [vision, force, language, simulation]
   reason: "Sections 2–3 train multi-turn LLM robot-use agents (Neso-27B and distilled Neso-4B) via simulation-only RL on single-arm Franka LIBERO-Spatial grasping and placement tasks, then evaluate zero-shot on dual-arm ARX-X5 RoboDojo and physical dual-arm OpenArm with RGB (and optional RGB-D) views, proprioceptive EEF/gripper state, and language instructions."
+/posts/2026/12/uhas-paper-notes/:
+  facets:
+    task: [in_hand]
+    method: [rl, sim2real]
+    embodiment: [dexterous_hand]
+    data: [simulation, force, vision]
+  reason: "Sections 3–4 and Appendices B–D train PPO in Isaac Lab simulation for fixed-wrist in-hand cube reorientation across Allegro, LEAP, Shadow, and MANO hands using sphere-normalized finger proprioception (force facet) and deploy on physical LEAP and Allegro hands with RealSense AprilTag cube pose tracking."
