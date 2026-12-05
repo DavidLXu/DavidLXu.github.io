@@ -14,7 +14,7 @@ excerpt: "基于 WebGL2 实时折射、超椭圆 SDF、7 采样光谱色散与�
   <meta name="description" content="{{ page.excerpt }}">
   <title>{{ page.title }}</title>
   <link rel="canonical" href="{{ site.url | default: 'https://davidlxu.github.io' }}{{ page.url | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/apps/liquid-glass/style.css' | relative_url }}?v=20261206-1">
+  <link rel="stylesheet" href="{{ '/assets/apps/liquid-glass/style.css' | relative_url }}?v=20261206-2">
 </head>
 <body>
 
@@ -54,7 +54,7 @@ excerpt: "基于 WebGL2 实时折射、超椭圆 SDF、7 采样光谱色散与�
         <p class="hero-sub">不是普通的 CSS 模糊。用 WebGL2 实时计算超椭圆倒角折射、7 采样光谱色散、9 点高斯 Mipmap 磨砂与双轴镜面高光——拖动下方镜片划过文字与光环，感受真正的液态光学。</p>
       </div>
 
-      <div class="lg-stage" id="hero-stage" data-scene="ventura">
+      <div class="lg-stage is-light-scene" id="hero-stage" data-scene="editorial">
         <div class="lg-dom hero-stage-dom">
           <div class="lg-surface hero-lens" id="hero-lens" tabindex="0" role="img" aria-label="Draggable magnifying liquid glass lens. Drag or use arrow keys.">
             <span class="lens-hint">DRAG · 拖动镜片</span>
@@ -76,11 +76,11 @@ excerpt: "基于 WebGL2 实时折射、超椭圆 SDF、7 采样光谱色散与�
             </div>
             <span class="hero-divider" aria-hidden="true"></span>
             <div class="hero-group" role="group" aria-label="Backdrop scene">
-              <button type="button" class="scene-swatch swatch-ventura" data-hero-scene="ventura" aria-pressed="true" title="Ventura Silk"></button>
+              <button type="button" class="scene-swatch swatch-editorial" data-hero-scene="editorial" aria-pressed="true" title="Editorial Paper"></button>
+              <button type="button" class="scene-swatch swatch-ventura" data-hero-scene="ventura" aria-pressed="false" title="Ventura Silk"></button>
               <button type="button" class="scene-swatch swatch-sonoma" data-hero-scene="sonoma" aria-pressed="false" title="Sonoma Twilight"></button>
               <button type="button" class="scene-swatch swatch-prism" data-hero-scene="prism" aria-pressed="false" title="iPadOS Prism"></button>
               <button type="button" class="scene-swatch swatch-aurora" data-hero-scene="aurora" aria-pressed="false" title="Live Aurora"></button>
-              <button type="button" class="scene-swatch swatch-editorial" data-hero-scene="editorial" aria-pressed="false" title="Editorial Paper"></button>
               <label class="upload-label" title="Upload your own photo as backdrop">
                 + Photo
                 <input type="file" id="hero-upload" accept="image/*">
@@ -628,7 +628,7 @@ excerpt: "基于 WebGL2 实时折射、超椭圆 SDF、7 采样光谱色散与�
   </div>
 </footer>
 
-<script src="{{ '/assets/apps/liquid-glass/engine.js' | relative_url }}?v=20261206-1" defer></script>
-<script src="{{ '/assets/apps/liquid-glass/app.js' | relative_url }}?v=20261206-1" defer></script>
+<script src="{{ '/assets/apps/liquid-glass/engine.js' | relative_url }}?v=20261206-2" defer></script>
+<script src="{{ '/assets/apps/liquid-glass/app.js' | relative_url }}?v=20261206-2" defer></script>
 </body>
 </html>

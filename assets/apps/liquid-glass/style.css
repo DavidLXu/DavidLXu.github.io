@@ -430,6 +430,49 @@ button { font: inherit; color: inherit; }
   background: rgba(0, 0, 0, 0.26);
 }
 
+/* Crisp contrast when Hero is on light Editorial Paper */
+#hero-stage.is-light-scene .hero-lens,
+#hero-stage.is-light-scene .hero-pill {
+  color: rgba(15, 20, 32, 0.88);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+}
+#hero-stage.is-light-scene .hero-toolbar {
+  color: rgba(15, 20, 32, 0.88);
+}
+#hero-stage.is-light-scene .hero-divider {
+  background: rgba(15, 20, 32, 0.16);
+}
+#hero-stage.is-light-scene .glass-chip {
+  color: rgba(15, 20, 32, 0.70);
+}
+#hero-stage.is-light-scene .glass-chip:hover {
+  background: rgba(15, 20, 32, 0.08);
+  color: rgba(15, 20, 32, 0.96);
+}
+#hero-stage.is-light-scene .glass-chip[aria-pressed="true"] {
+  background: rgba(15, 20, 32, 0.12);
+  color: rgba(15, 20, 32, 0.96);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+#hero-stage.is-light-scene .scene-swatch {
+  border-color: rgba(15, 20, 32, 0.22);
+}
+#hero-stage.is-light-scene .scene-swatch[aria-pressed="true"] {
+  border-color: rgba(15, 20, 32, 0.88);
+  box-shadow: 0 0 0 2px rgba(15, 20, 32, 0.14);
+}
+#hero-stage.is-light-scene .upload-label {
+  background: rgba(15, 20, 32, 0.08);
+  color: rgba(15, 20, 32, 0.86);
+}
+#hero-stage.is-light-scene .upload-label:hover {
+  background: rgba(15, 20, 32, 0.14);
+}
+#hero-stage.is-light-scene .fps-pill {
+  background: rgba(15, 20, 32, 0.10);
+  color: rgba(15, 20, 32, 0.82);
+}
+
 /* ---------- Section 02: Optical Physics Lab ---------- */
 .lab-layout {
   display: grid;

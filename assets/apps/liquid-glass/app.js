@@ -299,8 +299,8 @@
 
     const fpsEl = document.getElementById('hero-fps');
     const stage = new Stage(stageEl, {
-      scene: 'ventura',
-      dark: true,
+      scene: 'editorial',
+      dark: false,
       overlayPainter: paintHeroOverlay,
       onFps: (fps) => { if (fpsEl) fpsEl.textContent = `${fps} FPS`; },
     });
@@ -317,8 +317,8 @@
       bend: 18,
       split: 0.42,
       soft: 1.5,
-      tint: [0.08, 0.1, 0.16, 0.22],
-      shadow: [14, 28, 0.32],
+      tint: [1, 1, 1, 0.36],
+      shadow: [14, 28, 0.22],
     });
 
     const lensSurf = stage.register(lensEl, {
@@ -333,7 +333,7 @@
       soft: 0.0,
       iridescence: 0.65,
       light: [1.8, 0.86, 19],
-      shadow: [18, 30, 0.34],
+      shadow: [18, 30, 0.30],
     });
 
     const pillSurf = stage.register(pillEl, {
@@ -344,11 +344,11 @@
       bend: 28,
       split: 0.85,
       zoom: 1.15,
-      soft: 0.25,
-      tint: [0.06, 0.09, 0.16, 0.22],
+      soft: 0.20,
+      tint: [1, 1, 1, 0.14],
       iridescence: 0.50,
       light: [1.6, 0.82, 15],
-      shadow: [14, 24, 0.30],
+      shadow: [14, 24, 0.26],
     });
 
     const heroLensDrag = makeDraggable(lensEl, stageEl, lensSurf, {
@@ -395,13 +395,20 @@
 
     // Scene swatches on Hero bar
     const sceneBtns = stageEl.querySelectorAll('[data-hero-scene]');
+    function applyHeroSceneChrome(isLight) {
+      stageEl.classList.toggle('is-light-scene', isLight);
+      barSurf.tint = isLight ? [1, 1, 1, 0.36] : [0.08, 0.1, 0.16, 0.22];
+      barSurf.shadow[2] = isLight ? 0.22 : 0.32;
+    }
+
     sceneBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const sc = btn.dataset.heroScene;
         sceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         stage.setScene(sc);
-        if (sc === 'editorial') stage.setDark(false);
-        else stage.setDark(true);
+        const isLight = sc === 'editorial';
+        stage.setDark(!isLight);
+        applyHeroSceneChrome(isLight);
       });
     });
 
@@ -416,6 +423,7 @@
         img.onload = () => {
           stage.setCustomImage(img);
           sceneBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          applyHeroSceneChrome(false);
           URL.revokeObjectURL(url);
         };
         img.src = url;
