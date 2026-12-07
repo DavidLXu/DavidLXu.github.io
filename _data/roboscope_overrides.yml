@@ -181,3 +181,10 @@
     embodiment: [dexterous_hand]
     data: [simulation, force, vision]
   reason: "Sections 3–4 and Appendices B–D train PPO in Isaac Lab simulation for fixed-wrist in-hand cube reorientation across Allegro, LEAP, Shadow, and MANO hands using sphere-normalized finger proprioception (force facet) and deploy on physical LEAP and Allegro hands with RealSense AprilTag cube pose tracking."
+/posts/2026/12/flashrobo-paper-notes/:
+  facets:
+    task: [manipulation]
+    method: [rl]
+    embodiment: [single_arm, bimanual]
+    data: [vision, force, language, simulation]
+  reason: "Sections 2–5 post-train a VLM robot policy (FlashRobo-27B from Qwen3.8-27B-PEAR) with length-aware GRPO in simulation and accelerate serving via rollout-trained DFlash2 speculative decoding and NVFP4 MegaKernel-TP2, evaluating closed-loop language-guided manipulation with camera RGB frames and arm proprioception on single-arm Franka (LIBERO, LIBERO-Pro, zero-shot RoboLab-120) and dual-arm ARX X5 (RoboDojo)."
