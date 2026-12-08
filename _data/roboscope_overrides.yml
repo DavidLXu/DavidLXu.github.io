@@ -195,3 +195,10 @@
     embodiment: [bimanual, single_arm]
     data: [vision, force, simulation]
   reason: "Sections III–IV and Appendices A–B compile ~50 demonstrations per task into non-neural Python visuomotor programs structured around a TAMP-inspired Perceive–Plan–Move loop, evaluated on 16 real-world tasks (precision insertion/assembly, deformable cloth/cord manipulation, long-horizon memory tasks) across dual-arm ALOHA/YAM and single-arm xArm7 plus all 50 bimanual RoboTwin 2.0 simulation tasks using RGB camera observations and measured robot end-effector/gripper state proprioception."
+/posts/2026/12/fast-rua-paper-notes/:
+  facets:
+    task: [manipulation, long_horizon]
+    method: [imitation, rl, planning, sim2real]
+    embodiment: [single_arm, bimanual, mobile]
+    data: [vision, force, language, simulation]
+  reason: "Sections 3–4 post-train Qwen3.8-27B via concise-reasoning SFT on 2,793 GPT-6 Astra trajectories across bimanual RoboDojo/RoboTwin 2.0, single-arm LIBERO-PRO, and mobile-arm RoboCasa (co-trained with VQA) followed by online GRPO RL on single-arm LIBERO inside a persistent Python 3D perception-and-control harness, transferring zero-shot to single-arm RoboLab-120 and a real Franka Research 3 on manipulation and long-horizon tasks using RGB/RGB-D views, arm/gripper state proprioception, and language instructions."
