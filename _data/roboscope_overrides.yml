@@ -202,3 +202,10 @@
     embodiment: [single_arm, bimanual, mobile]
     data: [vision, force, language, simulation]
   reason: "Sections 3–4 post-train Qwen3.8-27B via concise-reasoning SFT on 2,793 GPT-6 Astra trajectories across bimanual RoboDojo/RoboTwin 2.0, single-arm LIBERO-PRO, and mobile-arm RoboCasa (co-trained with VQA) followed by online GRPO RL on single-arm LIBERO inside a persistent Python 3D perception-and-control harness, transferring zero-shot to single-arm RoboLab-120 and a real Franka Research 3 on manipulation and long-horizon tasks using RGB/RGB-D views, arm/gripper state proprioception, and language instructions."
+/posts/2026/12/agentmimic-paper-notes/:
+  facets:
+    task: [locomotion]
+    method: [retargeting, sim2real]
+    embodiment: [humanoid]
+    data: [simulation, force]
+  reason: "Sections III–VI transfer pretrained humanoid whole-body motion-tracking controllers (SONIC, SuperMimic) from Unitree G1 to Unitree H2, Unitree R1, and Booster T1 via agentic weight editing and closed-form kinematic mapping in MuJoCo simulation without gradient-based target training, using proprioceptive joint/base state history (force facet) and domain-randomized sim-to-real deployment on a physical Unitree H2."
