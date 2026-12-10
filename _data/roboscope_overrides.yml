@@ -216,3 +216,10 @@
     embodiment: [humanoid]
     data: [simulation, force]
   reason: "Sections III–V: PPO-trained Unitree G1 policies covering IMU-free bipedal walking plus football trapping, skateboard mounting, and suitcase handle lifting, using joint-encoder proprioception with commanded-target residuals as the contact-sensing channel (force facet per the poise-in-hand precedent; no tactile or vision hardware), asymmetric actor-critic trained in Isaac Sim with domain randomization and deployed qualitatively on the real robot."
+/posts/2026/12/canonmimic-paper-notes/:
+  facets:
+    task: [locomotion]
+    method: [rl, world_model, retargeting]
+    embodiment: [humanoid]
+    data: [simulation, force]
+  reason: "Sections III–V train a single morphology-conditioned humanoid whole-body motion tracker via model-based RL with a differentiable world model across 15 template humanoids and 285 procedurally generated bodies in simulation using online GPU IK retargeting of BONES-SEED clips and canonicalized pelvis-IMU plus joint proprioceptive histories (force facet; simulation-only evaluation on 16 unseen humanoids)."
