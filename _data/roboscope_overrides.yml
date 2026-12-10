@@ -209,3 +209,10 @@
     embodiment: [humanoid]
     data: [simulation, force]
   reason: "Sections III–VI transfer pretrained humanoid whole-body motion-tracking controllers (SONIC, SuperMimic) from Unitree G1 to Unitree H2, Unitree R1, and Booster T1 via agentic weight editing and closed-form kinematic mapping in MuJoCo simulation without gradient-based target training, using proprioceptive joint/base state history (force facet) and domain-randomized sim-to-real deployment on a physical Unitree H2."
+/posts/2026/12/blind-dexterity-paper-notes/:
+  facets:
+    task: [locomotion, manipulation]
+    method: [rl, sim2real]
+    embodiment: [humanoid]
+    data: [simulation, force]
+  reason: "Sections III–V: PPO-trained Unitree G1 policies covering IMU-free bipedal walking plus football trapping, skateboard mounting, and suitcase handle lifting, using joint-encoder proprioception with commanded-target residuals as the contact-sensing channel (force facet per the poise-in-hand precedent; no tactile or vision hardware), asymmetric actor-critic trained in Isaac Sim with domain randomization and deployed qualitatively on the real robot."
