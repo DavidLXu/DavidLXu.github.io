@@ -165,3 +165,51 @@
   detail: 8 images · 2 animations
   zh_detail: 8 张图片 · 2 段动画
   url: /apps/geometry-and-design/
+
+- id: tinynedo-rl-fold
+  group: research-tools
+  title: Tiny-NeDO · RL Cloth Fold
+  zh_title: Tiny-NeDO · 强化学习折布
+  category: Neural physics sandbox
+  zh_category: 神经物理仿真沙盒
+  description: Watch a PPO policy fold cloth with twin robotic grippers, solved live on GPU by a 26.8 KB neural deformable optimizer running a 3-level multigrid V-cycle at 60 FPS in WebGPU.
+  zh_description: 观看 PPO 策略用双机械爪实时折叠布料：由一个 26.8 KB 的神经可变形优化器（Tiny-NeDO，三层多重网格 V-cycle）在 WebGPU 上以 60 FPS 求解。
+  detail: PPO policy · WebGPU · 60 FPS
+  zh_detail: PPO 策略 · WebGPU · 60 FPS
+  url: https://wrong-nebula.github.io/tinyNeDO/?scene=rl_fold
+
+- id: tinynedo-hair-rods
+  group: research-tools
+  title: Tiny-NeDO · Elastic Hair & Rods
+  zh_title: Tiny-NeDO · 弹性发丝与杆
+  category: Neural physics sandbox
+  zh_category: 神经物理仿真沙盒
+  description: 96 tapered Cosserat elastic rods drape over a spinning head and flow in the wind, simulated fully on GPU alongside cloth self-contact with PCF soft shadows.
+  zh_description: 96 根渐细的 Cosserat 弹性发丝披在旋转的头模上随风飘动，与布料自接触一起在 GPU 上全量仿真，并带有 PCF 软阴影。
+  detail: Cosserat rods · 96 strands · WebGPU
+  zh_detail: Cosserat 杆 · 96 束 · WebGPU
+  url: https://wrong-nebula.github.io/tinyNeDO/?scene=hair_rods
+
+- id: tinynedo-tear
+  group: research-tools
+  title: Tiny-NeDO · Tearable Silk
+  zh_title: Tiny-NeDO · 可撕裂丝绸
+  category: Neural physics sandbox
+  zh_category: 神经物理仿真沙盒
+  description: A heavy steel sphere plunges through a suspended silk canopy with live per-face fracture, hinge severing, and elastoplastic yield — all computed on GPU at 60 FPS.
+  zh_description: 重球坠穿悬垂丝绸顶棚，实时逐面断裂、铰链切断与弹塑性屈服全部在 GPU 上以 60 FPS 计算完成。
+  detail: Live tearing · Elastoplasticity · WebGPU
+  zh_detail: 实时撕裂 · 弹塑性 · WebGPU
+  url: https://wrong-nebula.github.io/tinyNeDO/?scene=tear
+
+- id: tinynedo-cloth-jelly
+  group: research-tools
+  title: Tiny-NeDO · Cloth & Jelly Coupling
+  zh_title: Tiny-NeDO · 布料与果冻耦合
+  category: Neural physics sandbox
+  zh_category: 神经物理仿真沙盒
+  description: A Neo-Hookean jelly cube drops onto a taut silk trampoline — cloth membranes and volumetric soft bodies coupled with zero-readback two-way contact, solved in real time on WebGPU.
+  zh_description: Neo-Hookean 果冻方块落到绷紧的丝绸蹦床上——布料薄膜与体积软体通过零回读双向接触耦合，在 WebGPU 上实时求解。
+  detail: Neo-Hookean tets · Two-way coupling · WebGPU
+  zh_detail: Neo-Hookean 四面体 · 双向耦合 · WebGPU
+  url: https://wrong-nebula.github.io/tinyNeDO/?scene=trampoline
