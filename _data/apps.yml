@@ -64,10 +64,10 @@
   zh_title: Liquid Glass 液态玻璃实验室
   category: Optical UI showcase
   zh_category: 光学交互实验
-  description: Explore real-time WebGL2 Liquid Glass with superellipse refraction, 7-tap spectral dispersion, draggable magnifying lenses, tactile iOS-style controls, a magnetic dock, and an interactive shader anatomy breakdown.
-  zh_description: 用 WebGL2 实时渲染超椭圆折射、7 采样光谱色散与双轴镜面高光。体验可拖拽放大镜片、液态折射 Tab Bar、空间媒体控制中心、磁吸 Dock 与光学分层拆解。
-  detail: 6 interactive stages · WebGL2 · 中文 / EN
-  zh_detail: 六大交互展区 · WebGL2 实时光学
+  description: Explore real-time WebGL2 Liquid Glass with superellipse refraction, 7-tap spectral dispersion, draggable magnifying lenses, 20+ tactile UI controls (Action Button, Slide to Confirm, Date Reel, Accordion, Toast Stack, Optical Sweep), a magnetic dock, and an interactive shader anatomy breakdown.
+  zh_description: 用 WebGL2 实时渲染超椭圆折射、7 采样光谱色散与双轴镜面高光。体验可拖拽放大镜片、水滴融合按钮、滑动确认、惯性滚轮、药丸手风琴、堆叠通知、光谱波浪切场、空间媒体控制中心、磁吸 Dock 与光学分层拆解。
+  detail: 8 interactive stages · 20+ controls · WebGL2
+  zh_detail: 八大交互展区 · 20+ 控件 · WebGL2 实时光学
   url: /apps/liquid-glass/
 
 - id: mono-color

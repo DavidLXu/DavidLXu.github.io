@@ -1127,6 +1127,1496 @@
   }
 
   /* ========================================================================
+     STAGE 4: ACTIONS, INPUTS & SELECTION (Inspired by Liquid Glass UI)
+     ======================================================================== */
+  function initKitStage() {
+    const stageEl = document.getElementById('kit-stage');
+    if (!stageEl) return null;
+
+    const stage = new Stage(stageEl, {
+      scene: 'ventura',
+      dark: true,
+    });
+
+    const cardSurfs = [];
+    stageEl.querySelectorAll('.lg-ctrl-card').forEach((card) => {
+      cardSurfs.push(stage.register(card, {
+        preset: 'darkGlass',
+        layer: 0,
+        order: 0,
+        radius: 26,
+        curve: 4.0,
+        depth: 22,
+        bend: 16,
+        split: 0.30,
+        soft: 2.35,
+        tint: [0.06, 0.08, 0.14, 0.24],
+        light: [1.4, 0.56, 13],
+        shadow: [14, 28, 0.28],
+      }));
+    });
+
+    // Scene switcher
+    const sceneBtns = document.querySelectorAll('[data-kit-scene]');
+    sceneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sc = btn.dataset.kitScene;
+        sceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        const isLight = sc === 'editorial';
+        stage.setScene(sc);
+        stage.setDark(!isLight);
+        stageEl.classList.toggle('is-light-scene', isLight);
+        cardSurfs.forEach((s) => {
+          s.tint = isLight ? [1, 1, 1, 0.34] : [0.06, 0.08, 0.14, 0.24];
+        });
+      });
+    });
+
+    function setLetterSwap(el, text) {
+      if (!el) return;
+      el.innerHTML = '';
+      Array.from(text).forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = 'lg-letter';
+        span.style.setProperty('--c', idx);
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
+        el.appendChild(span);
+      });
+    }
+
+    /* --- 1. Action Button (Merge Droplet + Async States + Letter Swap) --- */
+    const actionCluster = document.getElementById('lg-action-cluster');
+    const actionBtn = document.getElementById('lg-action-btn');
+    const actionDroplet = document.getElementById('lg-action-droplet');
+    const actionLabel = document.getElementById('lg-action-label');
+    const actionIcon = document.getElementById('lg-action-icon');
+    const actionHint = document.getElementById('lg-action-hint');
+    const actionFailToggle = document.getElementById('lg-action-fail-toggle');
+    const actionReset = document.getElementById('lg-action-reset');
+
+    const actionMainSurf = stage.register(actionBtn, {
+      preset: 'clear',
+      layer: 1,
+      order: 2,
+      radius: 999,
+      depth: 18,
+      bend: 20,
+      split: 0.48,
+      soft: 0.85,
+      tint: [0.06, 0.48, 1.0, 0.54],
+      light: [1.6, 0.80, 14],
+      iridescence: 0.36,
+      shadow: [10, 20, 0.28],
+    });
+    const actionDropSurf = stage.register(actionDroplet, {
+      preset: 'clear',
+      layer: 1,
+      order: 1,
+      radius: 999,
+      depth: 16,
+      bend: 22,
+      split: 0.62,
+      zoom: 1.12,
+      soft: 0.45,
+      tint: [0.06, 0.48, 1.0, 0.50],
+      light: [1.6, 0.84, 12],
+      iridescence: 0.48,
+      shadow: [10, 18, 0.26],
+    });
+
+    let actionState = 'idle';
+    let actionFailMode = false;
+    let actionTimer = null;
+
+    if (actionFailToggle) {
+      actionFailToggle.addEventListener('click', () => {
+        actionFailMode = !actionFailMode;
+        actionFailToggle.setAttribute('aria-pressed', String(actionFailMode));
+      });
+    }
+
+    function resetActionButton() {
+      clearTimeout(actionTimer);
+      actionState = 'idle';
+      actionCluster.dataset.state = 'idle';
+      actionIcon.innerHTML = '';
+      setLetterSwap(actionLabel, 'Publish Release');
+      actionMainSurf.tint = [0.06, 0.48, 1.0, 0.54];
+      actionMainSurf.pressBoost = 0;
+      actionDropSurf.hidden = false;
+      actionDropSurf.opacity = 1;
+      if (actionHint) actionHint.textContent = '点击触发水滴融合';
+    }
+
+    function triggerActionButton() {
+      if (actionState === 'loading' || actionState === 'done') return;
+      actionState = 'loading';
+      actionCluster.dataset.state = 'loading';
+      actionDropSurf.opacity = 0;
+      actionMainSurf.tint = [0.06, 0.48, 1.0, 0.58];
+      actionMainSurf.pressBoost = 0.9;
+      actionIcon.innerHTML = '<span class="spinner-ring" aria-hidden="true"></span>';
+      setLetterSwap(actionLabel, 'Publishing…');
+      if (actionHint) actionHint.textContent = '水滴融进主胶囊，等待异步提交…';
+
+      actionTimer = setTimeout(() => {
+        if (actionFailMode) {
+          actionState = 'error';
+          actionCluster.dataset.state = 'idle';
+          actionDropSurf.opacity = 1;
+          actionMainSurf.tint = [0.92, 0.20, 0.28, 0.58];
+          actionMainSurf.pressBoost = 0;
+          actionIcon.innerHTML = '';
+          setLetterSwap(actionLabel, 'Retry Publish');
+          actionCluster.classList.remove('is-shaking');
+          void actionCluster.offsetWidth;
+          actionCluster.classList.add('is-shaking');
+          if (actionHint) actionHint.textContent = '提交失败 · 按钮抖动并保持可重试';
+        } else {
+          actionState = 'done';
+          actionCluster.dataset.state = 'done';
+          actionMainSurf.tint = [0.08, 0.74, 0.48, 0.56];
+          actionMainSurf.pressBoost = 1.45;
+          setTimeout(() => { actionMainSurf.pressBoost = 0; }, 380);
+          actionIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="lg-draw-check" d="M5 12.5 10 17.5 19 7.5"/></svg>';
+          setLetterSwap(actionLabel, 'Published');
+          if (actionHint) actionHint.textContent = '已融合定格为完成态 · 伴随光学波纹';
+          // Send a subtle blue optical wave across the stage from the button!
+          const sr = stageEl.getBoundingClientRect();
+          const br = actionBtn.getBoundingClientRect();
+          stage.triggerSweep({
+            x: br.left - sr.left + br.width * 0.5,
+            y: br.top - sr.top + br.height * 0.5,
+            color: [0.16, 0.62, 1.0],
+            duration: 820,
+          });
+        }
+      }, 1050);
+    }
+
+    actionBtn.addEventListener('click', triggerActionButton);
+    actionDroplet.addEventListener('click', triggerActionButton);
+    if (actionReset) actionReset.addEventListener('click', resetActionButton);
+
+    /* --- 2. Slide to Confirm (Crystal Lens Thumb + Flick Velocity) --- */
+    const slideTrack = document.getElementById('lg-slide-confirm');
+    const slideThumb = document.getElementById('lg-slide-thumb');
+    const slideFill = document.getElementById('lg-slide-fill');
+    const slideLabel = document.getElementById('lg-slide-label');
+    const slideReset = document.getElementById('lg-slide-reset');
+
+    stage.register(slideTrack, {
+      preset: 'frosted',
+      layer: 0,
+      order: 2,
+      radius: 999,
+      depth: 16,
+      bend: 14,
+      split: 0.28,
+      soft: 2.0,
+      tint: [0.06, 0.08, 0.14, 0.30],
+      light: [1.3, 0.55, 11],
+      shadow: [8, 18, 0.24],
+    });
+    const slideThumbSurf = stage.register(slideThumb, {
+      preset: 'clear',
+      layer: 1,
+      order: 4,
+      radius: 999,
+      depth: 16,
+      bend: 14,
+      split: 0.32,
+      zoom: 1.06,
+      soft: 0.25,
+      tint: [1, 1, 1, 0.88],
+      light: [1.6, 0.84, 12],
+      iridescence: 0.24,
+      shadow: [5, 14, 0.28],
+    });
+
+    const slideX = new Spring(0, 320, 26);
+    let slideDragging = false;
+    let slideConfirmed = false;
+    let slideStartX = 0;
+    let slideStartVal = 0;
+    let slideLastX = 0;
+    let slideLastTime = performance.now();
+    let slideVelocityPxMs = 0;
+
+    function getSlideMaxX() {
+      const tw = slideTrack.clientWidth || 260;
+      const thumbW = slideDragging ? 68 : 56;
+      return Math.max(20, tw - thumbW - 10);
+    }
+
+    function setSlideCrystal(active) {
+      if (active) {
+        Object.assign(slideThumbSurf, {
+          soft: 0.0,
+          bend: 24,
+          split: 0.96,
+          zoom: 1.24,
+          tint: [1, 1, 1, 0.08],
+          iridescence: 0.72,
+          light: [1.7, 0.94, 14],
+        });
+      } else if (slideConfirmed) {
+        Object.assign(slideThumbSurf, {
+          soft: 0.35,
+          bend: 18,
+          split: 0.42,
+          zoom: 1.08,
+          tint: [0.10, 0.78, 0.50, 0.74],
+          iridescence: 0.35,
+          light: [1.6, 0.88, 12],
+        });
+      } else {
+        Object.assign(slideThumbSurf, {
+          soft: 0.25,
+          bend: 14,
+          split: 0.32,
+          zoom: 1.06,
+          tint: [1, 1, 1, 0.88],
+          iridescence: 0.24,
+          light: [1.6, 0.84, 12],
+        });
+      }
+    }
+
+    function confirmSlide() {
+      if (slideConfirmed) return;
+      slideConfirmed = true;
+      slideDragging = false;
+      slideTrack.classList.remove('is-dragging');
+      slideTrack.classList.add('is-confirmed');
+      slideX.target = getSlideMaxX();
+      slideLabel.textContent = 'Confirmed · 已通过滑动确认';
+      slideTrack.setAttribute('aria-valuenow', '100');
+      setSlideCrystal(false);
+      slideThumbSurf.pressBoost = 1.4;
+      setTimeout(() => { slideThumbSurf.pressBoost = 0; }, 320);
+    }
+
+    function resetSlide() {
+      slideConfirmed = false;
+      slideDragging = false;
+      slideTrack.classList.remove('is-dragging', 'is-confirmed');
+      slideX.target = 0;
+      slideLabel.textContent = 'Slide to confirm · 滑动或轻甩确认';
+      slideTrack.setAttribute('aria-valuenow', '0');
+      setSlideCrystal(false);
+    }
+
+    slideTrack.addEventListener('pointerdown', (e) => {
+      if (slideConfirmed) return;
+      slideDragging = true;
+      slideTrack.setPointerCapture(e.pointerId);
+      slideTrack.classList.add('is-dragging');
+      slideStartX = slideLastX = e.clientX;
+      slideStartVal = slideX.value;
+      slideVelocityPxMs = 0;
+      slideLastTime = performance.now();
+      setSlideCrystal(true);
+    });
+
+    slideTrack.addEventListener('pointermove', (e) => {
+      if (!slideDragging || slideConfirmed) return;
+      const now = performance.now();
+      const dtMs = Math.max(1, now - slideLastTime);
+      slideVelocityPxMs = slideVelocityPxMs * 0.5 + ((e.clientX - slideLastX) / dtMs) * 0.5;
+      slideLastX = e.clientX;
+      slideLastTime = now;
+
+      const maxX = getSlideMaxX();
+      const next = clamp(slideStartVal + (e.clientX - slideStartX), 0, maxX);
+      slideX.target = next;
+      const pct = Math.round((next / maxX) * 100);
+      slideTrack.setAttribute('aria-valuenow', String(pct));
+      if (next >= maxX * 0.93) {
+        confirmSlide();
+      }
+    });
+
+    function releaseSlide() {
+      if (!slideDragging || slideConfirmed) return;
+      const maxX = getSlideMaxX();
+      if (slideX.target >= maxX * 0.82 || (slideX.target >= maxX * 0.48 && slideVelocityPxMs >= 0.55)) {
+        confirmSlide();
+      } else {
+        slideDragging = false;
+        slideTrack.classList.remove('is-dragging');
+        slideX.target = 0;
+        slideTrack.setAttribute('aria-valuenow', '0');
+        setSlideCrystal(false);
+      }
+    }
+    slideTrack.addEventListener('pointerup', releaseSlide);
+    slideTrack.addEventListener('pointercancel', releaseSlide);
+    slideTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (slideConfirmed) resetSlide();
+        else confirmSlide();
+      }
+    });
+    if (slideReset) slideReset.addEventListener('click', resetSlide);
+
+    let slideAnimLast = performance.now();
+    (function tickSlide(now) {
+      const dt = (now - slideAnimLast) * 0.001;
+      slideAnimLast = now;
+      const maxX = getSlideMaxX();
+      if (slideConfirmed) slideX.target = maxX;
+      const x = clamp(slideX.step(dt), 0, maxX);
+      slideThumb.style.transform = `translate3d(${x.toFixed(2)}px, -50%, 0)`;
+      slideFill.style.width = `${(x + (slideDragging ? 68 : 56)).toFixed(1)}px`;
+      if (!slideConfirmed) {
+        slideLabel.style.opacity = String(clamp(1 - (x / maxX) * 1.15, 0.15, 1));
+      } else {
+        slideLabel.style.opacity = '1';
+      }
+      requestAnimationFrame(tickSlide);
+    })(performance.now());
+
+    /* --- 3. Button Group (Shared Lens + Hover Reveal) --- */
+    const btnGroup = document.getElementById('lg-btn-group');
+    const groupStatus = document.getElementById('lg-group-status');
+    const groupItems = Array.from(btnGroup.querySelectorAll('.lg-group-item'));
+    const groupSurf = stage.register(btnGroup, {
+      preset: 'clear',
+      layer: 1,
+      order: 2,
+      radius: 999,
+      depth: 18,
+      bend: 20,
+      split: 0.48,
+      zoom: 1.06,
+      soft: 0.85,
+      tint: [1, 1, 1, 0.15],
+      light: [1.5, 0.78, 13],
+      iridescence: 0.36,
+      shadow: [10, 20, 0.24],
+    });
+    groupItems.forEach((item, idx) => {
+      item.addEventListener('click', () => {
+        groupItems.forEach((b) => b.setAttribute('aria-pressed', String(b === item)));
+        groupSurf.pressBoost = 1.1;
+        setTimeout(() => { groupSurf.pressBoost = 0; }, 190);
+        if (groupStatus) groupStatus.textContent = `Selected: ${item.dataset.groupAction} · 共享透镜`;
+      });
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          groupItems[(idx + 1) % groupItems.length].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          groupItems[(idx - 1 + groupItems.length) % groupItems.length].focus();
+        }
+      });
+    });
+
+    /* --- 4. Clear-Cap Glass Checkboxes --- */
+    stageEl.querySelectorAll('.lg-checkbox').forEach((cb) => {
+      const cap = cb.querySelector('.lg-checkbox-cap');
+      const capSurf = stage.register(cap, {
+        preset: 'clear',
+        layer: 1,
+        order: 3,
+        radius: 9,
+        curve: 3.6,
+        depth: 10,
+        bend: 14,
+        split: 0.52,
+        zoom: 1.15,
+        soft: 0.0,
+        tint: [1, 1, 1, 0.06],
+        light: [1.5, 0.86, 8],
+        iridescence: 0.48,
+        shadow: [3, 8, 0.22],
+      });
+      const press = () => {
+        cb.classList.add('is-pressed');
+        capSurf.zoom = 1.32;
+        capSurf.bend = 22;
+        capSurf.pressBoost = 1.0;
+      };
+      const release = () => {
+        cb.classList.remove('is-pressed');
+        capSurf.zoom = 1.15;
+        capSurf.bend = 14;
+        capSurf.pressBoost = 0;
+      };
+      cb.addEventListener('pointerdown', press);
+      cb.addEventListener('pointerup', release);
+      cb.addEventListener('pointerleave', release);
+      cb.addEventListener('click', () => {
+        const next = cb.getAttribute('aria-checked') !== 'true';
+        cb.setAttribute('aria-checked', String(next));
+      });
+    });
+
+    /* --- 5. Marquee Lens Badges --- */
+    const BADGE_TINTS = {
+      clear:   [1, 1, 1, 0.14],
+      blue:    [0.10, 0.52, 1.0, 0.36],
+      emerald: [0.10, 0.78, 0.52, 0.34],
+      rose:    [0.96, 0.26, 0.48, 0.36],
+    };
+    stageEl.querySelectorAll('.lg-badge').forEach((badge) => {
+      const tint = BADGE_TINTS[badge.dataset.badgeTint] || BADGE_TINTS.clear;
+      stage.register(badge, {
+        preset: 'clear',
+        layer: 1,
+        order: 2,
+        radius: 999,
+        depth: 12,
+        bend: 16,
+        split: 0.58,
+        zoom: 1.10,
+        soft: 0.25,
+        tint,
+        light: [1.4, 0.76, 8],
+        iridescence: 0.42,
+        shadow: [4, 10, 0.20],
+      });
+    });
+
+    /* --- 6. Glass Input (Pinching Clear Droplet & Validation Shake) --- */
+    const inputRow = document.getElementById('lg-input-row');
+    const inputShell = document.getElementById('lg-input-shell');
+    const emailInput = document.getElementById('lg-email-input');
+    const inputClear = document.getElementById('lg-input-clear');
+    const inputSubmit = document.getElementById('lg-input-submit');
+    const inputFeedback = document.getElementById('lg-input-feedback');
+
+    const inputShellSurf = stage.register(inputShell, {
+      preset: 'frosted',
+      layer: 0,
+      order: 2,
+      radius: 999,
+      depth: 16,
+      bend: 14,
+      split: 0.26,
+      soft: 2.2,
+      tint: [0.06, 0.08, 0.14, 0.28],
+      light: [1.3, 0.58, 10],
+      shadow: [8, 16, 0.22],
+    });
+    const clearDropSurf = stage.register(inputClear, {
+      preset: 'clear',
+      layer: 1,
+      order: 3,
+      radius: 999,
+      depth: 12,
+      bend: 18,
+      split: 0.52,
+      zoom: 1.14,
+      soft: 0.35,
+      tint: [1, 1, 1, 0.18],
+      light: [1.5, 0.82, 10],
+      shadow: [5, 12, 0.22],
+    });
+
+    function syncInputDroplet() {
+      const hasVal = emailInput.value.length > 0;
+      inputRow.dataset.hasValue = String(hasVal);
+      clearDropSurf.opacity = hasVal ? 1 : 0;
+    }
+    syncInputDroplet();
+
+    emailInput.addEventListener('input', () => {
+      syncInputDroplet();
+      inputFeedback.classList.remove('is-shown', 'is-error', 'is-ok');
+      inputShellSurf.tint = [0.06, 0.08, 0.14, 0.28];
+    });
+
+    inputClear.addEventListener('click', () => {
+      emailInput.value = '';
+      syncInputDroplet();
+      inputFeedback.classList.remove('is-shown', 'is-error', 'is-ok');
+      inputShellSurf.tint = [0.06, 0.08, 0.14, 0.28];
+      emailInput.focus();
+    });
+
+    function validateInput() {
+      const val = emailInput.value.trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      inputFeedback.classList.remove('is-error', 'is-ok');
+      if (!ok) {
+        inputRow.classList.remove('is-shaking');
+        void inputRow.offsetWidth;
+        inputRow.classList.add('is-shaking');
+        inputShellSurf.tint = [0.95, 0.22, 0.32, 0.28];
+        inputFeedback.textContent = '格式校验失败 · 请输入如 optics@liquid.glass 的有效邮箱';
+        inputFeedback.classList.add('is-shown', 'is-error');
+      } else {
+        inputShellSurf.tint = [0.10, 0.78, 0.50, 0.24];
+        inputFeedback.textContent = `✓ Verified · ${val}`;
+        inputFeedback.classList.add('is-shown', 'is-ok');
+      }
+    }
+    inputSubmit.addEventListener('click', validateInput);
+    emailInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') validateInput(); });
+
+    /* --- 7. Multi-Layer Glass Search (Budding Droplets -> Growing Results) --- */
+    const searchWrap = document.getElementById('lg-search-wrap');
+    const searchShell = document.getElementById('lg-search-shell');
+    const searchInput = document.getElementById('lg-search-input');
+    const searchClear = document.getElementById('lg-search-clear');
+    const searchResults = document.getElementById('lg-search-results');
+    const budBtns = Array.from(stageEl.querySelectorAll('.lg-bud-pill'));
+
+    stage.register(searchShell, {
+      preset: 'frosted',
+      layer: 0,
+      order: 2,
+      radius: 22,
+      curve: 4.0,
+      depth: 18,
+      bend: 15,
+      split: 0.30,
+      soft: 2.3,
+      tint: [0.06, 0.08, 0.14, 0.28],
+      light: [1.4, 0.62, 12],
+      shadow: [10, 20, 0.24],
+    });
+    const budSurfs = budBtns.map((b) => stage.register(b, {
+      preset: 'clear',
+      layer: 1,
+      order: 2,
+      radius: 999,
+      depth: 12,
+      bend: 16,
+      split: 0.42,
+      soft: 0.65,
+      tint: [1, 1, 1, 0.14],
+      light: [1.4, 0.72, 9],
+      shadow: [4, 10, 0.20],
+    }));
+
+    const SEARCH_CATALOG = [
+      { title: 'Action Button', layer: 'Control', note: 'Droplet merge & async swap' },
+      { title: 'Slide to Confirm', layer: 'Control', note: 'Crystal thumb & flick confirm' },
+      { title: 'Date Reel', layer: 'Control', note: 'Momentum drum wheel picker' },
+      { title: 'Accordion', layer: 'Control', note: 'Pill to card glass morph' },
+      { title: 'Toast Stack', layer: 'Control', note: 'Stacked pile & swipe dismiss' },
+      { title: 'Superellipse SDF', layer: 'Shader', note: '|x|ᵉ + |y|ᵉ = 1 bevel normal' },
+      { title: '7-Tap Dispersion', layer: 'Shader', note: 'Anti-banding spectral RGB split' },
+      { title: 'Optical Sweep Wave', layer: 'Shader', note: 'Chromatic wave scene transition' },
+      { title: 'Harmonic Spring', layer: 'Spring', note: 'Underdamped tactile overshoot' },
+      { title: 'Velocity Squish', layer: 'Spring', note: 'Elastic stretch on drag' },
+    ];
+
+    let activeSearchIdx = 0;
+    function renderSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      const expanded = q.length > 0;
+      searchWrap.dataset.expanded = String(expanded);
+      searchClear.hidden = !expanded;
+      budSurfs.forEach((s) => { s.opacity = expanded ? 0 : 1; });
+
+      if (!expanded) {
+        searchResults.innerHTML = '';
+        return;
+      }
+      const hits = SEARCH_CATALOG.filter((item) =>
+        item.title.toLowerCase().includes(q) ||
+        item.layer.toLowerCase().includes(q) ||
+        item.note.toLowerCase().includes(q)
+      ).slice(0, 4);
+
+      activeSearchIdx = 0;
+      if (hits.length === 0) {
+        searchResults.innerHTML = '<div class="lg-search-hit"><span>No matching optics found</span><small>0 hits</small></div>';
+        return;
+      }
+      searchResults.innerHTML = hits.map((h, i) => `
+        <button type="button" class="lg-search-hit ${i === 0 ? 'is-active' : ''}" data-hit-title="${h.title}">
+          <span><strong>${h.title}</strong> · ${h.note}</span>
+          <small>${h.layer}</small>
+        </button>
+      `).join('');
+      searchResults.querySelectorAll('.lg-search-hit').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          searchInput.value = btn.dataset.hitTitle;
+          renderSearch();
+        });
+      });
+    }
+
+    searchInput.addEventListener('input', renderSearch);
+    searchInput.addEventListener('keydown', (e) => {
+      const items = Array.from(searchResults.querySelectorAll('button.lg-search-hit'));
+      if (e.key === 'Escape') {
+        searchInput.value = '';
+        renderSearch();
+      } else if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        activeSearchIdx = (activeSearchIdx + 1) % items.length;
+        items.forEach((b, i) => b.classList.toggle('is-active', i === activeSearchIdx));
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        activeSearchIdx = (activeSearchIdx - 1 + items.length) % items.length;
+        items.forEach((b, i) => b.classList.toggle('is-active', i === activeSearchIdx));
+      } else if (e.key === 'Enter' && items[activeSearchIdx]) {
+        e.preventDefault();
+        items[activeSearchIdx].click();
+      }
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      renderSearch();
+      searchInput.focus();
+    });
+    budBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        searchInput.value = b.dataset.layerQuery;
+        renderSearch();
+        searchInput.focus();
+      });
+    });
+
+    /* --- 8. Kit Buttons (Verify & Popover Trigger) --- */
+    stageEl.querySelectorAll('.lg-kit-btn').forEach((btn) => {
+      const variant = btn.dataset.variant || 'clear';
+      const surf = stage.register(btn, {
+        preset: 'clear',
+        layer: 1,
+        order: 2,
+        radius: 999,
+        depth: 16,
+        bend: 18,
+        split: 0.45,
+        soft: 0.95,
+        tint: variant === 'accent' ? [0.10, 0.52, 1.0, 0.46] : [1, 1, 1, 0.16],
+        light: [1.5, 0.74, 12],
+        shadow: [8, 16, 0.24],
+      });
+      btn.addEventListener('pointerdown', () => { surf.pressBoost = 1.2; btn.classList.add('is-pressed'); });
+      const up = () => { surf.pressBoost = 0; btn.classList.remove('is-pressed'); };
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointerleave', up);
+    });
+
+    /* --- 9. Liquid Select (Stretching Neck + Layer-1 List) --- */
+    const selectTrigger = document.getElementById('lg-select-trigger');
+    const selectVal = document.getElementById('lg-select-val');
+    const selectDot = document.getElementById('lg-select-dot');
+    const selectNeck = document.getElementById('lg-select-neck');
+    const selectList = document.getElementById('lg-select-list');
+    const selectOptions = Array.from(selectList.querySelectorAll('[role="option"]'));
+
+    const selectTrigSurf = stage.register(selectTrigger, {
+      preset: 'frosted',
+      layer: 0,
+      order: 2,
+      radius: 18,
+      curve: 3.8,
+      depth: 18,
+      bend: 16,
+      split: 0.36,
+      soft: 1.8,
+      tint: [0.22, 0.74, 0.97, 0.16],
+      light: [1.4, 0.66, 12],
+      shadow: [8, 18, 0.22],
+    });
+    const selectNeckSurf = stage.register(selectNeck, {
+      preset: 'clear',
+      layer: 1,
+      order: 9,
+      radius: 999,
+      depth: 8,
+      bend: 14,
+      split: 0.4,
+      soft: 1.4,
+      tint: [0.09, 0.11, 0.18, 0.38],
+      shadow: [4, 10, 0.18],
+      opacity: 0,
+    });
+    selectNeckSurf.hidden = true;
+
+    const selectListSurf = stage.register(selectList, {
+      preset: 'frosted',
+      layer: 1,
+      order: 10,
+      radius: 22,
+      curve: 4.0,
+      depth: 24,
+      bend: 22,
+      split: 0.56,
+      zoom: 1.04,
+      soft: 2.2,
+      tint: [0.09, 0.11, 0.18, 0.42],
+      light: [1.6, 0.74, 14],
+      iridescence: 0.36,
+      shadow: [18, 36, 0.44],
+      opacity: 0,
+    });
+    selectListSurf.hidden = true;
+
+    let selectOpen = false;
+    function openSelect() {
+      closePopover();
+      const sr = stageEl.getBoundingClientRect();
+      const tr = selectTrigger.getBoundingClientRect();
+      const listW = Math.max(260, Math.min(320, tr.width));
+      const left = clamp(tr.left - sr.left, 14, Math.max(14, sr.width - listW - 14));
+      const listH = 264;
+      const openAbove = (tr.bottom - sr.top + listH + 18) > sr.height;
+      const top = openAbove
+        ? Math.max(14, tr.top - sr.top - listH - 8)
+        : Math.min(sr.height - listH - 14, tr.bottom - sr.top + 8);
+
+      selectList.style.width = `${listW}px`;
+      selectList.style.left = `${left}px`;
+      selectList.style.top = `${top}px`;
+      selectList.style.transformOrigin = openAbove ? 'bottom center' : 'top center';
+
+      // Position stretching liquid neck bridge
+      selectNeck.style.left = `${left + listW * 0.5 - 28}px`;
+      selectNeck.style.top = `${openAbove ? tr.top - sr.top - 11 : tr.bottom - sr.top - 3}px`;
+
+      selectTrigger.setAttribute('aria-expanded', 'true');
+      selectNeck.classList.add('is-open');
+      selectList.classList.add('is-open');
+      selectNeckSurf.hidden = false;
+      selectNeckSurf.opacity = 1;
+      selectListSurf.hidden = false;
+      selectListSurf.opacity = 1;
+      selectOpen = true;
+    }
+
+    function closeSelect() {
+      if (!selectOpen) return;
+      selectTrigger.setAttribute('aria-expanded', 'false');
+      selectNeck.classList.remove('is-open');
+      selectList.classList.remove('is-open');
+      selectNeckSurf.opacity = 0;
+      selectNeckSurf.hidden = true;
+      selectListSurf.opacity = 0;
+      selectListSurf.hidden = true;
+      selectOpen = false;
+    }
+
+    selectTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (selectOpen) closeSelect();
+      else openSelect();
+    });
+
+    selectOptions.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        selectOptions.forEach((o) => o.setAttribute('aria-selected', String(o === opt)));
+        selectVal.textContent = opt.dataset.value;
+        selectDot.style.background = opt.dataset.color;
+        if (opt.dataset.tint) {
+          selectTrigSurf.tint = opt.dataset.tint.split(',').map(Number);
+        }
+        selectTrigSurf.pressBoost = 1.1;
+        setTimeout(() => { selectTrigSurf.pressBoost = 0; }, 220);
+        closeSelect();
+      });
+    });
+
+    /* --- 10. Unfolding Popover (In-Place Morph) --- */
+    const popTrigger = document.getElementById('lg-popover-trigger');
+    const popCard = document.getElementById('lg-popover-card');
+    const popClose = document.getElementById('lg-popover-close');
+    const popReadout = document.getElementById('lg-selection-readout');
+
+    const popCardSurf = stage.register(popCard, {
+      preset: 'frosted',
+      layer: 1,
+      order: 12,
+      radius: 24,
+      curve: 4.0,
+      depth: 26,
+      bend: 24,
+      split: 0.60,
+      zoom: 1.05,
+      soft: 2.15,
+      tint: [0.10, 0.14, 0.24, 0.42],
+      light: [1.6, 0.78, 15],
+      iridescence: 0.42,
+      shadow: [20, 38, 0.46],
+      opacity: 0,
+    });
+    popCardSurf.hidden = true;
+
+    let popOpen = false;
+    let currentTempo = 'Default';
+    let currentPopTint = 'Sky';
+
+    function updateReadout() {
+      if (popReadout) popReadout.textContent = `Tempo: ${currentTempo} · Accent: ${currentPopTint}`;
+    }
+
+    function openPopover() {
+      closeSelect();
+      const sr = stageEl.getBoundingClientRect();
+      const tr = popTrigger.getBoundingClientRect();
+      const pw = 286;
+      const ph = 186;
+      const left = clamp(tr.left - sr.left, 14, Math.max(14, sr.width - pw - 14));
+      const top = clamp(tr.top - sr.top - ph + tr.height, 14, Math.max(14, sr.height - ph - 14));
+      popCard.style.left = `${left}px`;
+      popCard.style.top = `${top}px`;
+      popTrigger.setAttribute('aria-expanded', 'true');
+      popCard.classList.add('is-open');
+      popCardSurf.hidden = false;
+      popCardSurf.opacity = 1;
+      popOpen = true;
+    }
+
+    function closePopover() {
+      if (!popOpen) return;
+      popTrigger.setAttribute('aria-expanded', 'false');
+      popCard.classList.remove('is-open');
+      popCardSurf.opacity = 0;
+      popCardSurf.hidden = true;
+      popOpen = false;
+    }
+
+    popTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (popOpen) closePopover();
+      else openPopover();
+    });
+    if (popClose) popClose.addEventListener('click', closePopover);
+
+    popCard.querySelectorAll('[data-tempo-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tempoSet;
+        stageEl.dataset.tempo = t;
+        currentTempo = t === 'quick' ? 'Quick' : 'Default';
+        popCard.querySelectorAll('[data-tempo-set]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        updateReadout();
+      });
+    });
+
+    popCard.querySelectorAll('[data-pop-tint]').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        currentPopTint = dot.dataset.popTint;
+        popCardSurf.tint = dot.dataset.rgba.split(',').map(Number);
+        popCard.querySelectorAll('[data-pop-tint]').forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
+        updateReadout();
+      });
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (selectOpen && !selectList.contains(e.target) && !selectTrigger.contains(e.target)) closeSelect();
+      if (popOpen && !popCard.contains(e.target) && !popTrigger.contains(e.target)) closePopover();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSelect();
+        closePopover();
+      }
+    });
+
+    return stage;
+  }
+
+  /* ========================================================================
+     STAGE 5: DATE REEL, ACCORDION, TOAST STACK, DIALOG & OPTICAL SWEEP
+     ======================================================================== */
+  function initMotionStage() {
+    const stageEl = document.getElementById('motion-stage');
+    if (!stageEl) return null;
+
+    const stage = new Stage(stageEl, {
+      scene: 'aurora',
+      dark: true,
+    });
+
+    const cardSurfs = [];
+    stageEl.querySelectorAll('.lg-ctrl-card').forEach((card) => {
+      cardSurfs.push(stage.register(card, {
+        preset: 'darkGlass',
+        layer: 0,
+        order: 0,
+        radius: 26,
+        curve: 4.0,
+        depth: 22,
+        bend: 16,
+        split: 0.30,
+        soft: 2.35,
+        tint: [0.06, 0.08, 0.14, 0.24],
+        light: [1.4, 0.56, 13],
+        shadow: [14, 28, 0.28],
+      }));
+    });
+
+    const motionSceneBtns = document.querySelectorAll('[data-motion-scene]');
+    function applyMotionSceneUI(sc) {
+      motionSceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.motionScene === sc)));
+      const isLight = sc === 'editorial';
+      stage.setDark(!isLight);
+      stageEl.classList.toggle('is-light-scene', isLight);
+      cardSurfs.forEach((s) => {
+        s.tint = isLight ? [1, 1, 1, 0.34] : [0.06, 0.08, 0.14, 0.24];
+      });
+    }
+
+    motionSceneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sc = btn.dataset.motionScene;
+        stage.setScene(sc);
+        applyMotionSceneUI(sc);
+      });
+    });
+
+    /* --- 1. Date Reel (Momentum Drum Wheels + Central Clear Lens Bar) --- */
+    const reelLensEl = document.getElementById('lg-reel-lens');
+    const reelValueEl = document.getElementById('lg-reel-value');
+    const reelLensSurf = stage.register(reelLensEl, {
+      preset: 'clear',
+      layer: 1,
+      order: 4,
+      radius: 14,
+      curve: 3.6,
+      depth: 16,
+      bend: 18,
+      split: 0.65,
+      zoom: 1.13,
+      soft: 0.0,
+      tint: [1, 1, 1, 0.07],
+      light: [1.6, 0.86, 12],
+      iridescence: 0.45,
+      shadow: [4, 12, 0.22],
+    });
+
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, '0'));
+    const TIMES = [];
+    for (let h = 8; h <= 22; h++) {
+      TIMES.push(`${String(h).padStart(2, '0')}:00`);
+      if (h < 22) TIMES.push(`${String(h).padStart(2, '0')}:30`);
+    }
+    const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    function createDrumWheel(colEl, items, initialIdx, onChange) {
+      const ITEM_H = 36;
+      const track = document.createElement('div');
+      track.className = 'lg-reel-track';
+      const nodes = items.map((label) => {
+        const div = document.createElement('div');
+        div.className = 'lg-reel-item';
+        div.textContent = label;
+        track.appendChild(div);
+        return div;
+      });
+      colEl.appendChild(track);
+
+      let index = initialIdx;
+      let pos = initialIdx * ITEM_H;
+      let target = pos;
+      let vel = 0;
+      let dragging = false;
+      let startY = 0;
+      let startPos = 0;
+      let lastY = 0;
+      let lastT = performance.now();
+      const maxPos = (items.length - 1) * ITEM_H;
+
+      function syncSelection(idx) {
+        const clamped = clamp(idx, 0, items.length - 1);
+        if (clamped !== index) {
+          index = clamped;
+          onChange(index);
+        }
+        nodes.forEach((n, i) => n.classList.toggle('is-selected', i === index));
+        colEl.setAttribute('aria-valuetext', items[index]);
+      }
+      syncSelection(initialIdx);
+
+      colEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        colEl.setPointerCapture(e.pointerId);
+        startY = lastY = e.clientY;
+        startPos = pos;
+        vel = 0;
+        lastT = performance.now();
+        reelLensSurf.pressBoost = 0.85;
+      });
+
+      colEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastT);
+        const dy = e.clientY - lastY;
+        vel = vel * 0.45 + (-dy / dt) * 16 * 0.55;
+        lastY = e.clientY;
+        lastT = now;
+
+        const raw = startPos - (e.clientY - startY);
+        // Rubber-band overstretch past ends
+        if (raw < 0) pos = raw * 0.34;
+        else if (raw > maxPos) pos = maxPos + (raw - maxPos) * 0.34;
+        else pos = raw;
+        target = pos;
+        syncSelection(Math.round(clamp(pos, 0, maxPos) / ITEM_H));
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        reelLensSurf.pressBoost = 0;
+        const projected = clamp(pos + vel * 6.5, 0, maxPos);
+        const snapIdx = Math.round(projected / ITEM_H);
+        target = snapIdx * ITEM_H;
+        syncSelection(snapIdx);
+      }
+      colEl.addEventListener('pointerup', endDrag);
+      colEl.addEventListener('pointercancel', endDrag);
+
+      colEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const dir = e.deltaY > 0 ? 1 : -1;
+        const nextIdx = clamp(index + dir, 0, items.length - 1);
+        target = nextIdx * ITEM_H;
+        syncSelection(nextIdx);
+      }, { passive: false });
+
+      colEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const nextIdx = clamp(index + (e.key === 'ArrowDown' ? 1 : -1), 0, items.length - 1);
+          target = nextIdx * ITEM_H;
+          syncSelection(nextIdx);
+        }
+      });
+
+      function step() {
+        if (!dragging) {
+          const force = (target - pos) * 0.16;
+          vel = (vel + force) * 0.72;
+          pos += vel;
+          if (Math.abs(target - pos) < 0.08 && Math.abs(vel) < 0.08) {
+            pos = target;
+            vel = 0;
+          }
+        }
+        track.style.transform = `translate3d(0, ${(-pos - ITEM_H * 0.5).toFixed(2)}px, 0)`;
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+
+      return {
+        getIndex: () => index,
+        setIndex(nextIdx) {
+          const c = clamp(nextIdx, 0, items.length - 1);
+          target = c * ITEM_H;
+          syncSelection(c);
+        },
+      };
+    }
+
+    let wMonth, wDay, wTime;
+    function updateReelHeader() {
+      if (!wMonth || !wDay || !wTime) return;
+      const m = wMonth.getIndex();
+      const d = wDay.getIndex() + 1;
+      const t = TIMES[wTime.getIndex()];
+      const wk = WEEKDAYS[new Date(2026, m, Math.min(d, 28)).getDay()];
+      if (reelValueEl) reelValueEl.textContent = `${wk}, ${MONTHS[m]} ${String(d).padStart(2, '0')} · ${t}`;
+    }
+
+    wMonth = createDrumWheel(document.getElementById('lg-reel-month'), MONTHS, 11, updateReelHeader);
+    wDay = createDrumWheel(document.getElementById('lg-reel-day'), DAYS, 13, updateReelHeader);
+    wTime = createDrumWheel(document.getElementById('lg-reel-time'), TIMES, 2, updateReelHeader);
+    updateReelHeader();
+
+    stageEl.querySelectorAll('.lg-reel-preset').forEach((btn) => {
+      const isPurple = btn.dataset.presetTint === 'purple';
+      const surf = stage.register(btn, {
+        preset: 'clear',
+        layer: 1,
+        order: 2,
+        radius: 999,
+        depth: 14,
+        bend: 16,
+        split: 0.44,
+        soft: 0.7,
+        tint: isPurple ? [0.56, 0.34, 0.98, 0.46] : [1, 1, 1, 0.14],
+        light: [1.5, 0.74, 10],
+        shadow: [5, 12, 0.22],
+      });
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.reelPreset;
+        surf.pressBoost = 1.0;
+        setTimeout(() => { surf.pressBoost = 0; }, 180);
+        if (key === 'mon') { wMonth.setIndex(11); wDay.setIndex(13); wTime.setIndex(2); }
+        else if (key === 'fri') { wMonth.setIndex(11); wDay.setIndex(17); wTime.setIndex(24); }
+        else { wMonth.setIndex(11); wDay.setIndex(19); wTime.setIndex(13); }
+      });
+    });
+
+    /* --- 2. Morphing Glass Accordion (Pills <-> Tiles + Up/Down Stepping) --- */
+    const accEl = document.getElementById('lg-accordion');
+    const accItems = Array.from(accEl.querySelectorAll('.lg-acc-item'));
+    const accVariantBtn = document.getElementById('lg-acc-variant');
+    const accPrevBtn = document.getElementById('lg-acc-prev');
+    const accNextBtn = document.getElementById('lg-acc-next');
+
+    const accSurfs = accItems.map((item) => stage.register(item, {
+      preset: 'clear',
+      layer: 1,
+      order: 2,
+      curve: 3.8,
+      depth: 18,
+      bend: 18,
+      split: 0.42,
+      soft: 1.35,
+      tint: [1, 1, 1, 0.12],
+      light: [1.5, 0.72, 12],
+      iridescence: 0.32,
+      shadow: [8, 18, 0.22],
+    }));
+
+    let openAccIdx = 0;
+    function setAccOpen(idx) {
+      openAccIdx = clamp(idx, 0, accItems.length - 1);
+      accItems.forEach((item, i) => {
+        const open = i === openAccIdx;
+        item.classList.toggle('is-open', open);
+        item.querySelector('.lg-acc-trigger').setAttribute('aria-expanded', String(open));
+        accSurfs[i].tint = open ? [1, 1, 1, 0.18] : [1, 1, 1, 0.11];
+        accSurfs[i].soft = open ? 1.85 : 1.05;
+      });
+    }
+    setAccOpen(0);
+
+    accItems.forEach((item, i) => {
+      item.querySelector('.lg-acc-trigger').addEventListener('click', () => setAccOpen(i));
+    });
+    if (accPrevBtn) accPrevBtn.addEventListener('click', () => setAccOpen((openAccIdx - 1 + accItems.length) % accItems.length));
+    if (accNextBtn) accNextBtn.addEventListener('click', () => setAccOpen((openAccIdx + 1) % accItems.length));
+    if (accVariantBtn) {
+      accVariantBtn.addEventListener('click', () => {
+        const next = accEl.dataset.variant === 'pills' ? 'tiles' : 'pills';
+        accEl.dataset.variant = next;
+        accVariantBtn.textContent = next === 'pills' ? 'Mode: Pills' : 'Mode: Tiles';
+      });
+    }
+
+    /* --- 3. Stacked Glass Toasts (Pile -> Expand -> Swipe Dismiss) --- */
+    const toastDock = document.getElementById('lg-toast-dock');
+    const toastHeader = document.getElementById('lg-toast-header');
+    const toastCount = document.getElementById('lg-toast-count');
+    const toastStack = document.getElementById('lg-toast-stack');
+    const toastCollapseBtn = document.getElementById('lg-toast-collapse');
+    const toastClearBtn = document.getElementById('lg-toast-clear');
+
+    [toastCollapseBtn, toastClearBtn].forEach((b) => {
+      if (!b) return;
+      stage.register(b, {
+        preset: 'clear',
+        layer: 1,
+        order: 21,
+        radius: 999,
+        depth: 10,
+        bend: 12,
+        split: 0.32,
+        soft: 1.2,
+        tint: [0.08, 0.10, 0.16, 0.42],
+        light: [1.4, 0.72, 8],
+        shadow: [4, 10, 0.24],
+      });
+    });
+
+    const activeToasts = []; // newest first
+    let toastExpanded = false;
+
+    function pulseStageLean() {
+      stageEl.classList.add('is-leaning');
+      clearTimeout(stageEl._leanT);
+      stageEl._leanT = setTimeout(() => stageEl.classList.remove('is-leaning'), 190);
+    }
+
+    function layoutToasts() {
+      const count = activeToasts.length;
+      if (count <= 1 && toastExpanded) toastExpanded = false;
+      toastDock.dataset.expanded = String(toastExpanded);
+      toastHeader.hidden = !toastExpanded || count === 0;
+      if (toastCount) toastCount.textContent = `${count} Notification${count > 1 ? 's' : ''}`;
+
+      if (!toastExpanded) {
+        toastStack.style.height = count ? `${72 + Math.min(count - 1, 2) * 12}px` : '0px';
+      } else {
+        toastStack.style.height = 'auto';
+      }
+
+      activeToasts.forEach((t, idx) => {
+        if (toastExpanded) {
+          t.el.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          t.el.style.opacity = '1';
+          t.el.style.zIndex = String(100 - idx);
+          t.surf.opacity = 1;
+          t.surf.hidden = false;
+          t.surf.order = 20 + (count - idx);
+        } else {
+          const depth = Math.min(idx, 3);
+          const visible = idx < 3;
+          const ty = -depth * 11;
+          const sc = 1 - depth * 0.055;
+          t.el.style.transform = `translate3d(0, ${ty}px, 0) scale(${sc.toFixed(3)})`;
+          t.el.style.opacity = visible ? String(1 - depth * 0.22) : '0';
+          t.el.style.zIndex = String(100 - idx);
+          t.surf.hidden = !visible;
+          t.surf.opacity = visible ? (1 - depth * 0.18) : 0;
+          t.surf.order = 20 + (3 - depth);
+        }
+      });
+    }
+
+    function removeToast(rec) {
+      const idx = activeToasts.indexOf(rec);
+      if (idx === -1) return;
+      activeToasts.splice(idx, 1);
+      stage.unregister(rec.el);
+      rec.el.remove();
+      layoutToasts();
+    }
+
+    function pushToast(kind) {
+      pulseStageLean();
+      const presets = {
+        success: { badge: '✓', title: 'Shader compiled', sub: 'WebGL2 optical pipeline ready at 120Hz', tint: [0.06, 0.20, 0.16, 0.44] },
+        promise: { badge: '◌', title: 'Uploading LUT texture…', sub: 'Generating 9-tap Gaussian mipmap chain', tint: [0.07, 0.14, 0.24, 0.46] },
+        message: { badge: '✉', title: 'Bilal · Liquid Glass UI', sub: '“Every surface refracts what lives behind it.”', tint: [0.10, 0.11, 0.20, 0.46] },
+        warning: { badge: '!', title: 'High chromatic dispersion', sub: 'Split > 2.0× enabled on prism edges', tint: [0.24, 0.08, 0.12, 0.48] },
+      };
+      const p = presets[kind] || presets.success;
+
+      const el = document.createElement('div');
+      el.className = 'lg-surface lg-toast';
+      el.dataset.kind = kind;
+      el.innerHTML = `
+        <span class="lg-toast-badge">${p.badge}</span>
+        <div class="lg-toast-copy">
+          <strong>${p.title}</strong>
+          <small>${p.sub}</small>
+        </div>
+        <button type="button" class="lg-toast-x" aria-label="Dismiss notification">×</button>
+      `;
+      toastStack.prepend(el);
+
+      const surf = stage.register(el, {
+        preset: 'frosted',
+        layer: 1,
+        order: 24,
+        radius: 20,
+        curve: 4.0,
+        depth: 20,
+        bend: 18,
+        split: 0.48,
+        soft: 2.1,
+        tint: [...p.tint],
+        light: [1.5, 0.72, 13],
+        iridescence: 0.34,
+        shadow: [14, 28, 0.38],
+      });
+
+      const rec = { el, surf };
+      activeToasts.unshift(rec);
+      if (activeToasts.length > 5) removeToast(activeToasts[activeToasts.length - 1]);
+
+      // Start slightly lower then spring into stack
+      el.style.transform = 'translate3d(0, 26px, 0) scale(0.92)';
+      el.style.opacity = '0';
+      requestAnimationFrame(() => layoutToasts());
+
+      // Async Promise toast morphs into success after 1.4s
+      if (kind === 'promise') {
+        const badgeEl = el.querySelector('.lg-toast-badge');
+        badgeEl.innerHTML = '<span class="spinner-ring" style="width:13px;height:13px;" aria-hidden="true"></span>';
+        setTimeout(() => {
+          if (!activeToasts.includes(rec)) return;
+          el.dataset.kind = 'success';
+          badgeEl.textContent = '✓';
+          el.querySelector('strong').textContent = 'LUT uploaded · 4.2ms';
+          el.querySelector('small').textContent = 'Mipmap chain synced to GPU framebuffer';
+          surf.tint = [0.06, 0.22, 0.16, 0.46];
+          surf.pressBoost = 1.0;
+          setTimeout(() => { surf.pressBoost = 0; }, 240);
+        }, 1450);
+      }
+
+      // Close button
+      el.querySelector('.lg-toast-x').addEventListener('click', (e) => {
+        e.stopPropagation();
+        removeToast(rec);
+      });
+
+      // Swipe right to dismiss OR click collapsed pile to expand
+      let swiping = false;
+      let sx = 0;
+      let dx = 0;
+      let moved = false;
+      el.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.lg-toast-x')) return;
+        swiping = true;
+        moved = false;
+        sx = e.clientX;
+        dx = 0;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add('is-swiping');
+      });
+      el.addEventListener('pointermove', (e) => {
+        if (!swiping) return;
+        dx = Math.max(0, e.clientX - sx);
+        if (dx > 5) moved = true;
+        if (moved) {
+          el.style.transform = `translate3d(${dx}px, 0, 0)`;
+          const fade = clamp(1 - dx / 180, 0.15, 1);
+          el.style.opacity = String(fade);
+          surf.opacity = fade;
+        }
+      });
+      function finishSwipe() {
+        if (!swiping) return;
+        swiping = false;
+        el.classList.remove('is-swiping');
+        if (dx > 76) {
+          el.style.transition = 'transform 0.22s ease-out, opacity 0.2s ease-out';
+          el.style.transform = 'translate3d(340px, 0, 0)';
+          el.style.opacity = '0';
+          surf.opacity = 0;
+          setTimeout(() => removeToast(rec), 210);
+        } else if (!moved && !toastExpanded && activeToasts.length > 1) {
+          toastExpanded = true;
+          layoutToasts();
+        } else {
+          layoutToasts();
+        }
+      }
+      el.addEventListener('pointerup', finishSwipe);
+      el.addEventListener('pointercancel', finishSwipe);
+    }
+
+    if (toastCollapseBtn) {
+      toastCollapseBtn.addEventListener('click', () => {
+        toastExpanded = false;
+        layoutToasts();
+      });
+    }
+    if (toastClearBtn) {
+      toastClearBtn.addEventListener('click', () => {
+        while (activeToasts.length) removeToast(activeToasts[0]);
+      });
+    }
+
+    /* --- 4. Motion Stage Buttons (Toast triggers, Dialog & Optical Sweep) --- */
+    stageEl.querySelectorAll('.lg-motion-btn').forEach((btn) => {
+      const variant = btn.dataset.variant || 'clear';
+      let tint = [1, 1, 1, 0.15];
+      if (variant === 'accent') tint = [0.10, 0.52, 1.0, 0.44];
+      else if (variant === 'destructive') tint = [0.95, 0.22, 0.28, 0.44];
+
+      const surf = stage.register(btn, {
+        preset: 'clear',
+        layer: 1,
+        order: 2,
+        radius: 999,
+        depth: 16,
+        bend: 18,
+        split: 0.46,
+        soft: 0.9,
+        tint,
+        light: [1.5, 0.74, 12],
+        shadow: [8, 16, 0.24],
+      });
+      btn.addEventListener('pointerdown', () => { surf.pressBoost = 1.2; btn.classList.add('is-pressed'); });
+      const up = () => { surf.pressBoost = 0; btn.classList.remove('is-pressed'); };
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointerleave', up);
+
+      if (btn.dataset.toastKind) {
+        btn.addEventListener('click', () => pushToast(btn.dataset.toastKind));
+      }
+    });
+
+    /* --- 5. Optical Sweep Wave Buttons --- */
+    const SWEEP_PRESETS = {
+      blue:    { nextScene: 'prism',   color: [0.18, 0.62, 1.0] },
+      emerald: { nextScene: 'aurora',  color: [0.12, 0.92, 0.66] },
+      amber:   { nextScene: 'ventura', color: [1.0, 0.54, 0.20] },
+    };
+
+    function fireSweepFromEl(el, presetKey) {
+      const p = SWEEP_PRESETS[presetKey] || SWEEP_PRESETS.blue;
+      const sr = stageEl.getBoundingClientRect();
+      const br = el.getBoundingClientRect();
+      pulseStageLean();
+      applyMotionSceneUI(p.nextScene);
+      stage.triggerSweep({
+        x: br.left - sr.left + br.width * 0.5,
+        y: br.top - sr.top + br.height * 0.5,
+        color: p.color,
+        nextScene: p.nextScene,
+        duration: 980,
+      });
+    }
+
+    stageEl.querySelectorAll('[data-sweep-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => fireSweepFromEl(btn, btn.dataset.sweepPreset));
+    });
+
+    /* --- 6. Centered Frosted Glass Dialog --- */
+    const dialogEl = document.getElementById('lg-dialog');
+    const dialogBackdrop = document.getElementById('lg-dialog-backdrop');
+    const dialogOpenBtn = document.getElementById('lg-dialog-open');
+    const dialogCancelBtn = document.getElementById('lg-dialog-cancel');
+    const dialogConfirmBtn = document.getElementById('lg-dialog-confirm');
+
+    const dialogSurf = stage.register(dialogEl, {
+      preset: 'frosted',
+      layer: 1,
+      order: 30,
+      radius: 30,
+      curve: 4.0,
+      depth: 32,
+      bend: 28,
+      split: 0.72,
+      zoom: 1.06,
+      soft: 2.35,
+      tint: [0.08, 0.10, 0.18, 0.40],
+      light: [1.6, 0.80, 16],
+      iridescence: 0.45,
+      shadow: [24, 46, 0.52],
+      opacity: 0,
+    });
+    dialogSurf.hidden = true;
+
+    let dialogOpen = false;
+    function setDialog(open) {
+      dialogOpen = open;
+      dialogEl.classList.toggle('is-open', open);
+      dialogBackdrop.classList.toggle('is-open', open);
+      dialogSurf.hidden = !open;
+      dialogSurf.opacity = open ? 1 : 0;
+      if (open && dialogConfirmBtn) dialogConfirmBtn.focus();
+    }
+
+    if (dialogOpenBtn) dialogOpenBtn.addEventListener('click', () => setDialog(true));
+    if (dialogCancelBtn) dialogCancelBtn.addEventListener('click', () => setDialog(false));
+    if (dialogBackdrop) dialogBackdrop.addEventListener('click', () => setDialog(false));
+    if (dialogConfirmBtn) {
+      dialogConfirmBtn.addEventListener('click', () => {
+        setDialog(false);
+        fireSweepFromEl(dialogOpenBtn || stageEl, 'blue');
+        pushToast('success');
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dialogOpen) setDialog(false);
+    });
+
+    return stage;
+  }
+
+  /* ========================================================================
      STAGE 4: SPATIAL MEDIA & CONTROL CENTER (Live Audio Spectrum + Modal Sheet)
      ======================================================================== */
   function initSpatialStage() {
@@ -1585,6 +3075,8 @@
     initHeroStage();
     initOpticsLab();
     initControlsStage();
+    initKitStage();
+    initMotionStage();
     initSpatialStage();
     initDockStage();
     initAnatomyStage();

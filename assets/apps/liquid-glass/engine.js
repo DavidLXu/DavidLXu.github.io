@@ -23,6 +23,7 @@ in vec2 vUv;
 out vec4 fragColor;
 
 uniform int uScene;       // 0: ventura, 1: sonoma, 2: prism, 3: aurora, 4: darkStudio, 5: lightPaper
+uniform int uPrevScene;
 uniform float uTime;
 uniform vec2 uRes;
 uniform float uDark;      // 0 light, 1 dark
@@ -31,6 +32,8 @@ uniform float uHasOverlay;
 uniform sampler2D uCustomTex;
 uniform float uHasCustom;
 uniform vec2 uCustomSize;
+uniform vec4 uSweep;      // (originU, originV, radiusAspect, strength)
+uniform vec3 uSweepColor;
 
 float hash21(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -232,6 +235,14 @@ vec3 sceneEditorial(vec2 uv) {
   return col;
 }
 
+vec3 evalScene(int sc, vec2 uv, float t) {
+  if (sc == 0) return sceneVentura(uv, t);
+  if (sc == 1) return sceneSonoma(uv, t);
+  if (sc == 2) return scenePrism(uv, t);
+  if (sc == 3) return sceneAurora(uv, t);
+  return sceneEditorial(uv);
+}
+
 void main() {
   vec3 col;
   if (uHasCustom > 0.5) {
@@ -247,16 +258,39 @@ void main() {
       uv.x = (uv.x - 0.5) * scale + 0.5;
     }
     col = texture(uCustomTex, clamp(uv, 0.0, 1.0)).rgb;
-  } else if (uScene == 0) {
-    col = sceneVentura(vUv, uTime);
-  } else if (uScene == 1) {
-    col = sceneSonoma(vUv, uTime);
-  } else if (uScene == 2) {
-    col = scenePrism(vUv, uTime);
-  } else if (uScene == 3) {
-    col = sceneAurora(vUv, uTime);
+  } else if (uSweep.w > 0.001) {
+    // Real-time optical chromatic Sweep wave transitioning between scenes
+    float aspect = uRes.x / max(uRes.y, 1.0);
+    vec2 delta = vUv - uSweep.xy;
+    vec2 p = vec2(delta.x * aspect, delta.y);
+    float dist = length(p);
+    vec2 dir = p / max(dist, 1e-4);
+    float edge = dist - uSweep.z;
+    float band = exp(-pow(edge / 0.145, 2.0)) * uSweep.w;
+    float crest = exp(-pow(edge / 0.036, 2.0)) * uSweep.w;
+    vec2 push = vec2(dir.x / aspect, dir.y) * band * 0.042;
+    vec2 disp = vec2(dir.x / aspect, dir.y) * band * 0.015;
+    float reveal = smoothstep(0.055, -0.055, edge);
+
+    vec2 uvR = clamp(vUv - push + disp, 0.0, 1.0);
+    vec2 uvG = clamp(vUv - push, 0.0, 1.0);
+    vec2 uvB = clamp(vUv - push - disp, 0.0, 1.0);
+
+    vec3 nextCol = vec3(
+      evalScene(uScene, uvR, uTime).r,
+      evalScene(uScene, uvG, uTime).g,
+      evalScene(uScene, uvB, uTime).b
+    );
+    vec3 prevCol = vec3(
+      evalScene(uPrevScene, uvR, uTime).r,
+      evalScene(uPrevScene, uvG, uTime).g,
+      evalScene(uPrevScene, uvB, uTime).b
+    );
+    col = mix(prevCol, nextCol, reveal);
+    col += uSweepColor * pow(band, 1.2) * 0.72;
+    col += mix(uSweepColor, vec3(1.0), 0.65) * crest * 0.42;
   } else {
-    col = sceneEditorial(vUv);
+    col = evalScene(uScene, vUv, uTime);
   }
 
   // Composite crisp 2D canvas overlay (editorial typography, calibration grid, audio bars)
@@ -619,6 +653,9 @@ void main() {
       this.stageEl = stageEl;
       this.options = options;
       this.scene = options.scene || stageEl.dataset.scene || 'ventura';
+      this.prevScene = this.scene;
+      this.sweep = { active: false, start: 0, duration: 920, origin: [0.5, 0.5], color: [0.22, 0.62, 1.0] };
+      this._regSeq = 0;
       this.dark = options.dark !== undefined ? options.dark : true;
       this.animated = options.animated || false;
       this.overlayPainter = options.overlayPainter || null;
@@ -680,6 +717,7 @@ void main() {
 
       this.bgLoc = {
         uScene: gl.getUniformLocation(this.bgProg, 'uScene'),
+        uPrevScene: gl.getUniformLocation(this.bgProg, 'uPrevScene'),
         uTime: gl.getUniformLocation(this.bgProg, 'uTime'),
         uRes: gl.getUniformLocation(this.bgProg, 'uRes'),
         uDark: gl.getUniformLocation(this.bgProg, 'uDark'),
@@ -688,6 +726,8 @@ void main() {
         uCustomTex: gl.getUniformLocation(this.bgProg, 'uCustomTex'),
         uHasCustom: gl.getUniformLocation(this.bgProg, 'uHasCustom'),
         uCustomSize: gl.getUniformLocation(this.bgProg, 'uCustomSize'),
+        uSweep: gl.getUniformLocation(this.bgProg, 'uSweep'),
+        uSweepColor: gl.getUniformLocation(this.bgProg, 'uSweepColor'),
       };
 
       this.blitLoc = {
@@ -821,9 +861,29 @@ void main() {
     }
 
     setScene(sceneName) {
+      this.prevScene = this.scene;
       this.scene = sceneName;
       if (sceneName !== 'custom') this.customImage = null;
       this.stageEl.dataset.scene = sceneName;
+      this.dirtyBackdrop = true;
+    }
+
+    triggerSweep(opts = {}) {
+      const originX = opts.x !== undefined ? opts.x / Math.max(this.cssW || 1, 1) : 0.5;
+      const originY = opts.y !== undefined ? 1 - opts.y / Math.max(this.cssH || 1, 1) : 0.5;
+      this.prevScene = this.scene;
+      if (opts.nextScene) {
+        this.scene = opts.nextScene;
+        if (opts.nextScene !== 'custom') this.customImage = null;
+        this.stageEl.dataset.scene = opts.nextScene;
+      }
+      this.sweep = {
+        active: true,
+        start: performance.now(),
+        duration: opts.duration || 950,
+        origin: [Math.min(1, Math.max(0, originX)), Math.min(1, Math.max(0, originY))],
+        color: opts.color || [0.22, 0.62, 1.0],
+      };
       this.dirtyBackdrop = true;
     }
 
@@ -855,6 +915,8 @@ void main() {
       const entry = {
         el,
         layer: config.layer || 0,
+        order: config.order || 0,
+        _seq: ++this._regSeq,
         preset: config.preset || 'clear',
         depth: config.depth ?? preset.depth,
         bend: config.bend ?? preset.bend,
@@ -937,10 +999,41 @@ void main() {
       gl.bindVertexArray(this.vao);
 
       const sceneIdx = SCENE_MAP[this.scene] ?? 0;
+      const prevIdx = SCENE_MAP[this.prevScene] ?? sceneIdx;
       gl.uniform1i(this.bgLoc.uScene, sceneIdx);
+      gl.uniform1i(this.bgLoc.uPrevScene, prevIdx);
       gl.uniform1f(this.bgLoc.uTime, timeSec);
       gl.uniform2f(this.bgLoc.uRes, this.pxW, this.pxH);
       gl.uniform1f(this.bgLoc.uDark, this.dark ? 1.0 : 0.0);
+
+      let sweepRadius = 0;
+      let sweepStrength = 0;
+      if (this.sweep && this.sweep.active) {
+        const p = Math.min(1, Math.max(0, (performance.now() - this.sweep.start) / this.sweep.duration));
+        const eased = 1 - Math.pow(1 - p, 2.4);
+        const aspect = this.pxW / Math.max(this.pxH, 1);
+        const maxR = Math.hypot(aspect, 1.0) + 0.35;
+        sweepRadius = eased * maxR;
+        sweepStrength = Math.sin(p * Math.PI) * (1 - p * 0.28);
+        if (p >= 1) {
+          this.sweep.active = false;
+          this.prevScene = this.scene;
+          sweepStrength = 0;
+        }
+      }
+      gl.uniform4f(
+        this.bgLoc.uSweep,
+        this.sweep.origin[0],
+        this.sweep.origin[1],
+        sweepRadius,
+        sweepStrength
+      );
+      gl.uniform3f(
+        this.bgLoc.uSweepColor,
+        this.sweep.color[0],
+        this.sweep.color[1],
+        this.sweep.color[2]
+      );
 
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, this.overlayTex);
@@ -1040,7 +1133,7 @@ void main() {
       this.lightDir[0] /= lLen;
       this.lightDir[1] /= lLen;
 
-      const needsAnimatedBg = this.animated || this.scene === 'aurora' || this.scene === 'prism';
+      const needsAnimatedBg = this.animated || this.scene === 'aurora' || this.scene === 'prism' || (this.sweep && this.sweep.active);
       if (this.dirtyBackdrop || needsAnimatedBg) {
         this._updateBackdrop(timeSec);
       }
@@ -1052,6 +1145,9 @@ void main() {
         if (entry.layer >= 1) layer1.push(entry);
         else layer0.push(entry);
       }
+      const byOrder = (a, b) => (a.order - b.order) || (a._seq - b._seq);
+      layer0.sort(byOrder);
+      layer1.sort(byOrder);
 
       const hasLayer1 = layer1.length > 0;
 

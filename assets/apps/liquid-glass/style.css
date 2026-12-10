@@ -985,7 +985,1155 @@ button { font: inherit; color: inherit; }
 }
 .menu-toast.is-visible { opacity: 1; transform: translateY(0); }
 
-/* ---------- Section 04: Spatial Media & Control Center ---------- */
+/* ---------- Section 04 & 05: Extended Liquid Glass UI Kit ---------- */
+#kit-stage,
+#motion-stage {
+  min-height: 600px;
+  --kit-dur: 0.42s;
+  --kit-ease: cubic-bezier(0.22, 1.32, 0.36, 1);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#kit-stage[data-tempo="quick"],
+#motion-stage[data-tempo="quick"] {
+  --kit-dur: 0.24s;
+  --kit-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+#kit-stage.is-light-scene .controls-grid,
+#motion-stage.is-light-scene .controls-grid {
+  color: #111622;
+}
+#motion-stage.is-leaning {
+  transform: scale(0.992);
+}
+
+.lg-card-note {
+  margin: -6px 0 2px;
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: 0.78;
+}
+
+.lg-micro-chip {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  color: inherit;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, transform 0.14s;
+}
+.lg-micro-chip:hover { background: rgba(255, 255, 255, 0.20); }
+.lg-micro-chip:active { transform: scale(0.95); }
+.lg-micro-chip[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+.is-light-scene .lg-micro-chip {
+  border-color: rgba(15, 20, 32, 0.18);
+  background: rgba(15, 20, 32, 0.06);
+}
+.is-light-scene .lg-micro-chip:hover { background: rgba(15, 20, 32, 0.12); }
+.is-light-scene .lg-micro-chip[aria-pressed="true"] {
+  background: rgba(15, 20, 32, 0.16);
+  border-color: rgba(15, 20, 32, 0.38);
+}
+
+/* Keyframes inspired by liquidglass.onemorethink.dev */
+@keyframes glass-letter {
+  from { opacity: 0; filter: blur(8px) brightness(0.4); transform: translateY(3px); }
+  to   { opacity: 1; filter: blur(0) brightness(1); transform: translateY(0); }
+}
+.lg-letter {
+  display: inline-block;
+  animation: glass-letter var(--kit-dur, 0.38s) ease-out both;
+  animation-delay: calc(var(--c, 0) * 14ms);
+}
+
+@keyframes glass-draw {
+  from { stroke-dashoffset: 28; }
+  to   { stroke-dashoffset: 0; }
+}
+.lg-draw-check {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 0;
+  animation: glass-draw 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.08s both;
+}
+
+@keyframes glass-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+.is-shaking {
+  animation: glass-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* --- 1. Action Button (Droplet Merge) --- */
+.lg-action-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lg-action-cluster {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+}
+
+.lg-action-main {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  min-width: 176px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: #fff;
+  cursor: pointer;
+  transition: transform var(--kit-dur) var(--kit-ease), min-width var(--kit-dur) var(--kit-ease);
+}
+.lg-action-main:active { transform: scale(0.95); }
+.lg-action-cluster[data-state="done"] .lg-action-main {
+  min-width: 190px;
+}
+.lg-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lg-action-icon:empty { display: none; }
+.lg-action-icon svg { width: 16px; height: 16px; }
+
+.lg-action-droplet {
+  position: relative;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition:
+    transform var(--kit-dur) var(--kit-ease),
+    opacity 0.24s ease,
+    margin-left var(--kit-dur) var(--kit-ease);
+}
+.lg-action-droplet svg { width: 18px; height: 18px; }
+.lg-action-cluster:hover[data-state="idle"] .lg-action-droplet {
+  transform: translateX(3px) scale(1.06);
+}
+.lg-action-cluster[data-state="loading"] .lg-action-droplet,
+.lg-action-cluster[data-state="done"] .lg-action-droplet {
+  transform: translateX(-52px) scale(0.45);
+  margin-left: -56px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lg-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* --- 2. Slide to Confirm --- */
+.lg-slide-track {
+  position: relative;
+  height: 54px;
+  width: 100%;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  padding: 5px;
+}
+.lg-slide-track.is-dragging { cursor: grabbing; }
+
+.lg-slide-fill {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  bottom: 4px;
+  width: 46px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.34), rgba(52, 211, 153, 0.52));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.lg-slide-track.is-dragging .lg-slide-fill,
+.lg-slide-track.is-confirmed .lg-slide-fill {
+  opacity: 1;
+}
+
+@keyframes slide-shimmer {
+  0% { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+.lg-slide-label {
+  position: relative;
+  z-index: 2;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding-left: 24px;
+  background: linear-gradient(105deg, rgba(255,255,255,0.45) 35%, rgba(255,255,255,1) 50%, rgba(255,255,255,0.45) 65%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: slide-shimmer 2.4s linear infinite;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.is-light-scene .lg-slide-label {
+  background: linear-gradient(105deg, rgba(15,20,32,0.42) 35%, rgba(15,20,32,0.96) 50%, rgba(15,20,32,0.42) 65%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.lg-slide-track.is-confirmed .lg-slide-label {
+  padding-left: 0;
+  padding-right: 26px;
+  animation: none;
+  background: none;
+  color: inherit;
+}
+
+.lg-slide-thumb {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 56px;
+  height: 44px;
+  border-radius: 999px;
+  transform: translate3d(0, -50%, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, width, height;
+  transition: width 0.22s var(--kit-ease), height 0.22s var(--kit-ease), color 0.18s;
+}
+.lg-slide-track.is-dragging .lg-slide-thumb {
+  width: 68px;
+  height: 48px;
+  color: #fff;
+}
+.lg-slide-track.is-confirmed .lg-slide-thumb {
+  color: #fff;
+}
+.lg-slide-thumb svg { width: 18px; height: 18px; }
+.lg-slide-thumb .slide-icon-check { display: none; }
+.lg-slide-track.is-confirmed .slide-icon-arrow { display: none; }
+.lg-slide-track.is-confirmed .slide-icon-check { display: block; }
+
+/* --- 3. Button Group (Shared Lens + Hover Reveal) --- */
+.lg-btn-group {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 5px;
+  border-radius: 999px;
+  gap: 2px;
+  transition: transform 0.26s var(--kit-ease);
+}
+.lg-btn-group:hover {
+  transform: scale(1.028);
+}
+
+.lg-group-item {
+  border: 0;
+  background: transparent;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  cursor: pointer;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.18s ease, padding 0.24s var(--kit-ease), gap 0.24s var(--kit-ease);
+}
+.lg-group-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+.lg-reveal-word {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 0.28s var(--kit-ease), opacity 0.2s ease;
+}
+.lg-group-item:hover,
+.lg-group-item:focus-visible,
+.lg-group-item[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 0 13px;
+  gap: 6px;
+}
+.is-light-scene .lg-group-item:hover,
+.is-light-scene .lg-group-item:focus-visible,
+.is-light-scene .lg-group-item[aria-pressed="true"] {
+  background: rgba(15, 20, 32, 0.10);
+}
+.lg-group-item:hover .lg-reveal-word,
+.lg-group-item:focus-visible .lg-reveal-word,
+.lg-group-item[aria-pressed="true"] .lg-reveal-word {
+  max-width: 70px;
+  opacity: 1;
+}
+.lg-group-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+.is-light-scene .lg-group-sep { background: rgba(15, 20, 32, 0.16); }
+
+/* --- 4. Glass Cap Checkboxes --- */
+.lg-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lg-check-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.lg-checkbox {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lg-checkbox-fill {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s var(--kit-ease);
+}
+.is-light-scene .lg-checkbox-fill {
+  border-color: rgba(15, 20, 32, 0.28);
+  background: rgba(15, 20, 32, 0.06);
+}
+.lg-checkbox-fill svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.16s ease, transform 0.22s var(--kit-ease);
+}
+.lg-checkbox[aria-checked="true"] .lg-checkbox-fill { border-color: transparent; }
+.lg-checkbox[aria-checked="true"][data-color="blue"] .lg-checkbox-fill { background: #0a84ff; }
+.lg-checkbox[aria-checked="true"][data-color="emerald"] .lg-checkbox-fill { background: #10b981; }
+.lg-checkbox[aria-checked="true"][data-color="rose"] .lg-checkbox-fill { background: #f43f5e; }
+.lg-checkbox[aria-checked="true"] .lg-checkbox-fill svg {
+  opacity: 1;
+  transform: scale(1);
+}
+.lg-checkbox[aria-checked="true"] .lg-checkbox-fill path {
+  stroke-dasharray: 22;
+  animation: glass-draw 0.34s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.lg-checkbox-cap {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.22s var(--kit-ease);
+}
+.lg-checkbox-cap::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.14) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.62), inset 0 -1px 1px rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+.lg-checkbox.is-pressed .lg-checkbox-cap {
+  transform: scale(1.26);
+}
+
+/* --- 5. Marquee Lens Badges --- */
+.lg-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@keyframes badge-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.lg-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 108px;
+  height: 28px;
+  border-radius: 999px;
+  overflow: hidden;
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.lg-badge-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: badge-marquee 5.6s linear infinite;
+}
+.lg-badge:hover .lg-badge-track { animation-play-state: paused; }
+
+/* --- 6. Glass Input (Pinching Clear Droplet & Validation Shake) --- */
+.lg-input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lg-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-input-shell {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+}
+.lg-input-shell input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+}
+.lg-input-shell input::placeholder {
+  color: rgba(255, 255, 255, 0.52);
+}
+.is-light-scene .lg-input-shell input::placeholder {
+  color: rgba(15, 20, 32, 0.45);
+}
+
+.lg-droplet-clear {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    transform var(--kit-dur) var(--kit-ease),
+    opacity 0.22s ease,
+    width var(--kit-dur) var(--kit-ease),
+    margin-left var(--kit-dur) var(--kit-ease);
+}
+.lg-droplet-clear svg { width: 15px; height: 15px; }
+.lg-input-row[data-has-value="false"] .lg-droplet-clear {
+  width: 0;
+  margin-left: -8px;
+  opacity: 0;
+  transform: translateX(-20px) scale(0.35);
+  pointer-events: none;
+}
+
+.lg-input-feedback {
+  min-height: 20px;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 0 12px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease, transform 0.24s var(--kit-ease);
+}
+.lg-input-feedback.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lg-input-feedback.is-error { color: #fda4af; }
+.lg-input-feedback.is-ok { color: #6ee7b7; }
+.is-light-scene .lg-input-feedback.is-error { color: #dc2626; }
+.is-light-scene .lg-input-feedback.is-ok { color: #059669; }
+
+/* --- 7. Multi-Layer Glass Search --- */
+.lg-search-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lg-search-shell {
+  border-radius: 22px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  transition: border-radius 0.28s ease;
+}
+.lg-search-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-search-ico { width: 16px; height: 16px; opacity: 0.72; flex-shrink: 0; }
+.lg-search-top input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+}
+.lg-search-top input::placeholder { color: rgba(255, 255, 255, 0.52); }
+.is-light-scene .lg-search-top input::placeholder { color: rgba(15, 20, 32, 0.45); }
+.lg-search-clear {
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: inherit;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.lg-search-results {
+  max-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 0;
+  opacity: 0;
+  transition: max-height 0.34s var(--kit-ease), opacity 0.22s ease, margin-top 0.24s ease;
+}
+.lg-search-wrap[data-expanded="true"] .lg-search-results {
+  max-height: 168px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 1;
+}
+.is-light-scene .lg-search-wrap[data-expanded="true"] .lg-search-results {
+  border-top-color: rgba(15, 20, 32, 0.12);
+}
+.lg-search-hit {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s;
+}
+.lg-search-hit:hover,
+.lg-search-hit.is-active { background: rgba(255, 255, 255, 0.15); }
+.is-light-scene .lg-search-hit:hover,
+.is-light-scene .lg-search-hit.is-active { background: rgba(15, 20, 32, 0.08); }
+.lg-search-hit small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  opacity: 0.64;
+}
+
+.lg-search-buds {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  max-height: 44px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: max-height 0.3s var(--kit-ease), opacity 0.22s ease, transform 0.3s var(--kit-ease);
+}
+.lg-search-wrap[data-expanded="true"] .lg-search-buds {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-16px) scale(0.88);
+  pointer-events: none;
+}
+.lg-bud-pill {
+  border: 0;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.18s var(--kit-ease);
+}
+.lg-bud-pill:hover { transform: translateY(-1px) scale(1.04); }
+
+/* --- 8. Liquid Select & Unfolding Popover --- */
+.lg-select-trigger {
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 18px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: transform 0.2s var(--kit-ease);
+}
+.lg-select-trigger:active { transform: scale(0.98); }
+.lg-select-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.lg-select-val { flex: 1; text-align: left; }
+.lg-select-chev {
+  width: 16px;
+  height: 16px;
+  opacity: 0.72;
+  transition: transform 0.26s var(--kit-ease);
+}
+.lg-select-trigger[aria-expanded="true"] .lg-select-chev {
+  transform: rotate(180deg);
+}
+
+.lg-select-neck {
+  position: absolute;
+  z-index: 21;
+  width: 56px;
+  height: 14px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleY(0.2);
+  transition: opacity 0.18s ease, transform 0.24s var(--kit-ease);
+}
+.lg-select-neck.is-open {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.lg-select-list {
+  position: absolute;
+  z-index: 22;
+  width: 280px;
+  padding: 8px;
+  border-radius: 22px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: top center;
+  transform: translateY(-10px) scaleY(0.84) scaleX(0.95);
+  transition: opacity 0.2s ease, transform var(--kit-dur) var(--kit-ease);
+}
+.lg-select-list.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scaleY(1) scaleX(1);
+}
+.lg-select-list button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s;
+}
+.lg-select-list button:hover,
+.lg-select-list button[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.16);
+}
+.lg-select-list strong { display: block; font-size: 13px; font-weight: 600; }
+.lg-select-list small { display: block; font-size: 11px; opacity: 0.68; }
+.lg-opt-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.lg-opt-check { margin-left: auto; font-size: 13px; opacity: 0; }
+.lg-select-list button[aria-selected="true"] .lg-opt-check { opacity: 1; }
+
+.lg-popover-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lg-selection-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.lg-popover-card {
+  position: absolute;
+  z-index: 24;
+  width: 286px;
+  border-radius: 24px;
+  padding: 16px 18px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center bottom;
+  transform: translateY(10px) scale(0.76);
+  transition: opacity 0.2s ease, transform var(--kit-dur) var(--kit-ease);
+}
+.lg-popover-card.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.lg-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.lg-popover-close {
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.lg-popover-sub {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.78;
+  line-height: 1.5;
+}
+.lg-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 550;
+}
+.lg-popover-pills,
+.lg-popover-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lg-pop-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.16s;
+}
+.lg-pop-dot[aria-pressed="true"] {
+  border-color: #fff;
+  transform: scale(1.18);
+}
+
+/* --- 9. Date Reel (Drum Wheel Picker) --- */
+.lg-reel-frame {
+  position: relative;
+  height: 184px;
+  display: grid;
+  grid-template-columns: 1fr 0.72fr 1.05fr;
+  gap: 4px;
+  overflow: hidden;
+  border-radius: 20px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+}
+.lg-reel-lens {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 40px;
+  transform: translateY(-50%);
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 4;
+}
+.lg-reel-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0.10));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+}
+.lg-reel-col {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  cursor: ns-resize;
+  touch-action: none;
+  z-index: 3;
+}
+.lg-reel-col:focus-visible { outline: 1px solid rgba(255,255,255,0.4); border-radius: 12px; }
+.lg-reel-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  will-change: transform;
+}
+.lg-reel-item {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.42;
+  transform: scale(0.92);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  user-select: none;
+}
+.lg-reel-item.is-selected {
+  opacity: 1;
+  transform: scale(1.04);
+}
+.lg-reel-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lg-reel-preset {
+  border: 0;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.18s var(--kit-ease);
+}
+.lg-reel-preset:active { transform: scale(0.95); }
+
+/* --- 10. Morphing Glass Accordion (Pills & Parting Tiles) --- */
+.lg-acc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.lg-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lg-accordion[data-variant="pills"] .lg-acc-item {
+  width: 68%;
+  border-radius: 999px;
+  transition:
+    width 0.42s var(--kit-ease),
+    border-radius 0.36s ease,
+    margin 0.32s var(--kit-ease);
+}
+.lg-accordion[data-variant="pills"] .lg-acc-item.is-open {
+  width: 100%;
+  border-radius: 22px;
+}
+
+.lg-accordion[data-variant="tiles"] {
+  gap: 2px;
+}
+.lg-accordion[data-variant="tiles"] .lg-acc-item {
+  width: 100%;
+  border-radius: 10px;
+  transition:
+    margin 0.34s var(--kit-ease),
+    border-radius 0.34s ease;
+}
+.lg-accordion[data-variant="tiles"] .lg-acc-item:first-child { border-radius: 20px 20px 10px 10px; }
+.lg-accordion[data-variant="tiles"] .lg-acc-item:last-child { border-radius: 10px 10px 20px 20px; }
+.lg-accordion[data-variant="tiles"] .lg-acc-item.is-open {
+  margin: 8px 0;
+  border-radius: 22px;
+}
+
+.lg-acc-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.lg-acc-plus {
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.3s var(--kit-ease);
+}
+.lg-acc-item.is-open .lg-acc-plus {
+  transform: rotate(45deg);
+}
+.lg-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s var(--kit-ease);
+}
+.lg-acc-item.is-open .lg-acc-body {
+  grid-template-rows: 1fr;
+}
+.lg-acc-inner {
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1.55;
+  opacity: 0;
+  padding: 0 16px;
+  transition: opacity 0.24s ease, padding-bottom 0.3s ease;
+}
+.lg-acc-item.is-open .lg-acc-inner {
+  opacity: 0.84;
+  padding-bottom: 14px;
+}
+
+/* --- 11. Stacked Glass Toasts (Pile -> Expand -> Swipe Dismiss) --- */
+.lg-toast-dock {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  z-index: 26;
+  width: min(326px, calc(100% - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.lg-toast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  color: #fff;
+  pointer-events: auto;
+}
+.lg-toast-header[hidden] { display: none; }
+.is-light-scene .lg-toast-header { color: #111622; }
+.lg-toast-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.lg-toast-actions {
+  display: flex;
+  gap: 6px;
+}
+.lg-toast-hdr-btn {
+  border: 0;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lg-toast-stack {
+  position: relative;
+  min-height: 0;
+  pointer-events: auto;
+}
+.lg-toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  padding: 12px 14px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform, opacity;
+  transition: transform 0.36s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.26s ease;
+}
+.lg-toast.is-swiping {
+  cursor: grabbing;
+  transition: none;
+}
+.lg-toast-dock[data-expanded="true"] .lg-toast {
+  position: relative;
+  bottom: auto;
+  margin-top: 8px;
+}
+.lg-toast-dock[data-expanded="true"] .lg-toast:first-child {
+  margin-top: 0;
+}
+.lg-toast-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+}
+.lg-toast[data-kind="success"] .lg-toast-badge { background: rgba(16, 185, 129, 0.55); }
+.lg-toast[data-kind="warning"] .lg-toast-badge { background: rgba(244, 63, 94, 0.55); }
+.lg-toast[data-kind="promise"] .lg-toast-badge { background: rgba(56, 189, 248, 0.45); }
+.lg-toast-copy { flex: 1; min-width: 0; }
+.lg-toast-copy strong { display: block; font-size: 13px; font-weight: 650; line-height: 1.25; }
+.lg-toast-copy small { display: block; font-size: 11.5px; opacity: 0.78; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-toast-x {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* --- 12. Centered Frosted Glass Dialog --- */
+.lg-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  background: rgba(5, 8, 16, 0.44);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.lg-dialog-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.lg-dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 30;
+  width: min(430px, calc(100% - 36px));
+  border-radius: 30px;
+  padding: 26px 28px;
+  color: #fff;
+  transform: translate(-50%, -44%) scale(0.88);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.36s cubic-bezier(0.22, 1.38, 0.36, 1), opacity 0.22s ease;
+}
+.lg-dialog.is-open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+.lg-dialog h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; }
+.lg-dialog p { margin: 0 0 18px; font-size: 13.5px; opacity: 0.84; line-height: 1.6; }
+.lg-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-badge-track,
+  .lg-slide-label,
+  .lg-draw-check,
+  .lg-letter {
+    animation: none !important;
+  }
+}
+
+/* ---------- Section 06: Spatial Media & Control Center ---------- */
 #spatial-stage {
   min-height: 540px;
 }
@@ -1470,4 +2618,6 @@ button { font: inherit; color: inherit; }
   .sp-capsule { width: 100%; min-height: 76px; flex-direction: row; padding: 12px 18px; }
   .lg-dock { gap: 7px; padding: 10px; }
   .lg-dock-item { width: 40px; height: 40px; border-radius: 12px; }
+  .lg-accordion[data-variant="pills"] .lg-acc-item { width: 84%; }
+  .lg-input-row { flex-wrap: wrap; }
 }
