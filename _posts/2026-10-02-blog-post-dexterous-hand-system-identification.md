@@ -423,5 +423,3 @@ Policy 并不是把运动发送到一片空白的数学空间里。它把 reques
 **参考：** [PACE repository](https://github.com/leggedrobotics/pace-sim2real) · [PACE paper](https://arxiv.org/abs/2509.06342)
 
 </div>
-
-{% include sysid-blog-diagrams.html %}

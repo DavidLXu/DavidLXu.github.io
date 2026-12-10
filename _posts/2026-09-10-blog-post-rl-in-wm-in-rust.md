@@ -309,5 +309,3 @@ open visualize.html
 macOS 的最后一条命令打开回放页面，再加载 `runs/eval-ppo.json`。把 checkpoint 改为 `checkpoints/bc20-seed1.json`，就能查看行为克隆基线。[README](https://github.com/DavidLXu/RL-in-WM-in-Rust) 给出了各阶段的独立训练命令。我希望下一轮能拿出的结果，是在明确的数据预算下，经过模型训练后，策略在物理仿真器里确实更好了。
 
 </div>
-
-{% include rl-wm-blog-diagrams.html %}
