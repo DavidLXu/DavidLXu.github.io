@@ -14,9 +14,10 @@
 
 <!-- Support for Mermaid -->
 <script>
-  // Mermaid measures diagrams inside a hidden language block as zero-sized.
-  // Keep each diagram's source before rendering, then re-render a collapsed
-  // diagram once its language block becomes visible.
+  /* Mermaid measures diagrams inside a hidden language block as zero-sized.
+     Keep each diagram's source before rendering, then re-render a collapsed
+     diagram once its language block becomes visible. The site minifies HTML,
+     so use block comments only inside these scripts. */
   (function () {
     const originals = new Map();
     document.querySelectorAll('[data-lang] code.language-mermaid').forEach(code => {
@@ -30,7 +31,7 @@
           const block = code.closest('[data-lang]');
           if (getComputedStyle(block).display === 'none') continue;
           const svg = code.querySelector('svg');
-          // Initial rendering belongs to the Mermaid loader below.
+          /* Initial rendering belongs to the Mermaid loader below. */
           if (!svg || svg.viewBox.baseVal.width > 20) continue;
           const {default: mermaid} = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
           code.removeAttribute('data-processed');
