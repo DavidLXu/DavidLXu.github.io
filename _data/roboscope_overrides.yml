@@ -209,3 +209,10 @@
     embodiment: [humanoid]
     data: [simulation, force]
   reason: "Sections III–VI transfer pretrained humanoid whole-body motion-tracking controllers (SONIC, SuperMimic) from Unitree G1 to Unitree H2, Unitree R1, and Booster T1 via agentic weight editing and closed-form kinematic mapping in MuJoCo simulation without gradient-based target training, using proprioceptive joint/base state history (force facet) and domain-randomized sim-to-real deployment on a physical Unitree H2."
+/posts/2026/12/dex-dagger-paper-notes/:
+  facets:
+    task: [in_hand, assembly, long_horizon]
+    method: [imitation]
+    embodiment: [bimanual, dexterous_hand]
+    data: [vision, teleop, force]
+  reason: "Sections 3–5 present remote compliant DAgger (weighted imitation learning) for post-training a visual GR00T 2 policy on six real-world long-horizon, in-hand manipulation, tool-use, and precise insertion tasks using a Tianji Marvin M6 dual-arm robot with two 22-DoF SharpaWave hands, initial teleoperated demonstrations, and a 16-DoF kinematically matched active leader glove rendering policy-intention and contact-torque force feedback."
