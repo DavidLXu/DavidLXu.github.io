@@ -216,3 +216,10 @@
     embodiment: [bimanual, dexterous_hand]
     data: [vision, teleop, force]
   reason: "Sections 3–5 present remote compliant DAgger (weighted imitation learning) for post-training a visual GR00T 2 policy on six real-world long-horizon, in-hand manipulation, tool-use, and precise insertion tasks using a Tianji Marvin M6 dual-arm robot with two 22-DoF SharpaWave hands, initial teleoperated demonstrations, and a 16-DoF kinematically matched active leader glove rendering policy-intention and contact-torque force feedback."
+/posts/2026/12/kin-pi-paper-notes/:
+  facets:
+    task: [locomotion]
+    method: [world_model]
+    embodiment: [humanoid]
+    data: [simulation, force]
+  reason: "Project release and codebase train a 3.25M physics-normalized kinematic-tree Transformer policy for zero-shot cross-embodiment humanoid whole-body motion tracking across 18 MuJoCo humanoids using per-topology differentiable MLP world models, proprioceptive joint/root states, variable-impedance control, and foot ground-reaction-force supervision in MuJoCo-Warp simulation."
