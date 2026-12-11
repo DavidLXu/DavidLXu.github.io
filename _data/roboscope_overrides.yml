@@ -230,3 +230,10 @@
     embodiment: [humanoid, mobile, single_arm]
     data: [simulation, vision, human_video]
   reason: "Flexion's FUSE report (3 Dec 2026) trains 91 skills via large-scale RL in a kernel-customized Newton GPU simulator with real-to-sim-to-real calibration and zero-shot sim-to-real deployment across 15+ platforms (humanoids including Unitree G1/H2 and Oli, mobile manipulators, and fixed arms including OpenArm). Skills span rough-terrain locomotion, door/fridge/box manipulation, and contact-rich tube, ring-on-peg, and sub-millimeter Ethernet plug insertion, using simulated rollouts, perceptive vision policies, and single human demonstration recordings retargeted into simulation."
+/posts/2026/12/caging-in-time-paper-notes/:
+  facets:
+    task: [manipulation]
+    method: [planning]
+    embodiment: [single_arm]
+    data: []
+  reason: "Sections 4-7: set-based open-loop planning that verifies PSS containment, using CBF-CLF QP for ball balancing; planar pushing and ball balancing/catching on a single Franka Panda arm. Cameras are used only for evaluation and to trigger catching, so no data facet applies."
