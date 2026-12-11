@@ -223,3 +223,10 @@
     embodiment: [humanoid]
     data: [simulation, force]
   reason: "Sections III–V train a single morphology-conditioned humanoid whole-body motion tracker via model-based RL with a differentiable world model across 15 template humanoids and 285 procedurally generated bodies in simulation using online GPU IK retargeting of BONES-SEED clips and canonicalized pelvis-IMU plus joint proprioceptive histories (force facet; simulation-only evaluation on 16 unseen humanoids)."
+/posts/2026/12/fuse-post-training-robot-learning-paper-notes/:
+  facets:
+    task: [locomotion, manipulation, assembly]
+    method: [rl, sim2real]
+    embodiment: [humanoid, mobile, single_arm]
+    data: [simulation, vision, human_video]
+  reason: "Flexion's FUSE report (3 Dec 2026) trains 91 skills via large-scale RL in a kernel-customized Newton GPU simulator with real-to-sim-to-real calibration and zero-shot sim-to-real deployment across 15+ platforms (humanoids including Unitree G1/H2 and Oli, mobile manipulators, and fixed arms including OpenArm). Skills span rough-terrain locomotion, door/fridge/box manipulation, and contact-rich tube, ring-on-peg, and sub-millimeter Ethernet plug insertion, using simulated rollouts, perceptive vision policies, and single human demonstration recordings retargeted into simulation."
