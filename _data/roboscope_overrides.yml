@@ -237,3 +237,10 @@
     embodiment: [single_arm]
     data: []
   reason: "Sections 4-7: set-based open-loop planning that verifies PSS containment, using CBF-CLF QP for ball balancing; planar pushing and ball balancing/catching on a single Franka Panda arm. Cameras are used only for evaluation and to trigger catching, so no data facet applies."
+/posts/2026/12/intact-paper-notes/:
+  facets:
+    task: [manipulation, navigation]
+    method: [world_model, representation, planning, sim2real]
+    embodiment: [single_arm, bimanual]
+    data: [vision, simulation]
+  reason: "Sections III-IV: end-to-end JEPA world model jointly trained with an isomorphic local/goal intent-to-action operator to learn action-aligned representations, supporting search-free Direct rollouts and optional Guarded A local CEM verification. Evaluated from RGB pixels alone on simulated PushT, OGBench Cube (single arm), DMC Reacher, and TwoRoom (navigation), plus zero-shot sim-to-real ClickBell deployment on an AgileX Piper dual-arm platform."
