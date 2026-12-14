@@ -1,0 +1,121 @@
+---
+layout: null
+title: "Design Index · Lixin Xu"
+permalink: /apps/design/
+author_profile: false
+excerpt: "探索 300 份品牌设计规范，按风格、行业和主色检索，收藏配色并下载 DESIGN.md。"
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.excerpt }}">
+  <title>{{ page.title }}</title>
+  <link rel="canonical" href="{{ site.url | default: 'https://davidlxu.github.io' }}{{ page.url | relative_url }}">
+  {% assign design_assets = '/assets/apps/design/' | relative_url %}
+  <link rel="icon" href="{{ design_assets }}fan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ design_assets }}covers.css">
+  <link rel="stylesheet" href="{{ design_assets }}style.css">
+  <script src="{{ design_assets }}app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M5 4.8C5 3.8 5.8 3 6.8 3h10.4c1 0 1.8.8 1.8 1.8V21l-7-4.4L5 21Z"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.3 16.3 5 5"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="rows" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h10m5 0h3M3 17h3m5 0h10"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15.5 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v10A1.5 1.5 0 0 0 4 15.5h1"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <header class="wrap mast">
+    <a href="{{ '/apps/' | relative_url }}#arts-life-travel"><svg class="ico" aria-hidden="true"><use href="#back"/></svg>Apps</a>
+    <nav>
+      <a class="source" href="https://github.com/komako-workshop/stringers/tree/main/design-md" target="_blank" rel="noopener">GitHub<svg class="ico" aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="language" type="button"><svg class="ico" aria-hidden="true"><use href="#world"/></svg><span data-en="中文" data-zh="EN">EN</span></button>
+      <button id="saved" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg><span data-en="Saved" data-zh="我的收藏">我的收藏</span><span id="total-saved">0</span></button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div>
+        <h1><img src="{{ design_assets }}fan.svg" width="110" height="91" alt="">Design Index</h1>
+        <p data-en="Explore the colors, typography and layouts of 300 brand design systems." data-zh="收录 300 份品牌设计规范，探索配色、字体与布局。">收录 300 份品牌设计规范，探索配色、字体与布局。</p>
+      </div>
+      <label class="search">
+        <svg class="ico" aria-hidden="true"><use href="#lens"/></svg>
+        <input type="search" id="query" autocomplete="off" aria-keyshortcuts="/" placeholder="搜索品牌、风格或色值…" aria-label="搜索品牌、风格或色值">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </section>
+
+    <div class="toolbar">
+      <div id="categories" class="categories" role="group"></div>
+      <div class="tools">
+        <button id="filters" aria-expanded="false" aria-controls="options"><svg class="ico" aria-hidden="true"><use href="#tune"/></svg><span data-en="Filter" data-zh="筛选">筛选</span></button>
+        <div class="views">
+          <button id="grid" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#tiles"/></svg></button>
+          <button id="list" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#rows"/></svg></button>
+        </div>
+      </div>
+      <div id="options" hidden>
+        <div class="option-title"><strong data-en="Appearance" data-zh="明暗模式">明暗模式</strong><button id="reset-options" data-en="Reset" data-zh="重置">重置</button></div>
+        <div id="modes"></div>
+        <strong data-en="Accent color" data-zh="强调色">强调色</strong>
+        <div id="hues"></div>
+        <strong data-en="Order" data-zh="排序">排序</strong>
+        <div id="order"></div>
+      </div>
+    </div>
+    <div id="results" hidden>
+      <span role="status" id="count"></span>
+      <button id="reset" data-en="Clear all" data-zh="清空筛选">清空筛选</button>
+    </div>
+    <div id="gallery" class="gallery" aria-busy="true"></div>
+    <div class="message" id="notice" role="status"></div>
+    <button class="more" id="more" hidden></button>
+    <noscript>请开启 JavaScript 浏览合集，或直接在 <a href="https://github.com/komako-workshop/stringers/tree/main/design-md">GitHub</a> 查看规范。</noscript>
+  </main>
+
+  <footer class="wrap">
+    <div>DESIGN.md © 2026 <a href="https://stringers.io/brands/">Stringers</a> · <a href="{{ design_assets }}STRINGERS-LICENSE.txt">MIT</a> &nbsp; <span data-en="Icons" data-zh="图标">图标</span> <a href="https://github.com/simple-icons/simple-icons/tree/16.41.0">Simple Icons</a></div>
+    <span data-en="Independent studies. All trademarks belong to their owners." data-zh="独立设计研究，非品牌官方规范。商标归各自所有。">独立设计研究，非品牌官方规范。商标归各自所有。</span>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="brand-title">
+    <div class="sheet">
+      <header class="dialog-head">
+        <div class="stepper">
+          <button id="prev"><svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></button>
+          <span id="position"></span>
+          <button id="next"><svg class="ico" aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+        <button id="close" autofocus><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button>
+      </header>
+      <div class="dialog-body">
+        <aside id="brand"></aside>
+        <section class="reader">
+          <header>
+            <label class="chapters">
+              <b>DESIGN.md</b><svg class="ico" aria-hidden="true"><use href="#chevron"/></svg>
+              <select id="sections" disabled></select>
+            </label>
+            <button id="copy-spec" disabled><svg class="ico" aria-hidden="true"><use href="#copy"/></svg><span data-en="Copy" data-zh="复制全文">复制全文</span></button>
+            <button id="download" disabled><svg class="ico" aria-hidden="true"><use href="#down"/></svg><span data-en="Download" data-zh="下载">下载</span></button>
+          </header>
+          <pre id="spec" tabindex="0"></pre>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -58,6 +58,18 @@
   zh_detail: 四阶段实验 · 浏览器 CPU · 中文
   url: /apps/world-model-rl/
 
+- id: design
+  group: arts-life-travel
+  title: Design Index
+  zh_title: Design Index 品牌设计集
+  category: Design reference
+  zh_category: 设计参考
+  description: Browse 300 brand design studies from Stringers. Find a palette, save a favorite, or take the full DESIGN.md into your next project.
+  zh_description: 浏览 Stringers 整理的 300 份品牌设计规范。按行业、配色和风格查找灵感，收藏喜欢的品牌，复制色值或下载完整的 DESIGN.md。
+  detail: 300 brands · 8 categories · EN / 中文
+  zh_detail: 300 个品牌 · 8 个分类 · 中英双语界面
+  url: /apps/design/
+
 - id: liquid-glass
   group: arts-life-travel
   title: Liquid Glass Optics Lab

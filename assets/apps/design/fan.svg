@@ -1,0 +1,22 @@
+<svg viewBox="0 0 110 91" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="swatch">
+      <rect x="37" y="5" width="36" height="79" rx="5" fill="currentColor"/>
+      <path d="M37 29h36v19H37z" fill="white" opacity=".2"/>
+      <path d="M37 48h36v16H37z" fill="white" opacity=".42"/>
+      <path d="M37 64h36v15a5 5 0 0 1-5 5H42a5 5 0 0 1-5-5Z" fill="white" opacity=".83"/>
+      <rect x="37" y="5" width="36" height="79" rx="5" fill="none" stroke="#261900" stroke-opacity=".07"/>
+    </g>
+    <filter id="lift" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-1.4" dy="1.5" stdDeviation="1.7" flood-color="#341e11" flood-opacity=".19"/>
+    </filter>
+  </defs>
+  <g filter="url(#lift)">
+    <use href="#swatch" color="#614bef" transform="rotate(-38 55 72)"/>
+    <use href="#swatch" color="#1a90fc" transform="rotate(-19 55 72)"/>
+    <use href="#swatch" color="#08bb82"/>
+    <use href="#swatch" color="#ffbd00" transform="rotate(19 55 72)"/>
+    <use href="#swatch" color="#ff481e" transform="rotate(38 55 72)"/>
+  </g>
+  <circle cx="55" cy="73" r="3.2" fill="#22211f"/>
+</svg>
