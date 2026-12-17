@@ -1,0 +1,19 @@
+<figure markdown="0" lang="{{ include.lang }}" style="display:grid;grid-template-columns:fit-content(42%) minmax(0,1fr) auto;gap:0.55em 0.8em;align-items:center;font-size:0.88em;font-variant-numeric:tabular-nums;margin:1.5em 0">
+  {% if include.lang == 'zh' %}
+    {% assign tasks = "盘子入架|方块交接|翻转马克杯|其余五项（估算）|全部八项" | split: "|" %}
+    <figcaption style="grid-column:1/-1;font-size:1em">有压力引导时的重定向成功率减去消融后的成功率，单位为百分点。竖线表示零。</figcaption>
+  {% else %}
+    {% assign tasks = "Dish racking|Cube handover|Mug flipping|Other five (est.)|All eight" | split: "|" %}
+    <figcaption style="grid-column:1/-1;font-size:1em">Retargeting success with pressure guidance minus success after ablation, in percentage points. The vertical line marks zero.</figcaption>
+  {% endif %}
+  {% assign deltas = "9.3|9.0|4.3|-1.0|2.2" | split: "|" %}
+  {% for delta in deltas %}
+    {% assign value = delta | plus: 0 %}
+    <span>{{ tasks[forloop.index0] }}</span>
+    <svg aria-hidden="true" viewBox="-2 0 12 1" width="100%" height="18" preserveAspectRatio="none">
+      <rect x="{{ value | at_most: 0 }}" y="0.18" width="{{ value | abs }}" height="0.64" fill="{% if value < 0 %}#c27236{% else %}#178680{% endif %}"/>
+      <path d="M0 0V1" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <strong style="text-align:right">{% if value > 0 %}+{% else %}≈−{% endif %}{{ value | abs }}</strong>
+  {% endfor %}
+</figure>

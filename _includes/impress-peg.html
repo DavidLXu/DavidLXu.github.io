@@ -1,0 +1,53 @@
+<figure markdown="0" lang="{{ include.lang }}" style="display:block;margin:1.4em 0">
+  <svg viewBox="0 0 600 208" width="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block;border-radius:8px;background:#f4f7fa;font:600 21px system-ui,sans-serif">
+    <path d="M308 56H566V176H308V146H532V86H308Z" fill="#c6d2df" stroke="#758ba3" stroke-width="2"/>
+    <path d="M308 45V22M458 45V22M308 33H340M426 33H458" stroke="#40566b" stroke-width="2"/>
+    <text x="383" y="40" fill="#24394d" text-anchor="middle">50 mm</text>
+    <g data-peg="" transform="translate(90 0)">
+      <rect x="8" y="91" width="300" height="50" rx="2" fill="#117b78"/>
+      <path d="M38 116h48m-12 -12 12 12-12 12" fill="none" stroke="white" stroke-width="4"/>
+    </g>
+    <rect data-gap="" x="398" y="91" width="60" height="50" fill="#fbdcd0"/>
+    <path d="M458 45V191" stroke="#273e53" stroke-width="2.5" stroke-dasharray="5 5"/>
+    <g data-jaws="">
+      <rect x="252" y="49" width="56" height="39" rx="4" fill="#273e53"/>
+      <rect x="252" y="144" width="56" height="39" rx="4" fill="#273e53"/>
+      <path d="M252 87H308M252 145H308" stroke="#e28d38" stroke-width="8"/>
+      <circle cx="280" cy="66" r="6" fill="#adbfce"/>
+      <circle cx="280" cy="166" r="6" fill="#adbfce"/>
+    </g>
+  </svg>
+  <div style="display:flex;justify-content:space-between;gap:0.4em 1em;flex-wrap:wrap;align-items:baseline;margin-top:0.65em;font-size:0.9em;font-variant-numeric:tabular-nums">
+    <label for="peg-{{ include.lang }}">{% if include.lang == 'zh' %}销头露出长度{% else %}Exposed length{% endif %} <strong>30 mm</strong></label>
+    <output for="peg-{{ include.lang }}">{% if include.lang == 'zh' %}还差 20 mm{% else %}20 mm short{% endif %}</output>
+  </div>
+  <input id="peg-{{ include.lang }}" type="range" min="10" max="80" value="30" style="display:none;width:100%;height:1.6em;margin:0 0 0.5em;padding:0;border:none;box-shadow:none;accent-color:#117b78;background:transparent">
+  <script>
+    (function (figure) {
+      const slider = figure.querySelector('input');
+      const zh = figure.lang === 'zh';
+      function draw() {
+        const exposed = Number(slider.value);
+        const margin = exposed - 50;
+        const depth = Math.min(exposed, 50);
+        /* Socket begins at x = 308. Each millimetre occupies three drawing units. */
+        figure.querySelector('[data-peg]').setAttribute('transform', 'translate(' + 3 * depth + ' 0)');
+        figure.querySelector('[data-jaws]').setAttribute('transform', 'translate(' + 3 * (depth - exposed) + ' 0)');
+        const gap = figure.querySelector('[data-gap]');
+        gap.setAttribute('x', 308 + 3 * depth);
+        gap.setAttribute('width', 3 * (50 - depth));
+        const amount = Math.abs(margin) + ' mm';
+        let status = zh ? '刚好插入 50 mm' : 'Exactly 50 mm';
+        if (margin < 0) status = zh ? '还差 ' + amount : amount + ' short';
+        if (margin > 0) status = zh ? '夹爪距孔口 ' + amount : amount + ' to spare';
+        figure.querySelector('output').textContent = status;
+        figure.querySelector('strong').textContent = exposed + ' mm';
+        slider.setAttribute('aria-valuetext', exposed + ' mm');
+      }
+      slider.addEventListener('input', draw);
+      draw();
+      slider.style.display = 'block';
+    })(document.currentScript.closest('figure'));
+  </script>
+  <figcaption>{% if include.lang == 'zh' %}简化示意图。夹爪夹住方销直推，碰到孔口或插满 50 mm 就停。假设方销已经对齐，途中不滑动、不换抓。图中间隙已放大。{% else %}Illustration of a straight push. The jaws stop at the rim or once the peg reaches 50 mm. Assume perfect alignment, a fixed grip and no slip. Clearance is exaggerated.{% endif %}</figcaption>
+</figure>
