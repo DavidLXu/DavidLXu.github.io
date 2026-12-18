@@ -1,0 +1,25 @@
+<table markdown="0" lang="{{ include.lang }}" style="font-variant-numeric:tabular-nums">
+  {% if include.lang == "zh" %}
+    {% assign tasks = "对准螺钉槽口|转动螺丝刀|对准并旋上螺母|拧下瓶盖|转网球|转 PVC 管" | split: "|" %}
+    <caption style="text-align:left;padding-bottom:0.5em">真机实验 · 点击任务名可查看作者的演示</caption>
+    <thead><tr><th>任务</th><th>开发试验次数</th><th>用时（分）</th><th style="width:27%">评测成功次数</th></tr></thead>
+  {% else %}
+    {% assign tasks = "Align screwdriver|Turn screwdriver|Align and thread nut|Remove bottle cap|Rotate tennis ball|Spin PVC pipe" | split: "|" %}
+    <caption style="text-align:left;padding-bottom:0.5em">Hardware results · Task names link to the authors’ videos</caption>
+    <thead><tr><th>Task</th><th>Trials to develop</th><th>Minutes</th><th style="width:27%">Test successes</th></tr></thead>
+  {% endif %}
+  {% assign results = "align,13,20,11|turn,11,15,26|thread,7,8,30|bottle,2,11,30|tennis,4,3.3,30|pvc,9,15,17" | split: "|" %}
+  <tbody>
+    {% for row in results %}
+      {% assign result = row | split: "," %}
+      <tr>
+        <th scope="row"><a href="https://um-arm-lab.github.io/wisp/#demo-{{ result[0] }}">{{ tasks[forloop.index0] }}</a></th>
+        <td>{{ result[1] }}</td>
+        <td>{{ result[2] }}</td>
+        <td>{{ result[3] }}/30
+          <span aria-hidden="true" style="display:block;margin-top:0.25em;background:rgba(128,140,150,0.2)"><span style="display:block;height:0.45em;width:{{ result[3] | times: 100.0 | divided_by: 30 | round: 2 }}%;background:#13847f"></span></span>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

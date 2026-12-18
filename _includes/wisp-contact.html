@@ -1,0 +1,50 @@
+<figure markdown="0" lang="{{ include.lang }}" data-wisp-contact="" style="display:block;margin:1.4em 0;font-variant-numeric:tabular-nums">
+  <figcaption style="color:inherit;font-size:0.9em">
+    {% if include.lang == "zh" %}换指示例 · 横轴是 B 指的接触力读数，纵轴是 A 指的指令。阴影内，两版指令方向相反。{% else %}Finger handoff example · Contact at B (horizontal) and command to A (vertical). The commands have opposite signs in the shaded band.{% endif %}
+  </figcaption>
+  <svg viewBox="0 0 576 252" width="100%" aria-hidden="true" style="display:block">
+    <rect x="304" y="20" width="120" height="192" fill="#60a5b6" opacity=".16"/>
+    <path d="M64 20H544M64 212H544M64 20V212M184 20V212M304 20V212M424 20V212M544 20V212" fill="none" stroke="currentColor" opacity=".2"/>
+    <path d="M64 116H544" stroke="currentColor" opacity=".65" stroke-width="1.5"/>
+    <g font-size="20" fill="currentColor" text-anchor="end">
+      <text x="52" y="27">+0.6</text><text x="52" y="123">0</text><text x="52" y="219">−0.6</text>
+    </g>
+    <g font-size="20" fill="currentColor" text-anchor="middle">
+      <text x="64" y="242">0</text><text x="184" y="242">0.25</text><text x="304" y="242">0.50</text><text x="424" y="242">0.75</text><text x="544" y="242">1</text>
+    </g>
+    <path d="M64 212L544 20" stroke="#13847f" stroke-width="4"/>
+    <path d="M64 212L544 84" stroke="#cc7028" stroke-width="4" stroke-dasharray="10 5"/>
+    <g data-cursor="" transform="translate(352 0)">
+      <path d="M0 12V219" stroke="currentColor" stroke-width="2" opacity=".65"/>
+      <circle cy="96.8" r="8" fill="#13847f" stroke="white" stroke-width="2"/>
+      <circle cy="135.2" r="6" fill="#cc7028" stroke="white" stroke-width="2"/>
+    </g>
+  </svg>
+  <label for="wisp-force-{{ include.lang }}" style="margin-top:0.6em;font-size:0.9em">{% if include.lang == "zh" %}B 指接触力（归一化）{% else %}Normalized contact force at B{% endif %} <strong>0.60</strong></label>
+  <input type="range" id="wisp-force-{{ include.lang }}" min="0" max="1" step="0.05" value="0.6" style="display:none;height:1.8em;padding:0;border:none;background:transparent;box-shadow:none;accent-color:#13847f">
+  <output for="wisp-force-{{ include.lang }}" style="display:flex;flex-wrap:wrap;gap:0.3em 1.5em;font-size:0.9em">
+    <span><i style="display:inline-block;width:1.5em;vertical-align:middle;border-top:3px solid #13847f"></i> w = 1.2 · <b>+0.12</b></span>
+    <span><i style="display:inline-block;width:1.5em;vertical-align:middle;border-top:3px dashed #cc7028"></i> w = 0.8 · <b>−0.12</b></span>
+  </output>
+  <script>
+    (function (figure) {
+      const slider = figure.querySelector('input');
+      function draw(chart) {
+        const p = slider.valueAsNumber;
+        chart.querySelector('input').value = slider.value;
+        chart.querySelector('strong').textContent = p.toFixed(2);
+        const cursor = chart.querySelector('[data-cursor]');
+        cursor.setAttribute('transform', 'translate(' + (64 + 480 * p) + ' 0)');
+        const values = chart.querySelectorAll('output b');
+        cursor.querySelectorAll('circle').forEach((dot, i) => {
+          const u = Math.round(([1.2, 0.8][i] * p - 0.6) * 100) / 100;
+          dot.setAttribute('cy', 116 - 160 * u);
+          values[i].textContent = (u > 0 ? '+' : u < 0 ? '−' : '') + Math.abs(u).toFixed(2);
+        });
+      }
+      slider.addEventListener('input', () => document.querySelectorAll('[data-wisp-contact]').forEach(draw));
+      draw(figure);
+      slider.style.display = 'block';
+    })(document.currentScript.closest('figure'));
+  </script>
+</figure>

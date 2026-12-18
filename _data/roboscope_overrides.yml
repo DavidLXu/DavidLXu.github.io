@@ -244,3 +244,7 @@
     embodiment: [single_arm, bimanual]
     data: [vision, simulation]
   reason: "Sections III-IV: end-to-end JEPA world model jointly trained with an isomorphic local/goal intent-to-action operator to learn action-aligned representations, supporting search-free Direct rollouts and optional Guarded A local CEM verification. Evaluated from RGB pixels alone on simulated PushT, OGBench Cube (single arm), DMC Reacher, and TwoRoom (navigation), plus zero-shot sim-to-real ClickBell deployment on an AgileX Piper dual-arm platform."
+/posts/2026/12/wisp-paper-notes/:
+  facets:
+    method: [planning]
+  reason: "Sections III–IV, equations 1–2, describe policy optimization under a rollout budget. A vision-language model revises the network architecture and weights from recorded trials without gradients. PPO is a simulation baseline."
