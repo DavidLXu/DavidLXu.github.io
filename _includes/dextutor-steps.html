@@ -1,0 +1,25 @@
+<table markdown="0" lang="{{ include.lang }}" style="font-variant-numeric:tabular-nums">
+  {% if include.lang == "zh" %}
+    {% assign tasks = "取下盖子|捡起弹珠|移动记号笔|倒出积木" | split: "|" %}
+    <caption style="text-align:left;padding-bottom:0.5em">两组学生首次达到 90% 成功率所用的强化学习步数</caption>
+    <thead><tr><th>任务</th><th style="width:26%">程序示范</th><th style="width:26%">遥操作示范</th><th>节省比例</th></tr></thead>
+  {% else %}
+    {% assign tasks = "Remove lid|Pick up marble|Move marker|Pour brick" | split: "|" %}
+    <caption style="text-align:left;padding-bottom:0.5em">RL steps to the first evaluation with at least 90% success, by demonstration source</caption>
+    <thead><tr><th>Task</th><th style="width:26%">Program</th><th style="width:26%">Teleop</th><th>Saved</th></tr></thead>
+  {% endif %}
+  {% assign program = "12|3|21|69" | split: "|" %}
+  {% assign teleop = "15|15|36|108" | split: "|" %}
+  <tbody>
+    {% for task in tasks %}
+      {% assign a = program[forloop.index0] | plus: 0 %}
+      {% assign b = teleop[forloop.index0] | plus: 0 %}
+      <tr>
+        <th scope="row">{{ task }}</th>
+        <td>{{ a }}<span aria-hidden="true" style="display:block;margin-top:0.2em;height:0.5em;background:#13847f;width:{{ a | times: 100.0 | divided_by: 108 }}%"></span></td>
+        <td>{{ b }}<span aria-hidden="true" style="display:block;margin-top:0.2em;height:0.5em;background:#cc7028;width:{{ b | times: 100.0 | divided_by: 108 }}%"></span></td>
+        <td>{{ b | minus: a | times: 100.0 | divided_by: b | round: 1 }}%</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

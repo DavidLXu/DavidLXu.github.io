@@ -1,0 +1,58 @@
+<figure markdown="0" lang="{{ include.lang }}" data-dextutor-marker="" style="display:block;margin:1.4em 0;font-variant-numeric:tabular-nums">
+  <figcaption style="color:inherit;font-size:0.9em">
+    {% if include.lang == "zh" %}笔相对机器人中线的横向位置（厘米，向左为正）{% else %}Marker position relative to the robot’s midline (cm, positive to its left){% endif %}
+  </figcaption>
+  <svg viewBox="0 0 566 246" width="100%" aria-hidden="true" style="display:block">
+    <path d="M60 50H540M60 90H540M60 130H540M60 210H540" fill="none" stroke="currentColor" opacity=".16"/>
+    <path d="M60 170H540" stroke="currentColor" opacity=".55"/>
+    <g fill="currentColor" font-size="19" text-anchor="end">
+      <text x="48" y="56">30</text><text x="48" y="96">20</text><text x="48" y="136">10</text>
+      <text x="48" y="176">0</text><text x="48" y="216">−10</text>
+    </g>
+    <g fill="currentColor" font-size="19" text-anchor="middle">
+      <text x="60" y="238">5 s</text><text x="180" y="238">7 s</text><text x="300" y="238">9 s</text>
+      <text x="420" y="238">11 s</text><text x="540" y="238">13 s</text>
+    </g>
+    {% comment %}Marker body L63, lateral position in cm every six frames from frame 150 through 390. The two recordings run at 30 fps.{% endcomment %}
+    <g transform="translate(60 170) scale(12 -4)" fill="none" stroke-width="3" stroke-linejoin="round">
+      <polyline stroke="#13847f" vector-effect="non-scaling-stroke" points="0,-9.0 1,-9.1 2,-9.2 3,-9.3 4,-9.4 5,-9.5 6,-9.4 7,-9.4 8,-8.3 9,-5.0 10,-0.2 11,5.7 12,11.9 13,17.8 14,22.9 15,26.6 16,28.3 17,28.3 18,28.4 19,29.0 20,29.8 21,30.2 22,30.2 23,30.2 24,30.2 25,30.1 26,30.0 27,30.1 28,30.2 29,30.0 30,29.8 31,29.6 32,29.3 33,29.0 34,29.0 35,29.0 36,29.0 37,29.0 38,29.0 39,29.0 40,29.0"/>
+      <polyline stroke="#cc7028" stroke-dasharray="7 4" vector-effect="non-scaling-stroke" points="0,-9.0 1,-9.1 2,-9.2 3,-9.3 4,-9.4 5,-9.5 6,-9.4 7,-9.4 8,-9.0 9,-7.6 10,-5.6 11,-3.4 12,-1.2 13,0.4 14,1.0 15,1.1 16,1.1 17,1.0 18,1.1 19,1.1 20,1.1 21,1.0 22,1.0 23,1.0 24,1.8 25,4.6 26,8.9 27,14.0 28,19.5 29,24.7 30,29.2 31,32.6 32,34.5 33,34.8 34,34.7 35,34.0 36,33.2 37,33.0 38,33.2 39,33.2 40,33.3"/>
+    </g>
+    <g data-cursor="" transform="translate(300 0)">
+      <path d="M0 16V210" stroke="currentColor" opacity=".55" stroke-width="1.5"/>
+      <circle cy="50.8" r="7" fill="#13847f" stroke="white" stroke-width="2"/>
+      <circle cy="165.6" r="6" fill="#cc7028" stroke="white" stroke-width="2"/>
+    </g>
+  </svg>
+  <input type="range" min="5" max="13" step="0.2" value="9" id="marker-time-{{ include.lang }}" aria-label="{% if include.lang == 'zh' %}仿真回放时间（秒）{% else %}Simulation time in seconds{% endif %}" style="display:none;width:85%;margin:0 0 0 10.5%;height:2em;padding:0;border:none;background:transparent;box-shadow:none;accent-color:#13847f">
+  <output for="marker-time-{{ include.lang }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0.25em 1em;font-size:0.86em">
+    <strong>9.0 s</strong>
+    <span><i style="display:inline-block;width:1.4em;border-top:3px solid #13847f;vertical-align:middle"></i> {% if include.lang == 'zh' %}右手直送{% else %}Direct{% endif %} <b>29.8 cm</b></span>
+    <span><i style="display:inline-block;width:1.4em;border-top:3px dashed #cc7028;vertical-align:middle"></i> {% if include.lang == 'zh' %}双手交接{% else %}Handoff{% endif %} <b>1.1 cm</b></span>
+  </output>
+  <script>
+    (function (chart) {
+      const slider = chart.querySelector('input');
+      function draw(figure) {
+        const time = slider.valueAsNumber;
+        const index = Math.round((time - slider.min) / slider.step);
+        const cursor = figure.querySelector('[data-cursor]');
+        const dots = cursor.querySelectorAll('circle');
+        const values = figure.querySelectorAll('output b');
+        figure.querySelector('input').value = slider.value;
+        figure.querySelector('strong').textContent = time.toFixed(1) + ' s';
+        cursor.setAttribute('transform', 'translate(' + (60 + index * 12) + ' 0)');
+        figure.querySelectorAll('polyline').forEach((trace, i) => {
+          const y = trace.points.getItem(index).y;
+          dots[i].setAttribute('cy', 170 - 4 * y);
+          values[i].textContent = y.toFixed(1) + ' cm';
+        });
+      }
+      slider.addEventListener('input', () => {
+        document.querySelectorAll('[data-dextutor-marker]').forEach(draw);
+      });
+      draw(chart);
+      slider.style.display = 'block';
+    })(document.currentScript.closest('figure'));
+  </script>
+</figure>
