@@ -16,6 +16,7 @@
     select(languages, $('.language [data-lang="' + lang + '"]'));
     all('img[data-alt-zh]').forEach(img => { img.alt = localize(img.dataset.altEn, img.dataset.altZh); });
     updateGrip();
+    updateLight();
   }
   languages.forEach(button => button.addEventListener('click', () => {
     const lang = button.dataset.lang;
@@ -26,13 +27,78 @@
     history.replaceState(null, '', url);
   }));
 
-  const scales = all('.atlas button');
-  scales.forEach(button => button.addEventListener('click', () => {
-    select(scales, button);
-    all('.reading article').forEach(article => {
-      article.hidden = article.id !== button.getAttribute('aria-controls');
+  all('[data-switcher]').forEach(group => {
+    const controls = [...group.querySelectorAll('button[aria-controls]')];
+    const panels = [...group.querySelectorAll('article')];
+    function show(id) {
+      panels.forEach(panel => { panel.hidden = panel.id !== id; });
+      controls.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === id));
+      });
+    }
+    controls.forEach(button => button.addEventListener('click', () => show(button.getAttribute('aria-controls'))));
+    group.querySelector('.next')?.addEventListener('click', () => {
+      const index = panels.findIndex(panel => !panel.hidden);
+      show(panels[(index + 1) % panels.length].id);
     });
+  });
+
+  const media = {
+    air: { n: 1, en: 'Air', zh: '空气' },
+    water: { n: 1.333, en: 'Water', zh: '水' },
+    glass: { n: 1.520, en: 'Crown glass', zh: '冕玻璃' }
+  };
+  const paths = all('.paths button');
+  const angle = $('#angle');
+  const rad = Math.PI / 180;
+
+  // The interface is y = 0. Light in air starts above the surface.
+  function drawRay(id, theta, side, incoming = false) {
+    const x = Math.sin(theta) * (incoming ? -1 : 1);
+    const y = side * Math.cos(theta);
+    const length = Math.min(224 / Math.abs(x), 148 / Math.abs(y));
+    const end = [x * length, y * length].join(' ');
+    const mid = [x * length * 0.6, y * length * 0.6].join(' ');
+    $(id).setAttribute('d', incoming ? 'M' + end + ' L' + mid + ' L0 0' : 'M0 0 L' + mid + ' L' + end);
+  }
+
+  function updateLight() {
+    const { from, to } = $('.paths [aria-pressed=true]').dataset;
+    const source = media[from];
+    const target = media[to];
+    const side = from === 'air' ? -1 : 1;
+    const dense = side === 1 ? source : target;
+    const theta = Number(angle.value) * rad;
+    const sine = source.n / target.n * Math.sin(theta);
+    $('#above').textContent = media.air[root.lang] + ' · 1.000';
+    $('#below').textContent = dense[root.lang] + ' · ' + dense.n.toFixed(3);
+    $('#incidence').textContent = angle.value + '°';
+    angle.style.setProperty('--fill', angle.value * 100 / angle.max + '%');
+    drawRay('#incoming', theta, side, true);
+    drawRay('#reflected', theta, side);
+    $('#reflected').setAttribute('stroke-dasharray', sine > 1 ? 'none' : '6 5');
+    let result;
+    if (sine > 1) {
+      $('#bent').removeAttribute('d');
+      result = localize('Total internal reflection', '全反射');
+    } else {
+      const bent = Math.asin(sine);
+      drawRay('#bent', bent, -side);
+      result = localize('Refraction angle ', '折射角 ') + (bent / rad).toFixed(1) + '°';
+    }
+    if (source.n > target.n) {
+      const critical = Math.asin(target.n / source.n) / rad;
+      result += localize(' · Critical angle ', ' · 临界角 ') + critical.toFixed(1) + '°';
+    } else {
+      result += localize(' · No critical angle in this direction', ' · 这个方向没有全反射临界角');
+    }
+    $('#refraction').textContent = result;
+  }
+  paths.forEach(button => button.addEventListener('click', () => {
+    select(paths, button);
+    updateLight();
   }));
+  angle.addEventListener('input', updateLight);
 
   function updateCost() {
     const molecules = Number($('#mass').value) / 18.015 * 6.02214076e23;

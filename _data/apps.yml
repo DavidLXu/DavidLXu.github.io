@@ -1,11 +1,11 @@
 - id: multiscale-physics
-  group: research-tools
+  group: physics-simulation
   title: A World from First Principles
   zh_title: 从物理出发，造一个世界
   category: Multiscale physics
   zh_category: 多尺度物理仿真
-  description: Can a robot feel a glass starting to slip? Explore six scales of physics, adjust a grip and listen to a tile ring in my long-term project to build a robot simulator from scratch.
-  zh_description: 杯子还没滑落，机械手能先察觉吗？从粒子到行星，探索六个尺度，调节指腹的夹持力，听一听麻将牌的余音。这是我从零写机器人仿真器的长期计划。
+  description: How much of a world can we derive from a few laws? Travel from quarks to orbits, explore the physics of a room and try experiments with light, sound and friction.
+  zh_description: 只给出几条物理规律，能推演出怎样的世界？从夸克到行星轨道，走进一间有阳光、琴声和烛火的房间，动手探索光、声音与摩擦。
   detail: Interactive notebook · EN / 中文
   zh_detail: 交互手记 · 中英双语
   url: /apps/multiscale-physics/

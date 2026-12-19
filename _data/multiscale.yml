@@ -1,17 +1,17 @@
 scales:
   - power: −15
-    label: Proton
-    zh_label: 质子
-    title: How far down do I have to go?
-    zh_title: 我需要算到夸克吗？
-    text: Quarks and gluons are part of the story of a proton. The Standard Model describes the strong, weak and electromagnetic interactions. Gravity remains outside it. Light can form an interference pattern even when photons arrive one at a time. This wave–particle duality lies beyond classical trajectories alone.
-    zh_text: 要解释质子内部的结构，就要谈到夸克和胶子。粒子物理的标准模型描述了强、弱和电磁相互作用，引力仍在它的框架之外。即使光子逐个到达，也能逐渐形成干涉条纹。这样的波粒二象性，单靠经典粒子的轨迹解释不了。
-    link: For a robot lifting a glass, I can use the measured mass of the glass. Resolving the inside of every nucleus would tell me very little about when the grip fails.
-    zh_link: 研究机械手能否端稳杯子时，我可以直接称出杯子的质量。即使算清了每个原子核的内部结构，我仍然得知道指腹和玻璃怎样接触。
+    label: Quantum
+    zh_label: 量子层
+    title: What holds a proton together?
+    zh_title: 是什么把夸克束缚在一起？
+    text: In a proton, quarks interact through the strong force, carried by gluons. Quantum field theories describe this interaction, electromagnetism and the weak force responsible for processes such as beta decay. Gravity lies outside the Standard Model.
+    zh_text: 在质子内部，夸克通过胶子传递的强相互作用束缚在一起。量子场论也描述电磁相互作用和引起 β 衰变等过程的弱相互作用。引力仍在粒子物理标准模型的框架之外。
+    link: A quantum question can be as large as a room. Send photons through two slits one at a time, without recording which slit they pass through. Individual detections can gradually build up an interference pattern. How would a simulator represent both the pattern and a single detection?
+    zh_link: 量子问题也可以横跨一间屋子。让光子逐个通过双缝，不去测量它们经过哪条缝。屏幕上一个个离散的亮点，能逐渐积成干涉条纹。模拟这种波粒二象性时，怎样同时描述整幅条纹和一次探测？
 
   - power: −10
-    label: Molecule
-    zh_label: 水分子
+    label: Atoms & molecules
+    zh_label: 原子与分子层
     title: Where does viscosity come from?
     zh_title: 一颗水分子有黏度吗？
     text: A molecule has a velocity. Viscosity describes how a crowd of molecules transports momentum between layers of water moving at different speeds. This is the kind of emergence that draws me to simulation.
@@ -20,63 +20,224 @@ scales:
     zh_link: 我可以先在一小团水里做分子动力学计算，估算不同温度下的黏度。用实验检验过后，再把它交给计算整杯水的流体模型。
 
   - power: −5
-    label: Cell
-    zh_label: 细胞
-    title: What can a membrane tell us?
-    zh_title: 一层膜能告诉我们什么？
-    text: To study how a cell changes shape, I might start with membrane tension and the fluid on either side. To follow the expression of a gene, I would need a different set of variables, from DNA sequences to the abundance of proteins.
-    zh_text: 如果只问一个细胞怎样变形，可以先看膜的张力和两侧的液体。如果问一个基因如何表达，就要考虑 DNA 序列、分子反应和蛋白质的数量。
-    link: The two questions meet when proteins alter the mechanics of the cell. A useful first test would be to predict the change in shape under a known load. Simulating a whole organism is a much more distant goal.
-    zh_link: 当蛋白质改变了细胞的力学性质，这两个问题就相遇了。可以先验证一个小预测，给定外力，细胞的形状会变多少？离模拟完整生命体还很远。
-
-  - power: −3
-    label: Contact
-    zh_label: 指腹接触
-    title: Which part of the grip gives way first?
-    zh_title: 指腹的哪一部分先滑？
-    text: A single friction coefficient can give a limit on the total force. To find the first patch that moves, I need to know how pressure and shear vary across a soft fingertip.
-    zh_text: 一个摩擦系数可以帮我估算整片接触面能承受的力。要知道最先滑动的是哪一小块，还得看柔软的指腹怎样变形，压力和切向应力怎样分布。
-    link: I would refine the mesh near the contact, sum the local forces and moments, and return them to the arm. A tactile sensor would read the same deformation through its own optics.
-    zh_link: 我想在接触区加密网格，把局部作用力和力矩汇总后传回机械臂。视触觉传感器通过自己的光学系统，观察的也是这一次形变。
+    label: Mesoscopic
+    zh_label: 介观层
+    title: What gets lost in an average?
+    zh_title: 取平均时，什么被抹掉了？
+    text: Follow a small particle inside a cell. Countless molecular collisions jostle it. A mesoscopic model can replace the individual impacts with drag and random kicks while keeping track of the particle.
+    zh_text: 看细胞里的一颗小颗粒。周围分子不停撞它，让它忽左忽右。在介观层，可以把无数次碰撞合并为阻力和随机扰动，同时保留这颗粒子的运动。
+    link: Repeat the experiment many times. The mean displacement can be zero even as the cloud of possible positions spreads. I’d compare the mean squared displacement with measurements before treating the motion as ordinary diffusion.
+    zh_link: 把实验重复很多次，平均位移可能为零，粒子可能出现的位置却越来越分散。我会先把均方位移和实测结果对照，再判断普通扩散模型是否适用。
 
   - power: −1
-    label: Glass
-    zh_label: 一杯水
-    title: What moves when the wrist stops?
-    zh_title: 手腕停了，水为什么还在动？
+    label: Macroscopic
+    zh_label: 宏观层
+    title: Why does water keep moving?
+    zh_title: 杯子停了，水为什么还在动？
     text: Water keeps moving as the glass slows down. Gravity pulls the raised surface back down. Viscosity dissipates some of the motion, and surface tension shapes the meniscus at the wall.
     zh_text: 玻璃杯减速时，水因惯性继续往前涌。重力让升高的液面回落，黏性让晃动逐渐衰减，表面张力则影响杯壁附近弯曲的液面。
-    link: I would give a Navier–Stokes solver the motion of the wall and feed the resulting loads back to the hand. To test both directions, I would measure the wave height and the torque at the wrist together.
-    zh_link: 杯壁的运动给纳维–斯托克斯方程提供边界条件，水对杯壁的作用力又会传回手上。想检验这种双向耦合，我会同时测量液面高度和腕部力矩。
+    link: I can describe the water by fields of velocity and pressure. The Navier–Stokes equations connect these fields to density, viscosity and external forces. A video of the waterline gives me a period and a decay rate to test.
+    zh_link: 在这个尺度上，可以用速度场和压力场描述水。纳维–斯托克斯方程把它们与密度、黏度和外力联系起来。拍下水位线的变化，就能检验晃动的周期和衰减速度。
+
+  - power: '0'
+    label: Room
+    zh_label: 房间尺度
+    title: Can a room have just one clock?
+    zh_title: 整间屋子能共用一个时钟吗？
+    text: A string vibrates hundreds of times while a cup of tea barely cools. A light ray crosses the room long before the sound of a plucked string reaches the opposite wall.
+    zh_text: 一根琴弦振动了几百次，茶水可能还没凉多少。光线早已穿过房间，拨弦声还在去往对面墙壁的路上。
+    link: I would let each model choose a suitable time step, then synchronize them at shared events. For a steady light source, I can often trace the light through a snapshot of a slowly moving scene.
+    zh_link: 我想让各个模型选择适合自己的时间步长，在同一事件发生时同步。光源稳定、场景缓慢变化时，通常可以把某一刻的几何形状固定下来，计算光线的路径。
 
   - power: '11'
-    label: Orbit
-    zh_label: 行星轨道
+    label: Celestial
+    zh_label: 天体尺度
     title: How far does “down” go?
     zh_title: 「向下」能用到多远？
     text: Across a tabletop I can treat gravity as a constant vector. Over the distance from Earth to the Sun, both its direction and magnitude matter. Newton’s inverse-square law is a useful first model for an orbit.
     zh_text: 在桌面这么小的范围里，我可以把重力加速度看作一个固定的向量。把视野拉到地球和太阳之间，就需要计算引力的方向和大小如何随位置变化。牛顿的平方反比定律是研究轨道的好起点。
-    link: One way to test a time integrator is to let a planet complete many orbits. In an isolated two-body model, how far do energy and angular momentum drift as I vary the time step?
-    zh_link: 我想让一颗行星绕行很多圈，用它检验时间积分算法。在孤立的二体模型中，改变时间步长，能量和角动量的数值误差会积累多少？
+    link: I would first test how well a two-body calculation conserves energy and angular momentum over many orbits. To explain Mercury’s observed perihelion precession, even after accounting for the other planets, I also need the corrections from general relativity.
+    zh_link: 我会先让二体系统绕行许多圈，检查能量和角动量的误差。再看真实的水星。即使计入其他行星的影响，要解释观测到的近日点进动，还需要广义相对论的修正。
+
+
+room:
+  - label: Window
+    zh_label: 窗光
+    x: 27
+    y: 30
+    field: Optics · Electromagnetism
+    zh_field: 光学 · 电磁学
+    title: Why does the table light up?
+    zh_title: 那一块桌面为什么特别亮？
+    text: Sunlight changes direction as it crosses the walls of the glass and the water inside. Neighbouring rays can converge on a narrow strip of tabletop. Move the water and the bright strip dances.
+    zh_text: 阳光穿过玻璃杯壁和水时，传播方向发生改变。相邻的光线可以集中到桌面上很窄的一条区域，形成焦散。水面一动，亮纹也跟着游动。
+    test: Trace rays through the moving surface and compare the bright line with a photograph. To resolve interference behind a narrow slit, keep the phase of the wave as well.
+    zh_test: 用每一刻的水面形状追踪光线，和照片里的亮纹对照。如果还想计算细缝后的干涉条纹，就得把波的相位也留下来。
+
+  - label: Guitar
+    zh_label: 琴弦
+    x: 84
+    y: 43
+    field: Elasticity · Acoustics
+    zh_field: 弹性力学 · 声学
+    title: Where does a note end?
+    zh_title: 一个音在哪里结束？
+    text: The vibrating string pulls on the bridge. The soundboard moves the air. Waves reach the walls and return along different paths. A listener hears the instrument and the room together.
+    zh_text: 琴弦牵动琴桥，面板推挤空气。声波到达墙面，沿不同的路径折返。我们听到的一个音里，其实也有这间房。
+    test: Keep the guitar in place and hang a thick curtain on one wall. I’d compare the first arrival and the decay of the reflected sound at a fixed microphone.
+    zh_test: 保持吉他的位置不变，给一面墙挂上厚窗帘。把麦克风固定在同一个地方，比较直达声的到达时刻和反射声的衰减。
+
+  - label: Water
+    zh_label: 热水
+    x: 45
+    y: 53
+    field: Fluid mechanics · Heat transfer
+    zh_field: 流体力学 · 传热学
+    title: Where does the heat go?
+    zh_title: 水凉下来，热量去了哪里？
+    text: Energy crosses the glass by conduction. Moving air carries heat away, the surfaces exchange thermal radiation and evaporating water takes latent heat with it. The visible mist consists of tiny droplets.
+    zh_text: 热量沿杯壁传导，流动的空气把热量带走，表面与周围环境交换热辐射，蒸发的水也会带走潜热。杯口看得见的白雾，是凝结成的小液滴。
+    test: Weigh the cup as it cools. Two models might agree on temperature but disagree on how much water has escaped. A scale can tell them apart.
+    zh_test: 一边测温，一边称重。两个模型可能给出相同的降温曲线，却算出不同的蒸发量。这时候一台秤就能帮我区分它们。
+
+  - label: Flame
+    zh_label: 烛火
+    x: 68
+    y: 34
+    field: Chemistry · Flow · Radiation
+    zh_field: 化学 · 流动 · 辐射
+    title: What gives a flame its shape?
+    zh_title: 火焰为什么有形状？
+    text: Wax melts, rises through the wick and vaporizes. Fuel vapour meets oxygen and reacts. The hot gas expands and rises, drawing cooler air in. In a yellow flame, hot soot particles emit much of the visible glow.
+    zh_text: 蜡熔化后沿烛芯上升、汽化。蜡蒸气与氧气相遇并反应。热气体膨胀上升，周围较冷的空气补进来。黄色火焰中，炽热的烟炱颗粒发出大部分可见光。
+    test: The flow carries reactants, reactions release heat, and heat changes the flow. I’d compare the predicted outline and temperature field as the surrounding air begins to move.
+    zh_test: 气流输运反应物，反应释放热，热又改变流动。我想比较周围空气流速变化时，火焰轮廓与温度场的预测和实测结果。
+
+  - label: Leaf
+    zh_label: 叶片
+    x: 16
+    y: 57
+    field: Biophysics · Diffusion
+    zh_field: 生物物理 · 扩散
+    title: Can a leaf cool itself?
+    zh_title: 一片叶子能给自己降温吗？
+    text: Water leaves through tiny pores. Evaporation draws energy from the leaf, while sunlight warms it. Opening a pore changes both the loss of water and the entry of carbon dioxide.
+    zh_text: 水从叶片上细小的气孔逸出。蒸发带走热量，阳光又使叶片升温。一个气孔的开合，同时影响水的流失和二氧化碳的进入。
+    test: Start with the temperature and water loss of one leaf. Explaining how the pore opens takes us down to individual cells. Following gene regulation takes us further, to DNA and molecular reactions.
+    zh_test: 先预测一片叶子的温度和失水量。要解释气孔怎样打开，就得走进细胞。再追问基因怎样调控这个过程，才需要深入到 DNA 和分子反应。
+
+  - label: Ball
+    zh_label: 小球
+    x: 54
+    y: 81
+    field: Mechanics · Material science
+    zh_field: 经典力学 · 材料科学
+    title: Why is the second bounce lower?
+    zh_title: 第二次为什么弹得更低？
+    text: Between impacts gravity shapes the trajectory. During the brief contact, both the ball and the floor deform. Part of the energy remains in vibration, leaves as sound or becomes heat.
+    zh_text: 离开地面时，重力决定小球的抛物线轨迹。短暂接触时，球和地板都在变形。一部分能量留在振动里，一部分以声音传走，还有一部分转化成热。
+    test: Film the bounce and record the impact. Getting the height right is one test. Getting the contact duration and the sound right with the same material parameters is harder.
+    zh_test: 拍下反弹过程，同时录下撞击声。算对高度是第一关。用同一组材料参数算对接触时长和声音，会更难。
+
+fields:
+  - [Quantum physics, 量子物理, Schrödinger equation and quantum field theory, 薛定谔方程与量子场论, Electron states and interference, 电子态与量子干涉]
+  - [Atoms and molecules, 原子与分子, Molecular dynamics and interaction potentials, 分子动力学与相互作用势, Molecular motion and viscosity, 分子运动与黏度]
+  - [Mesoscopic physics, 介观物理, Statistical mechanics and the Boltzmann equation, 统计力学与玻尔兹曼方程, Diffusion and particle transport, 扩散与粒子输运]
+  - [Solid mechanics, 固体力学, Elasticity and plasticity with finite elements, 弹塑性理论与有限元法, Contact and fracture, 接触与断裂]
+  - [Fluid mechanics, 流体力学, Navier–Stokes equations and free surfaces, 纳维–斯托克斯方程与自由表面, Turbulence and breaking waves, 湍流与破浪]
+  - [Thermal physics, 热物理, Thermodynamics and the heat equation, 热力学与热传导方程, Cooling and phase changes, 冷却与相变]
+  - [Electro­magnetism, 电磁学, Maxwell’s equations and the Lorentz force, 麦克斯韦方程组与洛伦兹力, Induction and electric motors, 电磁感应与电机]
+  - [Optics, 光学, Ray optics and wave optics, 几何光学与波动光学, Refraction and diffraction, 折射与衍射]
+  - [Acoustics, 声学, Elastic waves and acoustic wave equations, 弹性波与声波方程, Resonance and echoes, 共振与回声]
+  - [Chemistry, 化学, Reaction kinetics and species transport, 反应动力学与组分输运, Flames and corrosion, 燃烧与腐蚀]
+  - [Biophysics, 生物物理, Membrane mechanics and reaction–diffusion models, 膜力学与反应扩散模型, Cells and molecular signals, 细胞与分子信号]
+  - [Celestial mechanics, 天体力学, Newtonian gravity and general relativity, 牛顿引力与广义相对论, Orbits and precession, 轨道与进动]
+
+engine:
+  - label: Physical world
+    zh_label: 物理世界
+    summary: Space, time and initial conditions
+    zh_summary: 空间、时间与初始条件
+    title: Start with a silent room
+    zh_title: 从一间安静的房间开始
+    text: Fix the units and reference frame. Specify where the walls are, where the guitar rests, how far the string is displaced and when it is released. Set the air temperature and the boundary conditions at each wall.
+    zh_text: 先统一单位和参考系，给定墙壁和吉他的位置、琴弦被拉开的距离，以及松手的时刻。还要给出室内气温和墙面的边界条件。
+    check: Record the initial energy and every external input. A closed system and a room with an open window require different energy balances.
+    zh_check: 记录初始能量和外界输入。密闭绝热的房间和开着窗的房间，能量收支要分别计算。
+
+  - label: Matter and materials
+    zh_label: 物质与材料
+    summary: Properties, units and measured ranges
+    zh_summary: 材料参数、量纲与适用范围
+    title: Give the wood a grain
+    zh_title: 让木头有纹理，也有方向
+    text: Wood bends differently along and across the grain. Record density, directional stiffness and damping for the soundboard, mass per length and tension for the string, and density and compressibility for the air.
+    zh_text: 顺着木纹和横着木纹，木板弯曲的难易程度不同。给面板记录密度、不同方向的刚度和阻尼，给琴弦记录线密度与张力，给空气记录密度与可压缩性。
+    check: Keep the source, uncertainty and temperature range of each property. Changes in humidity or wood species can put those measurements outside their useful range.
+    zh_check: 为每个参数留下来源、不确定度和测量温度。换一种木材或湿度，先检查参数还适不适用。
+
+  - label: Physical models
+    zh_label: 各学科的物理模型
+    summary: Solids, fluids, fields, heat and reactions
+    zh_summary: 固体、流体、场、热与反应
+    title: Choose equations for a note
+    zh_title: 为一声琴音选择方程
+    text: The string supports transverse waves. The bridge loads a flexible plate, and the plate launches pressure waves in air. For small vibrations I could use elastic modes for the instrument and a linear acoustic wave equation for the room.
+    zh_text: 琴弦上传播着横波，琴桥对面板施力，面板又在空气里激起压力波。振幅很小时，可以用弹性振动模态描述琴体，用线性声波方程描述房间。
+    check: Check individual resonances first. If the string strikes a fret, add contact to that part of the model and test how the spectrum changes.
+    zh_check: 先单独核对共振频率。琴弦碰到品丝时，在接触处加入碰撞模型，再看频谱怎样变化。
+
+  - label: Coupled evolution
+    zh_label: 多物理场耦合
+    summary: Forces, fluxes and conservation
+    zh_summary: 力、通量与守恒
+    title: What crosses a boundary?
+    zh_title: 穿过边界的是什么？
+    text: At the soundboard, the air follows the normal motion of the surface. The pressure of the air acts back on the wood. Exchanging velocity and force links the two models. In a hot glass, temperature and heat flux play a similar role.
+    zh_text: 在琴面处，空气随面板沿法向运动，空气的压力又作用于木头。交换速度和力，两个模型就连在了一起。换到一杯热水里，温度和热流承担着类似的角色。
+    check: At each exchange, check mass, linear and angular momentum, and energy against external fluxes. Account for damping as energy transferred into unresolved motion or heat.
+    zh_check: 每次交换都要核对质量、动量、角动量和能量与外界的收支。阻尼损失的机械能，要能追溯到未解析的运动或热。
+
+  - label: Adaptive computation
+    zh_label: 自适应计算
+    summary: Mesh resolution, time steps and error
+    zh_summary: 空间网格、时间步长与误差
+    title: Where is another calculation worth it?
+    zh_title: 下一份算力，花在哪里？
+    text: Use small steps for rapid vibration and longer ones for slow heating. Refine the mesh near a contact and wherever the shortest wavelength of interest requires it. Synchronize the models when they exchange work or heat.
+    zh_text: 快速振动用小步长，缓慢升温用大步长。在接触区和需要解析短波的地方加密网格。各模型交换功或热时，再把时间对齐。
+    check: Halve the time step and refine the mesh separately. If the pitch moves substantially, numerical error still matters. Stable answers can still come from incorrect equations.
+    zh_check: 分别把步长减半、把网格加密。如果音高还在明显改变，数值误差就不能忽略。即使结果已经稳定，物理模型也可能选错。
+
+  - label: Observation and tests
+    zh_label: 观测与检验
+    summary: Images, sound, touch and temperature
+    zh_summary: 视觉、听觉、触觉、温度与力
+    title: Listen from another seat
+    zh_title: 换个座位，再听一遍
+    text: A microphone samples pressure, a camera integrates light over an exposure, and a force sensor reads a load. They observe one evolving state on their own clocks. A person, a scientific instrument or a robot could be the observer.
+    zh_text: 麦克风采样声压，相机在曝光时间内收集光，力传感器读出载荷。它们按各自的时钟观测同一个演化中的世界。观察者可以是人、实验仪器，也可以是机器人。
+    check: Reserve a microphone position for a blind prediction. Compare arrival times, frequencies and decay without changing any material parameters.
+    zh_check: 留出一个没参与标定的麦克风位置。在不修改材料参数的前提下，预测并对照声音的到达时间、频率和衰减。
 
 plans:
-  - name: A falling ball
-    zh_name: 一颗下落的小球
-    text: Start with Newton’s equations, a pendulum and a two-body orbit. Compare against solutions I can work out on paper. Halve the time step and check how the error changes. After a bounce, account for energy lost to heat and vibration.
-    zh_text: 从牛顿方程、单摆和二体轨道开始。先和纸上算得出的解对照，再把时间步长减半，看误差怎样变化。小球弹起的高度变低了，还要解释有多少能量去了热和振动。
-  - name: Two fingertips
-    zh_name: 两根手指
-    text: Press a silicone pad against glass, then pull sideways. Measure deformation, forces and the onset of slip independently. Fit the material on one load range and try to predict another, keeping the robot’s controller fixed.
-    zh_text: 把硅胶指腹压在玻璃上，再沿着玻璃拉动，分别测形变、受力和开始滑动的时刻。用一组载荷标定材料，换一组载荷检验预测，保持机器人的控制器不变。
-  - name: A glass of hot water
-    zh_name: 一杯热水
-    text: Couple the hand, glass, water and air. A thermal model should predict the temperature at the fingertip. An optical model should trace how the same moving surface bends light on its way to the camera. Compare the cooling curve and the filmed waterline with real pours.
-    zh_text: 把机械手、杯壁、水和空气连起来。热传导模型要能预测指腹接触处的温度，光学模型要能追踪光线怎样经过同一片起伏的水面折射进入相机。倒一杯真实的水，对照降温曲线和视频里的水位线。
-  - name: A motor and a microphone
-    zh_name: 一台电机，一支麦克风
-    text: Trace electrical energy through the motor to joint motion, heating and vibration. Let the collision that changes the hand’s velocity excite the table and the air. Compare synchronized microphone, camera and tactile recordings against one shared event.
-    zh_text: 追踪电能怎样通过电机转化为关节运动、发热和振动。让改变手指速度的那次碰撞同时激起桌面和空气的振动。用同步录制的声音、画面和触觉，检验对同一事件的预测。
-  - name: Fire, cells and open questions
-    zh_name: 火焰、细胞和更远的问题
-    text: A flame couples flow, chemical reactions and heat. A living cell adds transport, regulation and noise. I would pick one measurable question at a time, such as how fast a flame front moves or how a membrane relaxes. These are directions to explore over years.
-    zh_text: 火焰里有流动、化学反应和传热，活细胞里还要处理物质输运、调控和随机波动。我想一次挑一个能测量的问题，比如火焰前沿移动多快，或者细胞膜受力后多久恢复。这些问题可以慢慢做很多年。
+  - name: Gravity and a clock
+    zh_name: 引力和一只钟
+    text: Start with free fall, a pendulum and two bodies in orbit. Compare numerical results with solutions on paper. Then ask how the error grows over a thousand periods.
+    zh_text: 从自由落体、单摆和二体轨道开始。先和纸上算出的解对照，再追问一千个周期后，误差积累到了多少。
+  - name: Sound and light
+    zh_name: 声音和光
+    text: Measure the notes of a string and the echoes in a room. Trace light through water, then move to a slit so narrow that the ray description misses the diffraction pattern.
+    zh_text: 量一根琴弦的音高，听一间房的回声。追踪光线怎样穿过水，再把光送进一道足够窄的缝，看看光线模型漏掉了怎样的衍射图样。
+  - name: Matter under load
+    zh_name: 材料受力以后
+    text: Press rubber against glass. Measure deformation, the first local slip and the heat released during sliding. Keep the parameters fixed while changing the load.
+    zh_text: 把橡胶压在玻璃上，测形变、最早出现的局部滑动和滑动时的发热。保持参数不动，换一种载荷检验预测。
+  - name: A room in motion
+    zh_name: 让整间屋子动起来
+    text: Couple water, glass and air. Test the cooling curve, evaporated mass and moving light pattern together. Later, add the flow, chemistry and thermal radiation of a candle.
+    zh_text: 把水、杯壁和空气连起来，一起检验降温曲线、蒸发量和移动的亮纹。然后再加入烛火中的流动、化学反应和热辐射。
+  - name: The edge of a living system
+    zh_name: 从一层膜走近生命
+    text: Follow transport across a membrane, then ask how regulation changes it. A DNA sequence alone leaves out the state of the cell and its surroundings. How far can we go toward predicting a living system from those parts?
+    zh_text: 先看物质怎样穿过一层膜，再研究调控怎样改变输运。只给出 DNA 序列，还缺少细胞当下的状态和它所处的环境。补上这些信息以后，我们能在多大程度上预测一个生命系统？

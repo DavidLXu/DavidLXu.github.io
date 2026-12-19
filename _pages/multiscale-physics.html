@@ -2,7 +2,7 @@
 layout: null
 title: A World from First Principles
 permalink: /apps/multiscale-physics/
-excerpt: "A long-term project to build a robot simulator from scratch. Explore six physical scales, partial slip and impact sound. 从物理出发，造一个世界。"
+excerpt: "An illustrated notebook on multiscale physics and the philosophy of simulation. Explore a room, design a physical world and experiment with light, sound and friction. 从物理出发，造一个世界。"
 ---
 {% assign art = '/assets/apps/multiscale-physics' | relative_url %}
 <!doctype html>
@@ -12,7 +12,7 @@ excerpt: "A long-term project to build a robot simulator from scratch. Explore s
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} · Lixin Xu</title>
   <meta name="description" content="{{ page.excerpt }}">
-  <meta property="og:image" content="{{ site.url | default: 'https://davidlxu.github.io' }}{{ art }}/grasp.webp">
+  <meta property="og:image" content="{{ site.url | default: 'https://davidlxu.github.io' }}{{ art }}/world.webp">
   <link rel="canonical" href="{{ site.url | default: 'https://davidlxu.github.io' }}{{ page.url | relative_url }}">
   <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
   <script>
@@ -39,10 +39,11 @@ excerpt: "A long-term project to build a robot simulator from scratch. Explore s
     Apps
   </a>
   <nav>
-    <a href="#scales"><span lang="en">Scales</span><span lang="zh">尺度图谱</span></a>
-    <a href="#touch"><span lang="en">Touch</span><span lang="zh">触觉</span></a>
-    <a href="#sound"><span lang="en">Sound</span><span lang="zh">声音</span></a>
-    <a href="#project"><span lang="en">Project notes</span><span lang="zh">项目手记</span></a>
+    <a href="#scales"><span lang="en">Scales</span><span lang="zh">尺度</span></a>
+    <a href="#room"><span lang="en">Room</span><span lang="zh">房间</span></a>
+    <a href="#engine"><span lang="en">Engine</span><span lang="zh">引擎</span></a>
+    <a href="#experiments"><span lang="en">Experiments</span><span lang="zh">实验</span></a>
+    <a href="#project"><span lang="en">Philosophy</span><span lang="zh">哲学手记</span></a>
   </nav>
   <div class="language">
     <button data-lang="en" aria-label="English">EN</button>
@@ -52,32 +53,32 @@ excerpt: "A long-term project to build a robot simulator from scratch. Explore s
 <main>
   <section class="hero wrap">
     <div class="intro">
-      <p class="kicker"><span lang="en">Multiscale physics · Personal project</span><span lang="zh">多尺度物理仿真 · 长期个人项目</span></p>
+      <p class="kicker"><span lang="en">Multiscale physics · Ongoing</span><span lang="zh">多尺度物理仿真 · 长期个人项目</span></p>
       <h1><span lang="en">A world from<br><em>first principles</em></span><span lang="zh">从物理出发，<br><em>造一个世界</em></span><b>.</b></h1>
-      <p class="lead" lang="en">A robot lifts a glass of hot water. Can its fingers feel the glass start to slip before it falls? I want to build a simulator from scratch to answer questions like this.</p>
-      <p class="lead" lang="zh">机械手端起一杯热水。杯子还没滑落，指尖能先察觉吗？我想从最基本的物理方程出发，亲手写一个能回答这类问题的机器人仿真器。</p>
+      <p class="lead" lang="en">To explain a ripple I can start with a drop of water. To explain the tide I have to look as far as the Moon. How much of a world can we build from a few physical laws?</p>
+      <p class="lead" lang="zh">要解释一圈涟漪，可以从一滴水说起。要解释潮汐，目光却得投向月亮。给定物理规律和初始条件，我们能推演出怎样的世界？</p>
       <div class="actions">
-        <a class="primary" href="#scales"><span lang="en">Explore the scales</span><span lang="zh">探索六个尺度</span><span aria-hidden="true">↓</span></a>
-        <a class="underlined" href="#project"><span lang="en">Why I’m building it</span><span lang="zh">为什么做这个项目</span></a>
+        <a class="primary" href="#room"><span lang="en">Explore the room</span><span lang="zh">走进房间</span><span aria-hidden="true">↓</span></a>
+        <a class="underlined" href="#engine"><span lang="en">Inside the engine</span><span lang="zh">从零设计仿真引擎</span></a>
       </div>
     </div>
     <figure>
-      <img src="{{ art }}/grasp.webp" width="1536" height="1024" fetchpriority="high" alt="A robotic hand holding a glass of hot water" data-alt-zh="机械手端起一杯热水，水面仍在晃动">
-      <figcaption><span lang="en">Fig. 01</span><span lang="zh">图 01</span><i></i><span lang="en">One grasp, many scales</span><span lang="zh">一次抓握，多个尺度</span></figcaption>
+      <img src="{{ art }}/world.webp" width="1536" height="1024" fetchpriority="high" alt="An ocean wave curling around Earth, the Moon and the Sun" data-alt-zh="海浪环抱着地球，月亮与太阳悬在远处">
+      <figcaption><span lang="en">Fig. 01</span><span lang="zh">图 01</span><i></i><span lang="en">One ocean, many scales</span><span lang="zh">一片海，多个尺度</span></figcaption>
     </figure>
   </section>
-  <section id="scales" class="chapter wrap">
+  <section id="scales" class="chapter wrap" data-switcher>
     <div class="section-head">
       <div>
         <p class="eyebrow"><span lang="en">01 / Scale atlas</span><span lang="zh">01 / 尺度图谱</span></p>
         <h2><span lang="en">From quarks to orbits</span><span lang="zh">从夸克到行星轨道</span></h2>
       </div>
-      <p lang="en">Multiscale simulation lets different models share one world. Choose a drawing to see what I’d calculate at that scale and what I’d pass along.</p>
-      <p lang="zh">在多尺度仿真里，多个模型共同描述一个世界。点选一幅插图，看看在这个尺度上要算什么，又能把哪些信息传给另一个模型。</p>
+      <p lang="en">Choose a drawing to see how the question changes with scale. The lengths describe the examples. The same laws can span many scales.</p>
+      <p lang="zh">点选一幅图，看观察尺度怎样改变问题。图下标的是例子的大致尺寸，同一条物理规律可以跨越很多尺度。</p>
     </div>
     <div class="atlas">
       {% for scale in site.data.multiscale.scales %}
-      <button aria-pressed="{% if forloop.index == 4 %}true{% else %}false{% endif %}" aria-controls="scale-{{ forloop.index }}">
+      <button aria-pressed="{% if forloop.index == 2 %}true{% else %}false{% endif %}" aria-controls="scale-{{ forloop.index }}">
         <span class="specimen" aria-hidden="true"></span>
         <span class="pin" aria-hidden="true"></span>
         <strong lang="en">{{ scale.label }}</strong><strong lang="zh">{{ scale.zh_label }}</strong>
@@ -87,30 +88,13 @@ excerpt: "A long-term project to build a robot simulator from scratch. Explore s
     </div>
     <div class="reading" aria-live="polite">
       {% for scale in site.data.multiscale.scales %}
-      <article id="scale-{{ forloop.index }}" {% unless forloop.index == 4 %}hidden{% endunless %}>
+      <article id="scale-{{ forloop.index }}" {% unless forloop.index == 2 %}hidden{% endunless %}>
         <h3><span lang="en">{{ scale.title }}</span><span lang="zh">{{ scale.zh_title }}</span></h3>
         <div lang="en"><p>{{ scale.text }}</p><p>{{ scale.link }}</p></div>
         <div lang="zh"><p>{{ scale.zh_text }}</p><p>{{ scale.zh_link }}</p></div>
       </article>
       {% endfor %}
     </div>
-    <details>
-      <summary><span lang="en">How would the models work together?</span><span lang="zh">这些模型怎样一起工作？</span></summary>
-      <div class="split explanation">
-        <div lang="en">
-          <p><strong>Before a grasp.</strong> I could measure a silicone pad’s response to compression and estimate how its stiffness varies with temperature. A finite element model could reuse that relationship for many objects. I’d record which temperatures and loads the measurements cover.</p>
-        </div>
-        <div lang="en">
-          <p><strong>During a grasp.</strong> The arm takes one step while the soft contact takes several smaller ones. The arm supplies motion and receives the impulse accumulated at the contact. I’d check the momentum and energy balance at every exchange, then refine the mesh where the slip front moves.</p>
-        </div>
-        <div lang="zh">
-          <p><strong>抓握之前。</strong> 我可以测量硅胶指腹受压时的形变，估算它的刚度随温度变化的关系。以后换不同的物体，有限元模型都能用到这组关系。我会一并记下测量覆盖的温度和载荷范围。</p>
-        </div>
-        <div lang="zh">
-          <p><strong>抓握之中。</strong> 机械臂往前算一步，柔软的指腹可以细算好几步。机械臂给出运动，指腹传回这段时间积累的冲量。每次交换都要核对动量与能量的收支，滑动边界移到哪儿，就在哪儿加密网格。</p>
-        </div>
-      </div>
-    </details>
     <details class="cost">
       <summary><span lang="en">What would it cost to track every water molecule?</span><span lang="zh">逐个追踪水分子，模拟一秒要算多久？</span></summary>
       <div class="split">
@@ -134,12 +118,231 @@ excerpt: "A long-term project to build a robot simulator from scratch. Explore s
       </div>
     </details>
   </section>
+  <section id="room" class="chapter wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span lang="en">02 / A shared world</span><span lang="zh">02 / 同一个物理世界</span></p>
+        <h2><span lang="en">A room full of physics</span><span lang="zh">一间房里的物理</span></h2>
+      </div>
+      <p lang="en">Open a window and the flame, the water and the sound of a guitar all change. Pick a number to follow the connections and see how I’d test each prediction.</p>
+      <p lang="zh">推开窗，烛火、杯中的热水和吉他的余音都会受影响。点选图中编号，看看这些变化怎样相互牵动，又能怎样检验。</p>
+    </div>
+    <div class="scene split" data-switcher>
+      <figure>
+        <div class="room-art">
+          <img src="{{ art }}/room.webp" width="1536" height="1024" loading="lazy" alt="A sunlit room with a guitar, hot water, candle, plant and bouncing ball" data-alt-zh="阳光照进房间，屋里有吉他、热水、蜡烛、绿植和弹跳的小球">
+          {% for spot in site.data.multiscale.room %}
+          <button class="hotspot" aria-labelledby="spot-name-{{ forloop.index }}" aria-controls="spot-{{ forloop.index }}" aria-pressed="{{ forloop.first }}" style="left:{{ spot.x }}%;top:{{ spot.y }}%">{{ forloop.index }}</button>
+          {% endfor %}
+        </div>
+        <figcaption><span lang="en">Fig. 02</span><span lang="zh">图 02</span><i></i><span lang="en">Six observations in one room</span><span lang="zh">一间房，六次观察</span></figcaption>
+      </figure>
+      <div>
+        <div class="spot-names">
+          {% for spot in site.data.multiscale.room %}
+          <button id="spot-name-{{ forloop.index }}" aria-controls="spot-{{ forloop.index }}" aria-pressed="{{ forloop.first }}"><small>{{ forloop.index }}</small><span lang="en">{{ spot.label }}</span><span lang="zh">{{ spot.zh_label }}</span></button>
+          {% endfor %}
+        </div>
+        <div class="spot-copy" aria-live="polite">
+          {% for spot in site.data.multiscale.room %}
+          <article id="spot-{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+            <p class="eyebrow"><span lang="en">{{ spot.field }}</span><span lang="zh">{{ spot.zh_field }}</span></p>
+            <h3><span lang="en">{{ spot.title }}</span><span lang="zh">{{ spot.zh_title }}</span></h3>
+            <div lang="en"><p>{{ spot.text }}</p><p>{{ spot.test }}</p></div>
+            <div lang="zh"><p>{{ spot.zh_text }}</p><p>{{ spot.zh_test }}</p></div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <details class="disciplines" id="fields" open>
+      <summary><span lang="en">Models and methods across 12 fields</span><span lang="zh">12 个领域的模型与方法</span></summary>
+      <p lang="en">Scale tells us how closely to look. A field tells us which question to ask. Light alone can lead us from photons to wave equations to the path of a ray through glass.</p>
+      <p lang="zh">尺度决定我们看得多细，学科决定我们追问什么。只看一束光，就可能用到光子的量子描述、波的传播方程和穿过玻璃的几何光路。</p>
+      <table>
+        <thead><tr>
+          <th scope="col"><span lang="en">Field</span><span lang="zh">研究领域</span></th>
+          <th scope="col"><span lang="en">Theory or method</span><span lang="zh">理论或方法</span></th>
+          <th scope="col"><span lang="en">Phenomena</span><span lang="zh">现象</span></th>
+        </tr></thead>
+        <tbody>
+          {% for field in site.data.multiscale.fields %}
+          <tr>
+            <th scope="row"><span lang="en">{{ field[0] }}</span><span lang="zh">{{ field[1] }}</span></th>
+            <td><span lang="en">{{ field[2] }}</span><span lang="zh">{{ field[3] }}</span></td>
+            <td><span lang="en">{{ field[4] }}</span><span lang="zh">{{ field[5] }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <section id="engine" class="chapter">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span lang="en">03 / Engine design</span><span lang="zh">03 / 引擎构想</span></p>
+          <h2><span lang="en">Building a world from scratch</span><span lang="zh">从零设计仿真引擎</span></h2>
+        </div>
+        <p lang="en">Suppose I pluck a single string. Select a stage in this proposed design to follow the note from its initial conditions to a microphone across the room.</p>
+        <p lang="zh">假设我拨动了一根琴弦。从初始条件到房间另一头的麦克风，仿真引擎需要做哪些计算？点选各环节，跟着这一声琴音走一遍我的设计草图。</p>
+      </div>
+      <div class="architecture split" data-switcher>
+        <ol>
+          {% for step in site.data.multiscale.engine %}
+          <li><button aria-controls="stage-{{ forloop.index }}" aria-pressed="{{ forloop.first }}">
+            <small>0{{ forloop.index }}</small>
+            <span><strong lang="en">{{ step.label }}</strong><strong lang="zh">{{ step.zh_label }}</strong>
+            <span lang="en">{{ step.summary }}</span><span lang="zh">{{ step.zh_summary }}</span></span>
+          </button></li>
+          {% endfor %}
+        </ol>
+        <div aria-live="polite" class="stage-copy">
+          {% for step in site.data.multiscale.engine %}
+          <article id="stage-{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
+            <p class="eyebrow">0{{ forloop.index }} / 06</p>
+            <h3><span lang="en">{{ step.title }}</span><span lang="zh">{{ step.zh_title }}</span></h3>
+            <div lang="en"><p>{{ step.text }}</p><p class="check">{{ step.check }}</p></div>
+            <div lang="zh"><p>{{ step.zh_text }}</p><p class="check">{{ step.zh_check }}</p></div>
+          </article>
+          {% endfor %}
+          <button class="next"><span lang="en">Next step</span><span lang="zh">下一环节</span> →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter wrap" id="experiments">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span lang="en">04 / Small experiments</span><span lang="zh">04 / 小实验</span></p>
+        <h2><span lang="en">Light, sound and friction</span><span lang="zh">光、声音与摩擦</span></h2>
+      </div>
+      <p lang="en">Three small models you can run here. Each isolates one effect. Open the notes below each experiment to see the equations and the assumptions.</p>
+      <p lang="zh">这里可以运行三个独立的小模型。每个模型只研究一种效应，实验下方写明了它用到的方程和假设。</p>
+    </div>
+    <div class="jump">
+      <a href="#light"><span lang="en">A. Refraction</span><span lang="zh">A. 折射</span> ↓</a>
+      <a href="#sound"><span lang="en">B. Sound</span><span lang="zh">B. 声音</span> ↓</a>
+      <a href="#touch"><span lang="en">C. Friction</span><span lang="zh">C. 摩擦</span> ↓</a>
+    </div>
+    <div id="light" class="split optics">
+      <figure>
+        <svg viewBox="0 0 480 322" role="img" aria-labelledby="ray-title">
+          <title id="ray-title">Ray paths at a flat interface / 平面界面上的光路</title>
+          <defs>
+            <marker id="arrow-orange" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 1L6 4 0 7Z" fill="#da4213"/></marker>
+            <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 1L6 4 0 7Z" fill="#1249bf"/></marker>
+          </defs>
+          <rect x="0" y="161" width="480" height="161" fill="#dbe9f7"/>
+          <g fill="none" stroke="#98adca">
+            <circle cx="240" cy="161" r="130" stroke-width="9" stroke-dasharray="1 4.672"/>
+            <circle cx="240" cy="161" r="121"/>
+            <path d="M240 3V319" stroke="#42638e" stroke-dasharray="5 4"/>
+            <path d="M0 161H480" stroke="#1249bf"/>
+          </g>
+          <g class="medium-label">
+            <text x="16" y="28" id="above"></text>
+            <text x="16" y="303" id="below"></text>
+          </g>
+          <g transform="translate(240 161)" fill="none" stroke-width="3" stroke-linecap="round">
+            <path id="incoming" stroke="#da4213" marker-mid="url(#arrow-orange)"/>
+            <path id="bent" stroke="#da4213" marker-mid="url(#arrow-orange)"/>
+            <path id="reflected" stroke="#1249bf" marker-mid="url(#arrow-blue)"/>
+            <circle r="4" fill="#122445"/>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="key direct"><span lang="en">Incident / refracted</span><span lang="zh">入射光与折射光</span></span>
+          <span class="key reflection"><span lang="en">Reflected</span><span lang="zh">反射光</span></span>
+        </figcaption>
+      </figure>
+      <div class="ray-controls">
+        <p class="eyebrow"><span lang="en">A / Optics</span><span lang="zh">A / 光学</span></p>
+        <h3><span lang="en">When does water become a mirror?</span><span lang="zh">水面什么时候变成镜子？</span></h3>
+        <p lang="en">Vary the angle from the dashed normal. Try 49° from water to air, then send the beam from air into water at the same angle.</p>
+        <p lang="zh">角度从虚线所示的法线量起。先让光从水中射向空气，把入射角调到 49°，再保持角度不变，改成从空气射向水。</p>
+        <div class="paths">
+          <button data-from="water" data-to="air" aria-pressed="true"><span lang="en">Water → Air</span><span lang="zh">水 → 空气</span></button>
+          <button data-from="air" data-to="water" aria-pressed="false"><span lang="en">Air → Water</span><span lang="zh">空气 → 水</span></button>
+          <button data-from="glass" data-to="air" aria-pressed="false"><span lang="en">Glass → Air</span><span lang="zh">玻璃 → 空气</span></button>
+        </div>
+        <label for="angle"><span lang="en">Incidence angle</span><span lang="zh">入射角</span><output for="angle" id="incidence"></output></label>
+        <input id="angle" type="range" min="0" max="89" step="1" value="38">
+        <p id="refraction" aria-live="polite"></p>
+      </div>
+    </div>
+    <details>
+      <summary><span lang="en">Snell’s law and the critical angle</span><span lang="zh">斯涅尔定律与临界角</span></summary>
+      <div class="split explanation">
+        <div>
+          <p class="formula">n₁ sin θ₁ = n₂ sin θ₂</p>
+          <p lang="en">Both angles are measured from the normal. When light travels from a higher index to a lower one, the refracted ray grazes the interface at θc = arcsin(n₂/n₁). Beyond it, only the reflected ray propagates away from the surface.</p>
+          <p lang="zh">两个角都从法线量起。光从高折射率介质射向低折射率介质时，在临界角 θc = arcsin(n₂/n₁) 处，折射光沿界面传播。超过这个角度，就只剩反射光向远处传播。</p>
+        </div>
+        <p lang="en">This ray diagram uses ideal, transparent media and fixed indices of 1.000 for air, 1.333 for water and 1.520 for crown glass. It shows directions only. Brightness, polarization, dispersion and the evanescent field require more information.</p>
+        <p lang="zh">这里假定介质透明、界面平整，空气、水和冕玻璃的折射率分别取 1.000、1.333 和 1.520。图中只计算方向。要研究亮度、偏振、色散和倏逝场，还需要更多信息。</p>
+      </div>
+    </details>
+  </section>
+  <section id="sound" class="chapter wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span lang="en">B / Vibration &amp; sound</span><span lang="zh">B / 振动与声音</span></p>
+        <h2><span lang="en">What makes a tile ring?</span><span lang="zh">麻将牌为什么会响？</span></h2>
+      </div>
+      <p lang="en">When two mahjong tiles meet, a brief push sets them vibrating. The tiles move apart, yet their surfaces keep vibrating and sending waves through the air.</p>
+      <p lang="zh">两张麻将牌相碰，短促的推力让牌身振动起来。即使牌已经分开，表面还在振动，继续向空气中发出声波。</p>
+    </div>
+    <div class="split acoustic">
+      <figure>
+        <img src="{{ art }}/tiles.webp" width="960" height="640" loading="lazy" alt="Sound waves spreading from the impact of two mahjong tiles" data-alt-zh="两张麻将牌相碰，声波从接触点向外传播">
+        <figcaption><span lang="en">Fig. 03</span><span lang="zh">图 03</span><i></i><span lang="en">One impact, four modes</span><span lang="zh">一次碰撞，四个振动模态</span></figcaption>
+      </figure>
+      <div class="synth">
+        <h3><span lang="en">Listen to the decay</span><span lang="zh">听一听余音</span></h3>
+        <p lang="en">Try the same strike with different damping. Strong damping takes energy out of the vibration faster.</p>
+        <p lang="zh">同样敲一下，换一换阻尼。阻尼越大，振动的能量消散得越快。</p>
+        <div class="modes">
+          <button data-decay="0.03"><span lang="en">Muted</span><span lang="zh">强阻尼</span></button>
+          <button data-decay="0.11" aria-pressed="true"><span lang="en">Medium</span><span lang="zh">中等阻尼</span></button>
+          <button data-decay="0.38"><span lang="en">Ringing</span><span lang="zh">弱阻尼</span></button>
+        </div>
+        <div class="wave">
+          <svg viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 50H500" stroke="currentColor" opacity=".35"/>
+            <path id="trace" stroke="currentColor" fill="none"/>
+          </svg>
+          <i hidden></i>
+        </div>
+        <div class="time"><span>0 s</span><span>0.5 s</span><span>1 s</span></div>
+        <div class="actions">
+          <button id="play" class="primary"><span aria-hidden="true">▶</span><span lang="en">Strike the tile</span><span lang="zh">敲一下</span></button>
+          <span id="tau"></span>
+        </div>
+        <p id="audio-error" role="alert" hidden><span lang="en">Audio unavailable. The plot shows how the sound fades.</span><span lang="zh">当前无法播放声音，可以看波形的衰减过程。</span></p>
+      </div>
+    </div>
+    <details>
+      <summary><span lang="en">How the sound is made</span><span lang="zh">耳边的声音是怎样合成的？</span></summary>
+      <div class="split explanation">
+        <div>
+          <p class="formula">s(t) = Σ Aᵢ e<sup>−t/τᵢ</sup> sin(2π fᵢ t)</p>
+          <p lang="en">I mix four decaying tones. After one time constant τ, the slowest mode has about 37% of its starting amplitude left. The plot shows peak amplitudes in 2 ms windows over the first second.</p>
+          <p lang="zh">这里叠加了四个逐渐衰减的振动。经过一个时间常数 τ，衰减最慢的振动还剩约 37% 的初始振幅。图中每 2 毫秒取一次振幅峰值，展示第一秒。</p>
+        </div>
+        <p lang="en">I picked the frequencies and damping for listening. To predict a real tile’s sound, I would need its shape and material, the point and duration of contact, and a model of how vibrations travel through the table and air.</p>
+        <p lang="zh">频率和阻尼都是为了试听而选的示例值。要预测一张真实麻将牌的声音，还要知道牌的形状和材料、碰撞的位置和时长，并计算振动怎样沿桌面和空气传播。</p>
+      </div>
+    </details>
+  </section>
   <section id="touch" class="chapter">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="eyebrow"><span lang="en">02 / Contact mechanics</span><span lang="zh">02 / 接触力学</span></p>
-          <h2><span lang="en">The first hint of slip</span><span lang="zh">滑落前的那一瞬间</span></h2>
+          <p class="eyebrow"><span lang="en">C / Contact mechanics</span><span lang="zh">C / 接触力学</span></p>
+          <h2><span lang="en">Where does slip begin?</span><span lang="zh">滑动从哪里开始？</span></h2>
         </div>
         <p lang="en">Two fingertips share the weight of a glass equally. Loosen the grip or add water. Watch the edge of one contact patch slip while its centre still holds.</p>
         <p lang="zh">让两个指腹均匀分担杯子的重量。试着放松手指，或往杯中加水。注意看，中心还粘着的时候，边缘已经开始滑了。</p>
@@ -199,71 +402,24 @@ excerpt: "A long-term project to build a robot simulator from scratch. Explore s
       </details>
     </div>
   </section>
-  <section id="sound" class="chapter wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow"><span lang="en">03 / Vibration &amp; sound</span><span lang="zh">03 / 振动与声音</span></p>
-        <h2><span lang="en">What makes a tile ring?</span><span lang="zh">麻将牌为什么会响？</span></h2>
-      </div>
-      <p lang="en">When two mahjong tiles meet, a brief push sets them vibrating. I want the same impact to move the tiles, reach the fingertips and send a sound through the room.</p>
-      <p lang="zh">两张麻将牌相碰，短促的推力让牌身振动起来。我想让这一次碰撞同时改变牌的运动、传到指腹，再通过空气传到麦克风。</p>
-    </div>
-    <div class="split acoustic">
-      <figure>
-        <img src="{{ art }}/tiles.webp" width="960" height="640" loading="lazy" alt="Sound waves spreading from the impact of two mahjong tiles" data-alt-zh="两张麻将牌相碰，声波从接触点向外传播">
-        <figcaption><span lang="en">Fig. 02</span><span lang="zh">图 02</span><i></i><span lang="en">One impact, four modes</span><span lang="zh">一次碰撞，四个振动模态</span></figcaption>
-      </figure>
-      <div class="synth">
-        <h3><span lang="en">Listen to the decay</span><span lang="zh">听一听余音</span></h3>
-        <p lang="en">Try the same strike with different damping. Strong damping takes energy out of the vibration faster.</p>
-        <p lang="zh">同样敲一下，换一换阻尼。阻尼越大，振动的能量消散得越快。</p>
-        <div class="modes">
-          <button data-decay="0.03"><span lang="en">Muted</span><span lang="zh">强阻尼</span></button>
-          <button data-decay="0.11" aria-pressed="true"><span lang="en">Medium</span><span lang="zh">中等阻尼</span></button>
-          <button data-decay="0.38"><span lang="en">Ringing</span><span lang="zh">弱阻尼</span></button>
-        </div>
-        <div class="wave">
-          <svg viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 50H500" stroke="currentColor" opacity=".35"/>
-            <path id="trace" stroke="currentColor" fill="none"/>
-          </svg>
-          <i hidden></i>
-        </div>
-        <div class="time"><span>0 s</span><span>0.5 s</span><span>1 s</span></div>
-        <div class="actions">
-          <button id="play" class="primary"><span aria-hidden="true">▶</span><span lang="en">Strike the tile</span><span lang="zh">敲一下</span></button>
-          <span id="tau"></span>
-        </div>
-        <p id="audio-error" role="alert" hidden><span lang="en">Audio unavailable. The plot shows how the sound fades.</span><span lang="zh">当前无法播放声音，可以看波形的衰减过程。</span></p>
-      </div>
-    </div>
-    <details>
-      <summary><span lang="en">How the sound is made</span><span lang="zh">耳边的声音是怎样合成的？</span></summary>
-      <div class="split explanation">
-        <div>
-          <p class="formula">s(t) = Σ Aᵢ e<sup>−t/τᵢ</sup> sin(2π fᵢ t)</p>
-          <p lang="en">I mix four decaying tones. After one time constant τ, the slowest mode has about 37% of its starting amplitude left. The plot shows peak amplitudes in 2 ms windows over the first second.</p>
-          <p lang="zh">这里叠加了四个逐渐衰减的振动。经过一个时间常数 τ，衰减最慢的振动还剩约 37% 的初始振幅。图中每 2 毫秒取一次振幅峰值，展示第一秒。</p>
-        </div>
-        <p lang="en">I picked the frequencies and damping for listening. To predict a real tile’s sound, I would need its shape and material, the point and duration of contact, and a model of how vibrations travel through the table and air.</p>
-        <p lang="zh">频率和阻尼都是为了试听而选的示例值。要预测一张真实麻将牌的声音，还要知道牌的形状和材料、碰撞的位置和时长，并计算振动怎样沿桌面和空气传播。</p>
-      </div>
-    </details>
-  </section>
   <section id="project" class="chapter wrap">
     <div class="split journal">
       <div>
-        <p class="eyebrow"><span lang="en">04 / Project notes</span><span lang="zh">04 / 项目手记</span></p>
-        <h2><span lang="en">A project for years to come</span><span lang="zh">我想一直做下去</span></h2>
+        <p class="eyebrow"><span lang="en">05 / Philosophy of simulation</span><span lang="zh">05 / 仿真的哲学</span></p>
+        <h2><span lang="en">How much can I leave out?</span><span lang="zh">建模时能省去什么？</span></h2>
         <div lang="en">
-          <p>While working on RevoBench, I kept coming back to the instant before an object slips. If I have to tune the friction every time I change the object, what can my simulator actually predict?</p>
-          <p>I want to keep track of every approximation. Where did the material parameters come from? When a fine mesh meets a coarse one, does any energy disappear? What happens if I try a glass I’ve never tested?</p>
-          <p>This is a long-term personal project, driven by curiosity. I’m at the stage of sketches and small calculations. I’ll keep coming back to it, writing down the measurements that surprise me and the ideas that survive them.</p>
+          <p>My first instinct was to start with the smallest things. If I could follow every molecule, surely I would understand the sea. But suppose someone handed me that enormous list of trajectories. Where in the list would I find a tide?</p>
+          <p>I’d have to choose a stretch of coast, define a water level and watch it change over hours. Those choices let a pattern emerge. I find it striking that sometimes I have to discard information to see what I was looking for.</p>
+          <p>That raises another question. If two simulations make the same sound, do they explain it equally well? I can reproduce one note by storing its waveform. Shorten the string, though, and I need an account of what produced the note to predict the next one.</p>
+          <p>That’s the test I want to keep coming back to. Change one thing in the world, leave the model alone and see what it gets right. I’m especially interested in the surprises.</p>
+          <p>This is a long-term personal project driven by curiosity. For now, I have a design and a handful of small experiments. I’ll keep working on it, recording which assumptions held up, which failed and what I had to learn next.</p>
         </div>
         <div lang="zh">
-          <p>做 RevoBench 的时候，我总会想到东西滑落前的那一瞬间。如果每换一个物体，我都得重新调一遍摩擦系数，那这个仿真器究竟预测了什么？</p>
-          <p>我想给每一个近似留一份记录。材料参数从哪儿来？细网格和粗网格交界的地方，有没有能量凭空消失？换一个从没测过的杯子，预测还准吗？</p>
-          <p>这是一个由兴趣驱动的长期个人项目。现在我手上有的是这些草图和小算例。以后我会一直做下去，把出乎意料的测量结果、经得起检验的想法，一点点记在这里。</p>
+          <p>起初我想，干脆从最小的东西算起。如果能跟踪每一颗水分子，也许就能理解大海了。可假如有人真的把这份庞大的轨迹表交给我，我要去第几行找潮汐呢？</p>
+          <p>我得先选一段海岸，约定怎样测量水位，再看它几个小时里如何涨落。这样才看得见潮汐。有时，为了看清一种现象，我得先舍去大量信息。这是「涌现」最让我着迷的地方。</p>
+          <p>我还想问，如果两个仿真器发出了完全一样的琴声，它们对声音的解释就同样好吗？存下一段波形，也能把那个音放得很准。可我要是把琴弦按短一点，想预先知道下一个音有多高，就得理解刚才的声音是怎样产生的。</p>
+          <p>所以我想反复做一件事。在真实世界里改变一个条件，保持模型不动，看看它能预见什么。我尤其想记下那些猜错的地方。</p>
+          <p>这是一个由兴趣驱动的长期个人项目。眼下有一份引擎设计草图和几个小实验。我会一直做下去，记录哪些假设经得起检验，哪些需要放弃，以及下一个问题把我带到了哪里。</p>
         </div>
         <p class="signature"><span lang="en">Lixin Xu</span><span lang="zh">许立昕</span></p>
       </div>
@@ -286,6 +442,11 @@ excerpt: "A long-term project to build a robot simulator from scratch. Explore s
         <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6458418/"><span lang="en">Tangential contact · The Cattaneo–Mindlin problem</span><span lang="zh">切向接触力学 · Cattaneo–Mindlin 问题</span> ↗</a></li>
         <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5935679/"><span lang="en">Partial slip in human fingertips · Experiments on glass</span><span lang="zh">人类指腹的局部滑动 · 玻璃接触实验</span> ↗</a></li>
         <li><a href="https://www.cs.cornell.edu/projects/FractureSound/files/fractureSound.pdf#page=10"><span lang="en">Rigid-body acoustics · Contact forces, modes and sound radiation</span><span lang="zh">刚体声学 · 接触力、振动模态与声辐射</span> ↗</a></li>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection"><span lang="en">OpenStax · Total internal reflection</span><span lang="zh">OpenStax · 光的全反射</span> ↗</a></li>
+        <li><a href="https://www.nasa.gov/image-article/candle-flame-1g-vs-microgravity/"><span lang="en">NASA · A candle on Earth and in microgravity</span><span lang="zh">NASA · 地球重力与微重力下的烛火</span> ↗</a></li>
+        <li><a href="https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"><span lang="en">OpenStax · Water transport in plants</span><span lang="zh">OpenStax · 植物中的水分输运</span> ↗</a></li>
+        <li><a href="https://www.nasa.gov/missions/nasa-team-studies-middle-aged-sun-by-tracking-motion-of-mercury/"><span lang="en">NASA · The precession of Mercury’s orbit</span><span lang="zh">NASA · 水星的近日点进动</span> ↗</a></li>
+        <li><a href="https://plato.stanford.edu/entries/simulations-science/"><span lang="en">Stanford Encyclopedia of Philosophy · Computer simulations in science</span><span lang="zh">《斯坦福哲学百科全书》· 科学中的计算机仿真</span> ↗</a></li>
       </ol>
     </details>
   </section>

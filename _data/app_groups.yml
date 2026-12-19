@@ -1,3 +1,9 @@
+- id: physics-simulation
+  title: Physics & Simulation
+  zh_title: 物理与仿真
+  description: Explore the laws of nature, the models we build from them and the questions those models leave open.
+  zh_description: 探索自然规律、我们据此构建的模型，以及模型留下的哲学问题。
+
 - id: research-tools
   title: Understanding Robotics, Embodied & Frontier AI
   zh_title: 机器人、具身与前沿智能理解
