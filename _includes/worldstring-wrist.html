@@ -1,0 +1,71 @@
+{% assign samples = site.data.worldstring_wrist %}
+{% assign origin = samples[8] %}
+{% assign initial = samples[12] %}
+<figure markdown="0" lang="{{ include.lang }}" data-worldstring-wrist="" style="display:block;margin:1.4em 0;font-variant-numeric:tabular-nums;font-size:0.91em">
+  <figcaption style="font-size:1em;color:inherit;margin-bottom:0.8em">
+    {% if include.lang == 'zh' %}
+      {% assign digits = "拇指|食指|中指|无名指|小指" | split: "|" %}
+      每根手指末节取离小鸭表面最近的三个采样点，横条表示它们到表面的平均绝对距离。竖线标出平移前的值。
+    {% else %}
+      {% assign digits = "Thumb|Index|Middle|Ring|Little" | split: "|" %}
+      Each bar averages the three smallest absolute distances to the duck’s surface on the last segment of that finger. Vertical marks show the original pose.
+    {% endif %}
+  </figcaption>
+  <div style="display:grid;grid-template-columns:auto minmax(0,1fr) 5em;gap:0.45em 0.7em;align-items:center">
+    {% for digit in digits %}
+      {% assign i = forloop.index0 %}
+      <span>{{ digit }}</span>
+      <span aria-hidden="true" style="position:relative;background:rgba(128,145,160,.15);height:0.75em">
+        <span data-bar="" style="display:block;height:100%;width:{{ initial.tips_mm[i] | times: 30 }}%;background:{% if i == 0 %}#c36b26{% else %}#13847f{% endif %}"></span>
+        <span style="position:absolute;top:-25%;height:150%;border-left:2px solid currentColor;left:{{ origin.tips_mm[i] | times: 30 }}%"></span>
+      </span>
+      <span data-reading="" style="text-align:right">{{ initial.tips_mm[i] | round: 2 }} mm</span>
+    {% endfor %}
+  </div>
+  <label for="ws-wrist-{{ include.lang }}" style="display:block;font-size:1em;margin-top:1em">
+    {% if include.lang == 'zh' %}手腕横向偏移{% else %}Wrist offset{% endif %} <strong>+1.00 mm</strong>
+  </label>
+  <input id="ws-wrist-{{ include.lang }}" type="range" min="{{ samples.first.mm }}" max="{{ samples.last.mm }}" step="0.25" value="{{ initial.mm }}" style="display:none;width:100%;height:1.8em;padding:0;border:0;box-shadow:none;margin:0 0 0.35em;background:transparent;accent-color:#13847f">
+  <output for="ws-wrist-{{ include.lang }}" style="display:flex;gap:0.3em 1.3em;flex-wrap:wrap">
+    <span>{% if include.lang == 'zh' %}五指平均{% else %}Mean{% endif %} <b>0.67 mm</b></span>
+    <span>{% if include.lang == 'zh' %}穿透惩罚{% else %}Penetration penalty{% endif %} <b>{{ initial.penalty | round: 3 }}</b></span>
+    <span>{% if include.lang == 'zh' %}总损失{% else %}Total loss{% endif %} <b>{{ initial.loss | round: 3 }}</b></span>
+    <span>{% if include.lang == 'zh' %}损失斜率{% else %}Loss slope{% endif %} <b>+{{ initial.slope | round: 2 }}/mm</b></span>
+  </output>
+  {% if include.lang == 'en' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const rows = {{ samples | jsonify }};
+      const charts = document.querySelectorAll('[data-worldstring-wrist]');
+      const signed = n => (n > 0 ? '+' : '') + n.toFixed(2);
+      function draw(offset) {
+        const row = rows.find(sample => sample.mm === offset);
+        const mean = row.tips_mm.reduce((sum, d) => sum + d, 0) / row.tips_mm.length;
+        charts.forEach(chart => {
+          const slider = chart.querySelector('input');
+          const label = signed(offset) + ' mm';
+          slider.value = offset;
+          slider.setAttribute('aria-valuetext', label);
+          chart.querySelector('strong').textContent = label;
+          const readings = chart.querySelectorAll('[data-reading]');
+          chart.querySelectorAll('[data-bar]').forEach((bar, i) => {
+            bar.style.width = (30 * row.tips_mm[i]) + '%';
+            readings[i].textContent = row.tips_mm[i].toFixed(2) + ' mm';
+          });
+          const metrics = chart.querySelectorAll('output b');
+          metrics[0].textContent = mean.toFixed(2) + ' mm';
+          metrics[1].textContent = row.penalty.toFixed(3);
+          metrics[2].textContent = row.loss.toFixed(3);
+          metrics[3].textContent = signed(row.slope) + '/mm';
+        });
+      }
+      charts.forEach(chart => {
+        const slider = chart.querySelector('input');
+        slider.addEventListener('input', () => draw(slider.valueAsNumber));
+        slider.style.display = 'block';
+      });
+      draw(charts[0].querySelector('input').valueAsNumber);
+    });
+  </script>
+  {% endif %}
+</figure>
