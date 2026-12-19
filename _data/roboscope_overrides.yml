@@ -248,3 +248,7 @@
   facets:
     method: [planning]
   reason: "Sections III–IV, equations 1–2, describe policy optimization under a rollout budget. A vision-language model revises the network architecture and weights from recorded trials without gradients. PPO is a simulation baseline."
+/posts/2026/12/grimodex-paper-notes/:
+  facets:
+    task: [grasp, manipulation, assembly]
+  reason: "Sections 3–5 cover object-centric grasp design, bimanual manipulation including can placement and hammer use, and jigsaw assembly on Bench2Dex."
