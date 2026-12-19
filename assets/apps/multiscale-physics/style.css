@@ -34,7 +34,6 @@ header, footer { justify-content: space-between; height: 84px; }
 header { border-bottom: 1px solid var(--rule); gap: 16px; }
 .brand { gap: 11px; font-size: 17px; letter-spacing: -.02em; font-weight: 500; }
 .brand svg { color: var(--blue); margin-right: 3px; }
-.brand i { color: #8f99a7; font-weight: 400; font-style: normal; }
 nav { gap: clamp(20px, 3vw, 54px); font-size: 15px; }
 nav a { padding: 12px 0; }
 .language { border: 1px solid var(--rule); border-radius: 99px; padding: 3px; }
