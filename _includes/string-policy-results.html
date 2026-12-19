@@ -1,0 +1,27 @@
+<table markdown="0" lang="{{ include.lang }}" style="font-variant-numeric:tabular-nums">
+  {% if include.lang == 'zh' %}
+    {% assign tasks = "洗牌|用吹风机吹飞纸飞机|系鞋带|使用移液器" | split: "|" %}
+    <caption style="text-align:left;padding-bottom:0.5em">表 4 的四项真机任务 · 末列为 STRING 减去 FACT 的成功率差，单位为百分点。</caption>
+    <thead><tr><th>任务</th><th>FACT</th><th>STRING</th><th style="width:27%">差值</th></tr></thead>
+  {% else %}
+    {% assign tasks = "Shuffle cards|Launch a paper plane with a hair dryer|Tie a shoelace|Use a pipette" | split: "|" %}
+    <caption style="text-align:left;padding-bottom:0.5em">Four hardware tasks in Table 4 · The gap is STRING minus FACT in percentage points.</caption>
+    <thead><tr><th>Task</th><th>FACT</th><th>STRING</th><th style="width:27%">Gap</th></tr></thead>
+  {% endif %}
+  {% assign fact = "30|20|20|40" | split: "|" %}
+  {% assign string_rates = "80|30|25|40" | split: "|" %}
+  <tbody>
+    {% for task in tasks %}
+      {% assign i = forloop.index0 %}
+      {% assign gap = string_rates[i] | minus: fact[i] %}
+      <tr>
+        <th scope="row">{{ task }}</th>
+        <td>{{ fact[i] }}%</td>
+        <td>{{ string_rates[i] }}%</td>
+        <td>{% if gap > 0 %}+{% endif %}{{ gap }}
+          <span aria-hidden="true" style="display:block;margin-top:0.25em;background:rgba(128,140,150,0.16)"><span style="display:block;width:{{ gap | times: 2 }}%;height:0.45em;background:#12867b"></span></span>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

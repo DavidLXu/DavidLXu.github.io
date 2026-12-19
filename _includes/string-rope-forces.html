@@ -1,0 +1,63 @@
+<figure markdown="0" lang="{{ include.lang }}" data-string-force="" style="display:block;margin:1.4em 0;font-variant-numeric:tabular-nums">
+  <figcaption style="color:inherit;font-size:0.9em">
+    {% if include.lang == 'zh' %}调整小指后的仿真记录 · 绳子受到的竖直分力（牛）。向上为正，零线下方表示向下压。{% else %}Simulated descent after the finger adjustment · Vertical forces on the rope in newtons. Positive is upward. Below zero, a hand pushes down.{% endif %}
+  </figcaption>
+  <svg viewBox="0 0 560 282" width="100%" aria-hidden="true" style="display:block">
+    <rect x="44" y="206" width="480" height="30" fill="#bc6c32" opacity=".10"/>
+    <path d="M44 26H524M44 86H524M44 146H524M44 236H524M44 26V236M204 26V236M364 26V236M524 26V236" fill="none" stroke="currentColor" opacity=".2"/>
+    <path d="M44 206H524" stroke="currentColor" opacity=".6" stroke-width="1.5"/>
+    <g fill="currentColor" font-size="20" text-anchor="end">
+      <text x="34" y="32">12</text><text x="34" y="92">8</text><text x="34" y="152">4</text><text x="34" y="212">0</text><text x="34" y="242">−2</text>
+    </g>
+    <g fill="currentColor" font-size="20" text-anchor="middle">
+      <text x="44" y="268">0 s</text><text x="204" y="268">1 s</text><text x="364" y="268">2 s</text><text x="524" y="268">3 s</text>
+    </g>
+    {% comment %}
+      x = saved sample index (40 Hz). y = signed force_z_N rounded to 0.001 N for table, right_robot, left_robot.
+      https://github.com/ExcitedButter/STRING/blob/f39e293a4775f7251f77d71a1070d1760801b5d3/tasks/rope/experience/events/event_09ef767b75792227a0a97849d9b2e5dc3ed91dfbbf362cd35928e56d2101244f.json
+    {% endcomment %}
+    <g transform="translate(44 206) scale(4 -15)" fill="none" stroke-width="2.6" stroke-linejoin="round">
+      <polyline stroke="#12867b" vector-effect="non-scaling-stroke" points="0,5.297 1,5.301 2,5.3 3,5.296 4,5.293 5,5.294 6,5.296 7,5.299 8,5.3 9,5.299 10,5.299 11,5.299 12,5.348 13,5.441 14,5.56 15,5.69 16,5.809 17,5.904 18,6.019 19,6.133 20,6.235 21,6.341 22,6.401 23,6.437 24,6.461 25,6.479 26,6.549 27,6.562 28,6.571 29,6.57 30,6.583 31,6.589 32,6.543 33,6.546 34,6.557 35,6.588 36,6.803 37,6.849 38,6.788 39,6.886 40,6.92 41,7.055 42,7.095 43,7.41 44,7.236 45,7.283 46,7.327 47,7.335 48,7.289 49,7.177 50,7.07 51,6.795 52,6.779 53,6.651 54,6.591 55,6.707 56,6.689 57,6.791 58,6.845 59,6.906 60,6.951 61,6.969 62,6.999 63,7 64,6.983 65,7.518 66,7.677 67,7.775 68,8.036 69,8.06 70,8.132 71,8.425 72,8.373 73,8.697 74,8.567 75,8.645 76,8.73 77,9.038 78,9.214 79,9.456 80,9.51 81,9.522 82,9.52 83,9.589 84,9.623 85,9.798 86,9.929 87,10.072 88,10.227 89,10.367 90,10.513 91,10.613 92,10.661 93,10.649 94,10.627 95,10.622 96,10.661 97,10.728 98,10.806 99,10.887 100,10.97 101,11.037 102,11.086 103,11.106 104,11.098 105,10.997 106,10.816 107,10.78 108,10.827 109,10.891 110,10.943 111,10.989 112,11.022 113,11.035 114,11.022 115,10.974 116,10.906 117,10.864 118,10.847 119,10.851"/>
+      <polyline stroke="#547dc9" stroke-dasharray="8 3" vector-effect="non-scaling-stroke" points="0,4.234 1,4.231 2,4.231 3,4.233 4,4.234 5,4.233 6,4.231 7,4.23 8,4.229 9,4.23 10,4.23 11,4.231 12,4.167 13,4.06 14,3.932 15,3.8 16,3.69 17,3.619 18,3.503 19,3.386 20,3.279 21,3.173 22,3.117 23,3.098 24,3.077 25,3.058 26,3.003 27,2.974 28,2.946 29,2.931 30,2.901 31,2.883 32,2.862 33,2.871 34,2.867 35,2.867 36,2.721 37,2.752 38,2.687 39,2.647 40,2.582 41,2.42 42,2.382 43,2.282 44,2.212 45,2.154 46,2.103 47,2.081 48,2.092 49,2.139 50,2.214 51,2.328 52,2.38 53,3.185 54,2.756 55,2.721 56,2.698 57,2.609 58,2.501 59,2.403 60,2.315 61,2.253 62,2.17 63,2.159 64,2.085 65,1.829 66,2.025 67,2.092 68,1.976 69,1.98 70,1.935 71,1.839 72,1.743 73,1.641 74,1.561 75,1.514 76,1.515 77,1.706 78,1.502 79,1.617 80,1.826 81,1.887 82,1.835 83,1.656 84,1.434 85,1.223 86,1.145 87,1.056 88,1.029 89,1.061 90,1.117 91,1.151 92,1.291 93,1.341 94,1.317 95,1.225 96,1.094 97,0.973 98,0.957 99,0.898 100,0.886 101,0.922 102,0.985 103,1.054 104,1.176 105,1.311 106,1.367 107,1.295 108,1.16 109,1.056 110,1.017 111,1.039 112,1.073 113,1.109 114,1.138 115,1.163 116,1.184 117,1.176 118,1.153 119,1.131"/>
+      <polyline stroke="#c26a29" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" points="0,0.87 1,0.87 2,0.87 3,0.87 4,0.87 5,0.87 6,0.87 7,0.87 8,0.87 9,0.87 10,0.87 11,0.868 12,0.865 13,0.863 14,0.862 15,0.864 16,0.866 17,0.866 18,0.862 19,0.857 20,0.853 21,0.852 22,0.851 23,0.846 24,0.836 25,0.825 26,0.816 27,0.812 28,0.812 29,0.813 30,0.814 31,0.814 32,0.814 33,0.825 34,0.841 35,0.859 36,0.887 37,0.902 38,0.912 39,0.922 40,0.932 41,0.946 42,0.95 43,0.942 44,0.941 45,0.952 46,0.975 47,1.003 48,1.019 49,0.983 50,0.939 51,0.932 52,0.986 53,1.109 54,1.177 55,1.185 56,1.143 57,1.096 58,1.097 59,1.138 60,1.191 61,1.214 62,1.211 63,1.19 64,1.176 65,0.791 66,0.695 67,0.594 68,0.531 69,0.47 70,0.395 71,0.255 72,0.19 73,0.013 74,-0.001 75,-0.074 76,-0.195 77,-0.33 78,-0.439 79,-0.528 80,-0.595 81,-0.653 82,-0.704 83,-0.746 84,-0.752 85,-0.81 86,-0.88 87,-0.94 88,-1.017 89,-1.105 90,-1.18 91,-1.237 92,-1.306 93,-1.338 94,-1.358 95,-1.378 96,-1.405 97,-1.436 98,-1.478 99,-1.517 100,-1.554 101,-1.589 102,-1.618 103,-1.638 104,-1.659 105,-1.666 106,-1.672 107,-1.671 108,-1.668 109,-1.667 110,-1.666 111,-1.679 112,-1.68 113,-1.674 114,-1.663 115,-1.653 116,-1.649 117,-1.648 118,-1.65 119,-1.652"/>
+    </g>
+    <g data-cursor="" transform="translate(520 0)" stroke="#fff" stroke-width="1.5">
+      <path d="M0 18V243" stroke="currentColor" opacity=".65"/>
+      <circle cy="43.235" r="6.5" fill="#12867b"/>
+      <circle cy="189.035" r="6.5" fill="#547dc9"/>
+      <circle cy="230.780" r="6.5" fill="#c26a29"/>
+    </g>
+  </svg>
+  <label for="string-time-{{ include.lang }}" style="font-size:0.9em">{% if include.lang == 'zh' %}开始下放后{% else %}Time into descent{% endif %} <strong>2.975 s</strong></label>
+  <input id="string-time-{{ include.lang }}" type="range" min="0" max="119" step="1" value="119" style="display:none;height:1.8em;margin:0 0 0.5em;padding:0;border:none;box-shadow:none;background:transparent;accent-color:#12867b">
+  <output for="string-time-{{ include.lang }}" style="display:flex;flex-wrap:wrap;gap:0.4em 1.3em;font-size:0.87em">
+    <span><i style="display:inline-block;vertical-align:middle;width:1.5em;border-top:3px solid #12867b"></i> {% if include.lang == 'zh' %}桌面{% else %}Table{% endif %} <b>+10.851 N</b></span>
+    <span><i style="display:inline-block;vertical-align:middle;width:1.5em;border-top:3px dashed #547dc9"></i> {% if include.lang == 'zh' %}右手{% else %}Right hand{% endif %} <b>+1.131 N</b></span>
+    <span><i style="display:inline-block;vertical-align:middle;width:1.5em;border-top:3px dotted #c26a29"></i> {% if include.lang == 'zh' %}左手{% else %}Left hand{% endif %} <b>−1.652 N</b></span>
+  </output>
+  <script>
+    (function (chart) {
+      const slider = chart.querySelector('input');
+      function draw(figure) {
+        const index = slider.valueAsNumber;
+        const time = (index / 40).toFixed(3) + ' s';
+        const input = figure.querySelector('input');
+        input.value = slider.value;
+        input.setAttribute('aria-valuetext', time);
+        figure.querySelector('strong').textContent = time;
+        const cursor = figure.querySelector('[data-cursor]');
+        cursor.setAttribute('transform', 'translate(' + (44 + 4 * index) + ' 0)');
+        const dots = cursor.querySelectorAll('circle');
+        const labels = figure.querySelectorAll('output b');
+        figure.querySelectorAll('polyline').forEach((line, i) => {
+          const force = line.points.getItem(index).y;
+          dots[i].setAttribute('cy', 206 - 15 * force);
+          labels[i].textContent = (force < 0 ? '−' : '+') + Math.abs(force).toFixed(3) + ' N';
+        });
+      }
+      slider.addEventListener('input', () => document.querySelectorAll('[data-string-force]').forEach(draw));
+      draw(chart);
+      slider.style.display = 'block';
+    })(document.currentScript.closest('figure'));
+  </script>
+</figure>
