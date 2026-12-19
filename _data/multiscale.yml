@@ -1,0 +1,82 @@
+scales:
+  - power: −15
+    label: Proton
+    zh_label: 质子
+    title: How far down do I have to go?
+    zh_title: 我需要算到夸克吗？
+    text: Quarks and gluons are part of the story of a proton. The Standard Model describes the strong, weak and electromagnetic interactions. Gravity remains outside it. Light can form an interference pattern even when photons arrive one at a time. This wave–particle duality lies beyond classical trajectories alone.
+    zh_text: 要解释质子内部的结构，就要谈到夸克和胶子。粒子物理的标准模型描述了强、弱和电磁相互作用，引力仍在它的框架之外。即使光子逐个到达，也能逐渐形成干涉条纹。这样的波粒二象性，单靠经典粒子的轨迹解释不了。
+    link: For a robot lifting a glass, I can use the measured mass of the glass. Resolving the inside of every nucleus would tell me very little about when the grip fails.
+    zh_link: 研究机械手能否端稳杯子时，我可以直接称出杯子的质量。即使算清了每个原子核的内部结构，我仍然得知道指腹和玻璃怎样接触。
+
+  - power: −10
+    label: Molecule
+    zh_label: 水分子
+    title: Where does viscosity come from?
+    zh_title: 一颗水分子有黏度吗？
+    text: A molecule has a velocity. Viscosity describes how a crowd of molecules transports momentum between layers of water moving at different speeds. This is the kind of emergence that draws me to simulation.
+    zh_text: 一颗水分子有速度。当两层水流得一快一慢，大量分子的运动和相互作用会在两层之间传递动量。黏度描述的正是这种集体行为。这就是「涌现」吸引我的地方。
+    link: I could estimate viscosity in a small molecular simulation, check it against a measurement, then pass it to the fluid solver at the temperature of the glass.
+    zh_link: 我可以先在一小团水里做分子动力学计算，估算不同温度下的黏度。用实验检验过后，再把它交给计算整杯水的流体模型。
+
+  - power: −5
+    label: Cell
+    zh_label: 细胞
+    title: What can a membrane tell us?
+    zh_title: 一层膜能告诉我们什么？
+    text: To study how a cell changes shape, I might start with membrane tension and the fluid on either side. To follow the expression of a gene, I would need a different set of variables, from DNA sequences to the abundance of proteins.
+    zh_text: 如果只问一个细胞怎样变形，可以先看膜的张力和两侧的液体。如果问一个基因如何表达，就要考虑 DNA 序列、分子反应和蛋白质的数量。
+    link: The two questions meet when proteins alter the mechanics of the cell. A useful first test would be to predict the change in shape under a known load. Simulating a whole organism is a much more distant goal.
+    zh_link: 当蛋白质改变了细胞的力学性质，这两个问题就相遇了。可以先验证一个小预测，给定外力，细胞的形状会变多少？离模拟完整生命体还很远。
+
+  - power: −3
+    label: Contact
+    zh_label: 指腹接触
+    title: Which part of the grip gives way first?
+    zh_title: 指腹的哪一部分先滑？
+    text: A single friction coefficient can give a limit on the total force. To find the first patch that moves, I need to know how pressure and shear vary across a soft fingertip.
+    zh_text: 一个摩擦系数可以帮我估算整片接触面能承受的力。要知道最先滑动的是哪一小块，还得看柔软的指腹怎样变形，压力和切向应力怎样分布。
+    link: I would refine the mesh near the contact, sum the local forces and moments, and return them to the arm. A tactile sensor would read the same deformation through its own optics.
+    zh_link: 我想在接触区加密网格，把局部作用力和力矩汇总后传回机械臂。视触觉传感器通过自己的光学系统，观察的也是这一次形变。
+
+  - power: −1
+    label: Glass
+    zh_label: 一杯水
+    title: What moves when the wrist stops?
+    zh_title: 手腕停了，水为什么还在动？
+    text: Water keeps moving as the glass slows down. Gravity pulls the raised surface back down. Viscosity dissipates some of the motion, and surface tension shapes the meniscus at the wall.
+    zh_text: 玻璃杯减速时，水因惯性继续往前涌。重力让升高的液面回落，黏性让晃动逐渐衰减，表面张力则影响杯壁附近弯曲的液面。
+    link: I would give a Navier–Stokes solver the motion of the wall and feed the resulting loads back to the hand. To test both directions, I would measure the wave height and the torque at the wrist together.
+    zh_link: 杯壁的运动给纳维–斯托克斯方程提供边界条件，水对杯壁的作用力又会传回手上。想检验这种双向耦合，我会同时测量液面高度和腕部力矩。
+
+  - power: '11'
+    label: Orbit
+    zh_label: 行星轨道
+    title: How far does “down” go?
+    zh_title: 「向下」能用到多远？
+    text: Across a tabletop I can treat gravity as a constant vector. Over the distance from Earth to the Sun, both its direction and magnitude matter. Newton’s inverse-square law is a useful first model for an orbit.
+    zh_text: 在桌面这么小的范围里，我可以把重力加速度看作一个固定的向量。把视野拉到地球和太阳之间，就需要计算引力的方向和大小如何随位置变化。牛顿的平方反比定律是研究轨道的好起点。
+    link: One way to test a time integrator is to let a planet complete many orbits. In an isolated two-body model, how far do energy and angular momentum drift as I vary the time step?
+    zh_link: 我想让一颗行星绕行很多圈，用它检验时间积分算法。在孤立的二体模型中，改变时间步长，能量和角动量的数值误差会积累多少？
+
+plans:
+  - name: A falling ball
+    zh_name: 一颗下落的小球
+    text: Start with Newton’s equations, a pendulum and a two-body orbit. Compare against solutions I can work out on paper. Halve the time step and check how the error changes. After a bounce, account for energy lost to heat and vibration.
+    zh_text: 从牛顿方程、单摆和二体轨道开始。先和纸上算得出的解对照，再把时间步长减半，看误差怎样变化。小球弹起的高度变低了，还要解释有多少能量去了热和振动。
+  - name: Two fingertips
+    zh_name: 两根手指
+    text: Press a silicone pad against glass, then pull sideways. Measure deformation, forces and the onset of slip independently. Fit the material on one load range and try to predict another, keeping the robot’s controller fixed.
+    zh_text: 把硅胶指腹压在玻璃上，再沿着玻璃拉动，分别测形变、受力和开始滑动的时刻。用一组载荷标定材料，换一组载荷检验预测，保持机器人的控制器不变。
+  - name: A glass of hot water
+    zh_name: 一杯热水
+    text: Couple the hand, glass, water and air. A thermal model should predict the temperature at the fingertip. An optical model should trace how the same moving surface bends light on its way to the camera. Compare the cooling curve and the filmed waterline with real pours.
+    zh_text: 把机械手、杯壁、水和空气连起来。热传导模型要能预测指腹接触处的温度，光学模型要能追踪光线怎样经过同一片起伏的水面折射进入相机。倒一杯真实的水，对照降温曲线和视频里的水位线。
+  - name: A motor and a microphone
+    zh_name: 一台电机，一支麦克风
+    text: Trace electrical energy through the motor to joint motion, heating and vibration. Let the collision that changes the hand’s velocity excite the table and the air. Compare synchronized microphone, camera and tactile recordings against one shared event.
+    zh_text: 追踪电能怎样通过电机转化为关节运动、发热和振动。让改变手指速度的那次碰撞同时激起桌面和空气的振动。用同步录制的声音、画面和触觉，检验对同一事件的预测。
+  - name: Fire, cells and open questions
+    zh_name: 火焰、细胞和更远的问题
+    text: A flame couples flow, chemical reactions and heat. A living cell adds transport, regulation and noise. I would pick one measurable question at a time, such as how fast a flame front moves or how a membrane relaxes. These are directions to explore over years.
+    zh_text: 火焰里有流动、化学反应和传热，活细胞里还要处理物质输运、调控和随机波动。我想一次挑一个能测量的问题，比如火焰前沿移动多快，或者细胞膜受力后多久恢复。这些问题可以慢慢做很多年。

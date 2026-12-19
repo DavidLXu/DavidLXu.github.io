@@ -1,0 +1,298 @@
+---
+layout: null
+title: A World from First Principles
+permalink: /apps/multiscale-physics/
+excerpt: "A long-term project to build a robot simulator from scratch. Explore six physical scales, partial slip and impact sound. 从物理出发，造一个世界。"
+---
+{% assign art = '/assets/apps/multiscale-physics' | relative_url %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · Lixin Xu</title>
+  <meta name="description" content="{{ page.excerpt }}">
+  <meta property="og:image" content="{{ site.url | default: 'https://davidlxu.github.io' }}{{ art }}/grasp.webp">
+  <link rel="canonical" href="{{ site.url | default: 'https://davidlxu.github.io' }}{{ page.url | relative_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <script>
+    const requested = new URLSearchParams(location.search).get('lang');
+    let saved;
+    try { saved = localStorage.getItem('site_lang'); } catch {}
+    document.documentElement.lang = [requested, saved].find(value => ['zh', 'en'].includes(value))
+      || (navigator.language.startsWith('zh') ? 'zh' : 'en');
+  </script>
+  <link rel="stylesheet" href="{{ art }}/style.css">
+  <script src="{{ art }}/app.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="{{ '/apps/' | relative_url }}">
+    <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.55" transform="rotate(-35 22 22)">
+        <ellipse cx="22" cy="22" rx="21" ry="9"/>
+        <ellipse cx="22" cy="22" rx="9" ry="21"/>
+        <circle cx="22" cy="22" r="16"/>
+      </g>
+      <circle cx="22" cy="22" r="4" fill="#e94b20"/>
+    </svg>
+    <span lang="en">Lixin Xu</span><span lang="zh">许立昕</span><i>/</i> Apps
+  </a>
+  <nav>
+    <a href="#scales"><span lang="en">Scales</span><span lang="zh">尺度图谱</span></a>
+    <a href="#touch"><span lang="en">Touch</span><span lang="zh">触觉</span></a>
+    <a href="#sound"><span lang="en">Sound</span><span lang="zh">声音</span></a>
+    <a href="#project"><span lang="en">Project notes</span><span lang="zh">项目手记</span></a>
+  </nav>
+  <div class="language">
+    <button data-lang="en" aria-label="English">EN</button>
+    <button data-lang="zh" aria-label="中文">中文</button>
+  </div>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="intro">
+      <p class="kicker"><span lang="en">Multiscale physics · Personal project</span><span lang="zh">多尺度物理仿真 · 长期个人项目</span></p>
+      <h1><span lang="en">A world from<br><em>first principles</em></span><span lang="zh">从物理出发，<br><em>造一个世界</em></span><b>.</b></h1>
+      <p class="lead" lang="en">A robot lifts a glass of hot water. Can its fingers feel the glass start to slip before it falls? I want to build a simulator from scratch to answer questions like this.</p>
+      <p class="lead" lang="zh">机械手端起一杯热水。杯子还没滑落，指尖能先察觉吗？我想从最基本的物理方程出发，亲手写一个能回答这类问题的机器人仿真器。</p>
+      <div class="actions">
+        <a class="primary" href="#scales"><span lang="en">Explore the scales</span><span lang="zh">探索六个尺度</span><span aria-hidden="true">↓</span></a>
+        <a class="underlined" href="#project"><span lang="en">Why I’m building it</span><span lang="zh">为什么做这个项目</span></a>
+      </div>
+    </div>
+    <figure>
+      <img src="{{ art }}/grasp.webp" width="1536" height="1024" fetchpriority="high" alt="A robotic hand holding a glass of hot water" data-alt-zh="机械手端起一杯热水，水面仍在晃动">
+      <figcaption><span lang="en">Fig. 01</span><span lang="zh">图 01</span><i></i><span lang="en">One grasp, many scales</span><span lang="zh">一次抓握，多个尺度</span></figcaption>
+    </figure>
+  </section>
+  <section id="scales" class="chapter wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span lang="en">01 / Scale atlas</span><span lang="zh">01 / 尺度图谱</span></p>
+        <h2><span lang="en">From quarks to orbits</span><span lang="zh">从夸克到行星轨道</span></h2>
+      </div>
+      <p lang="en">Multiscale simulation lets different models share one world. Choose a drawing to see what I’d calculate at that scale and what I’d pass along.</p>
+      <p lang="zh">在多尺度仿真里，多个模型共同描述一个世界。点选一幅插图，看看在这个尺度上要算什么，又能把哪些信息传给另一个模型。</p>
+    </div>
+    <div class="atlas">
+      {% for scale in site.data.multiscale.scales %}
+      <button aria-pressed="{% if forloop.index == 4 %}true{% else %}false{% endif %}" aria-controls="scale-{{ forloop.index }}">
+        <span class="specimen" aria-hidden="true"></span>
+        <span class="pin" aria-hidden="true"></span>
+        <strong lang="en">{{ scale.label }}</strong><strong lang="zh">{{ scale.zh_label }}</strong>
+        <span class="power">10<sup>{{ scale.power }}</sup> m</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="reading" aria-live="polite">
+      {% for scale in site.data.multiscale.scales %}
+      <article id="scale-{{ forloop.index }}" {% unless forloop.index == 4 %}hidden{% endunless %}>
+        <h3><span lang="en">{{ scale.title }}</span><span lang="zh">{{ scale.zh_title }}</span></h3>
+        <div lang="en"><p>{{ scale.text }}</p><p>{{ scale.link }}</p></div>
+        <div lang="zh"><p>{{ scale.zh_text }}</p><p>{{ scale.zh_link }}</p></div>
+      </article>
+      {% endfor %}
+    </div>
+    <details>
+      <summary><span lang="en">How would the models work together?</span><span lang="zh">这些模型怎样一起工作？</span></summary>
+      <div class="split explanation">
+        <div lang="en">
+          <p><strong>Before a grasp.</strong> I could measure a silicone pad’s response to compression and estimate how its stiffness varies with temperature. A finite element model could reuse that relationship for many objects. I’d record which temperatures and loads the measurements cover.</p>
+        </div>
+        <div lang="en">
+          <p><strong>During a grasp.</strong> The arm takes one step while the soft contact takes several smaller ones. The arm supplies motion and receives the impulse accumulated at the contact. I’d check the momentum and energy balance at every exchange, then refine the mesh where the slip front moves.</p>
+        </div>
+        <div lang="zh">
+          <p><strong>抓握之前。</strong> 我可以测量硅胶指腹受压时的形变，估算它的刚度随温度变化的关系。以后换不同的物体，有限元模型都能用到这组关系。我会一并记下测量覆盖的温度和载荷范围。</p>
+        </div>
+        <div lang="zh">
+          <p><strong>抓握之中。</strong> 机械臂往前算一步，柔软的指腹可以细算好几步。机械臂给出运动，指腹传回这段时间积累的冲量。每次交换都要核对动量与能量的收支，滑动边界移到哪儿，就在哪儿加密网格。</p>
+        </div>
+      </div>
+    </details>
+    <details class="cost">
+      <summary><span lang="en">What would it cost to track every water molecule?</span><span lang="zh">逐个追踪水分子，模拟一秒要算多久？</span></summary>
+      <div class="split">
+        <div>
+          <p lang="en">One gram of water contains about 3.34 × 10²² molecules. At a time step of one femtosecond, we would update every molecule 10¹⁵ times per second of simulated time. Try changing the mass and duration.</p>
+          <p lang="zh">一克水大约有 3.34 × 10²² 个水分子。假设每一步走一飞秒，模拟一秒就得让每个分子更新 10¹⁵ 次。换一换水量和时长，看看计算量怎么变。</p>
+          <div class="selectors">
+            <label><span lang="en">Mass</span><span lang="zh">水量</span>
+              <select id="mass"><option value="0.001">1 mg</option><option selected value="1">1 g</option><option value="250">250 g</option></select>
+            </label>
+            <label><span lang="en">Duration</span><span lang="zh">仿真时长</span>
+              <select id="duration"><option value="0.000001">1 μs</option><option value="0.001">1 ms</option><option selected value="1">1 s</option></select>
+            </label>
+          </div>
+        </div>
+        <div>
+          <output id="updates" for="mass duration"></output>
+          <p lang="en">molecule updates. This counts steps alone. Computing forces costs extra. Even at a hypothetical 10¹⁸ updates per second, that would take about <span class="years"></span> years.</p>
+          <p lang="zh">次分子状态更新。这里只数步数，没细算每步求力的代价。即使假设机器每秒能完成 10¹⁸ 次完整更新，也要约 <span class="years"></span> 年。</p>
+        </div>
+      </div>
+    </details>
+  </section>
+  <section id="touch" class="chapter">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span lang="en">02 / Contact mechanics</span><span lang="zh">02 / 接触力学</span></p>
+          <h2><span lang="en">The first hint of slip</span><span lang="zh">滑落前的那一瞬间</span></h2>
+        </div>
+        <p lang="en">Two fingertips share the weight of a glass equally. Loosen the grip or add water. Watch the edge of one contact patch slip while its centre still holds.</p>
+        <p lang="zh">让两个指腹均匀分担杯子的重量。试着放松手指，或往杯中加水。注意看，中心还粘着的时候，边缘已经开始滑了。</p>
+      </div>
+      <div class="split contact">
+        <figure>
+          <svg viewBox="0 0 400 292" role="img" aria-labelledby="map-title">
+            <title id="map-title">Normalized contact patch / 归一化接触面</title>
+            <defs>
+              <pattern id="slipping" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <rect width="5" height="5" fill="#f36531"/><path d="M0 0V5" stroke="#ffbc96" stroke-width="1.5"/>
+              </pattern>
+              <pattern id="sticking" width="6" height="6" patternUnits="userSpaceOnUse">
+                <rect width="6" height="6" fill="#12377e"/><circle cx="3" cy="3" r="0.9" fill="#87adfa"/>
+              </pattern>
+            </defs>
+            <g fill="none" stroke="#a4c2ff">
+              <path d="M200 1V291M24 146H376" stroke-dasharray="2 4"/>
+              <circle cx="200" cy="146" r="130" stroke-dasharray="1.2 4.472" stroke-width="8"/>
+              <circle cx="200" cy="146" r="120"/>
+              <path d="M58 115V177m-5-6 5 6 5-6M342 115V177m-5-6 5 6 5-6"/>
+            </g>
+            <circle cx="200" cy="146" r="114" fill="url(#slipping)"/>
+            <circle id="core" cx="200" cy="146" r="88" fill="url(#sticking)" stroke="#fffaf1"/>
+            <path d="M194 146h12m-6-6v12" stroke="#fffaf1" stroke-width="1.5"/>
+          </svg>
+          <figcaption>
+            <span class="key stick"><span lang="en">Sticking</span><span lang="zh">粘着区</span></span>
+            <span class="key slip"><span lang="en">Slipping</span><span lang="zh">滑动区</span></span>
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <div class="status" aria-live="polite">
+            <div><strong id="fraction"></strong><span lang="en">of area slipping</span><span lang="zh">接触面积在滑动</span></div>
+            <button id="reset"><span lang="en">Reset</span><span lang="zh">重置</span> ↺</button>
+          </div>
+          <label for="grip"><span lang="en">Grip per finger</span><span lang="zh">单指夹持力</span><output for="grip" id="force-value"></output></label>
+          <input type="range" id="grip" min="1" max="10" value="4" step="0.1">
+          <label for="load"><span lang="en">Glass + water</span><span lang="zh">杯和水的总质量</span><output for="load" id="load-value"></output></label>
+          <input type="range" id="load" min="100" max="750" value="300" step="10">
+          <label for="friction"><span lang="en">Friction coefficient μ</span><span lang="zh">摩擦系数 μ</span><output for="friction" id="mu-value"></output></label>
+          <input type="range" id="friction" min="0.1" max="1" value="0.6" step="0.05">
+          <p class="verdict" aria-live="polite"></p>
+        </div>
+      </div>
+      <details>
+        <summary><span lang="en">The model and its limits</span><span lang="zh">这个模型怎么算，能解释到哪一步？</span></summary>
+        <div class="split explanation">
+          <div>
+            <p class="formula">Q = mg / 2<br>c / a = [1 − Q / (μN)]<sup>1/3</sup></p>
+            <p lang="en">Each finger supplies a normal force N and must support a tangential load Q. Below μN, the blue radius c shrinks relative to the contact radius a. The slipping area fraction is 1 − (c/a)². At or above μN the model marks the onset of gross slip.</p>
+            <p lang="zh">每根手指提供法向力 N，需要承担切向载荷 Q。Q 小于 μN 时，蓝色粘着区半径 c 相对于接触半径 a 逐渐缩小。滑动面积占比为 1 − (c/a)²。Q 达到或超过 μN 时，图中标记为整体滑动临界或已超限。</p>
+          </div>
+          <p lang="en">Each setting starts a new idealized Cattaneo–Mindlin calculation with circular Hertz contact, fixed normal force and monotonically increasing shear. The picture normalizes the contact radius. It omits load history, adhesion and the real pad geometry. Measuring slip on silicone is still on my list.</p>
+          <p lang="zh">每组设置都按新的理想化 Cattaneo–Mindlin 算例计算。假设赫兹接触面呈圆形，法向力固定，切向力从零单调增加。图中对接触半径做了归一化，没有模拟加载历史、黏附和真实指腹形状。硅胶指腹上的滑动还需要实测。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section id="sound" class="chapter wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span lang="en">03 / Vibration &amp; sound</span><span lang="zh">03 / 振动与声音</span></p>
+        <h2><span lang="en">What makes a tile ring?</span><span lang="zh">麻将牌为什么会响？</span></h2>
+      </div>
+      <p lang="en">When two mahjong tiles meet, a brief push sets them vibrating. I want the same impact to move the tiles, reach the fingertips and send a sound through the room.</p>
+      <p lang="zh">两张麻将牌相碰，短促的推力让牌身振动起来。我想让这一次碰撞同时改变牌的运动、传到指腹，再通过空气传到麦克风。</p>
+    </div>
+    <div class="split acoustic">
+      <figure>
+        <img src="{{ art }}/tiles.webp" width="960" height="640" loading="lazy" alt="Sound waves spreading from the impact of two mahjong tiles" data-alt-zh="两张麻将牌相碰，声波从接触点向外传播">
+        <figcaption><span lang="en">Fig. 02</span><span lang="zh">图 02</span><i></i><span lang="en">One impact, four modes</span><span lang="zh">一次碰撞，四个振动模态</span></figcaption>
+      </figure>
+      <div class="synth">
+        <h3><span lang="en">Listen to the decay</span><span lang="zh">听一听余音</span></h3>
+        <p lang="en">Try the same strike with different damping. Strong damping takes energy out of the vibration faster.</p>
+        <p lang="zh">同样敲一下，换一换阻尼。阻尼越大，振动的能量消散得越快。</p>
+        <div class="modes">
+          <button data-decay="0.03"><span lang="en">Muted</span><span lang="zh">强阻尼</span></button>
+          <button data-decay="0.11" aria-pressed="true"><span lang="en">Medium</span><span lang="zh">中等阻尼</span></button>
+          <button data-decay="0.38"><span lang="en">Ringing</span><span lang="zh">弱阻尼</span></button>
+        </div>
+        <div class="wave">
+          <svg viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 50H500" stroke="currentColor" opacity=".35"/>
+            <path id="trace" stroke="currentColor" fill="none"/>
+          </svg>
+          <i hidden></i>
+        </div>
+        <div class="time"><span>0 s</span><span>0.5 s</span><span>1 s</span></div>
+        <div class="actions">
+          <button id="play" class="primary"><span aria-hidden="true">▶</span><span lang="en">Strike the tile</span><span lang="zh">敲一下</span></button>
+          <span id="tau"></span>
+        </div>
+        <p id="audio-error" role="alert" hidden><span lang="en">Audio unavailable. The plot shows how the sound fades.</span><span lang="zh">当前无法播放声音，可以看波形的衰减过程。</span></p>
+      </div>
+    </div>
+    <details>
+      <summary><span lang="en">How the sound is made</span><span lang="zh">耳边的声音是怎样合成的？</span></summary>
+      <div class="split explanation">
+        <div>
+          <p class="formula">s(t) = Σ Aᵢ e<sup>−t/τᵢ</sup> sin(2π fᵢ t)</p>
+          <p lang="en">I mix four decaying tones. After one time constant τ, the slowest mode has about 37% of its starting amplitude left. The plot shows peak amplitudes in 2 ms windows over the first second.</p>
+          <p lang="zh">这里叠加了四个逐渐衰减的振动。经过一个时间常数 τ，衰减最慢的振动还剩约 37% 的初始振幅。图中每 2 毫秒取一次振幅峰值，展示第一秒。</p>
+        </div>
+        <p lang="en">I picked the frequencies and damping for listening. To predict a real tile’s sound, I would need its shape and material, the point and duration of contact, and a model of how vibrations travel through the table and air.</p>
+        <p lang="zh">频率和阻尼都是为了试听而选的示例值。要预测一张真实麻将牌的声音，还要知道牌的形状和材料、碰撞的位置和时长，并计算振动怎样沿桌面和空气传播。</p>
+      </div>
+    </details>
+  </section>
+  <section id="project" class="chapter wrap">
+    <div class="split journal">
+      <div>
+        <p class="eyebrow"><span lang="en">04 / Project notes</span><span lang="zh">04 / 项目手记</span></p>
+        <h2><span lang="en">A project for years to come</span><span lang="zh">我想一直做下去</span></h2>
+        <div lang="en">
+          <p>While working on RevoBench, I kept coming back to the instant before an object slips. If I have to tune the friction every time I change the object, what can my simulator actually predict?</p>
+          <p>I want to keep track of every approximation. Where did the material parameters come from? When a fine mesh meets a coarse one, does any energy disappear? What happens if I try a glass I’ve never tested?</p>
+          <p>This is a long-term personal project, driven by curiosity. I’m at the stage of sketches and small calculations. I’ll keep coming back to it, writing down the measurements that surprise me and the ideas that survive them.</p>
+        </div>
+        <div lang="zh">
+          <p>做 RevoBench 的时候，我总会想到东西滑落前的那一瞬间。如果每换一个物体，我都得重新调一遍摩擦系数，那这个仿真器究竟预测了什么？</p>
+          <p>我想给每一个近似留一份记录。材料参数从哪儿来？细网格和粗网格交界的地方，有没有能量凭空消失？换一个从没测过的杯子，预测还准吗？</p>
+          <p>这是一个由兴趣驱动的长期个人项目。现在我手上有的是这些草图和小算例。以后我会一直做下去，把出乎意料的测量结果、经得起检验的想法，一点点记在这里。</p>
+        </div>
+        <p class="signature"><span lang="en">Lixin Xu</span><span lang="zh">许立昕</span></p>
+      </div>
+      <div class="roadmap">
+        <h3><span lang="en">What I’d like to test</span><span lang="zh">接下来想验证的事</span></h3>
+        {% for plan in site.data.multiscale.plans %}
+        <details {% if forloop.first %}open{% endif %}>
+          <summary><small>0{{ forloop.index }}</small><span lang="en">{{ plan.name }}</span><span lang="zh">{{ plan.zh_name }}</span></summary>
+          <p lang="en">{{ plan.text }}</p><p lang="zh">{{ plan.zh_text }}</p>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+    <details class="sources">
+      <summary><span lang="en">Reading &amp; model references</span><span lang="zh">延伸阅读与模型出处</span></summary>
+      <ol>
+        <li><a href="https://home.cern/science/physics/standard-model/"><span lang="en">CERN · The Standard Model</span><span lang="zh">欧洲核子研究中心 · 粒子物理的标准模型</span> ↗</a></li>
+        <li><a href="https://www.nobelprize.org/uploads/2018/06/popular-chemistryprize2013.pdf"><span lang="en">Nobel Prize in Chemistry 2013 · Multiscale modelling</span><span lang="zh">2013 年诺贝尔化学奖 · 多尺度建模</span> ↗</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3568345/"><span lang="en">Water surface dynamics · An example of a 1 fs time step</span><span lang="zh">水表面的分子动力学 · 采用一飞秒步长的研究实例</span> ↗</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6458418/"><span lang="en">Tangential contact · The Cattaneo–Mindlin problem</span><span lang="zh">切向接触力学 · Cattaneo–Mindlin 问题</span> ↗</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5935679/"><span lang="en">Partial slip in human fingertips · Experiments on glass</span><span lang="zh">人类指腹的局部滑动 · 玻璃接触实验</span> ↗</a></li>
+        <li><a href="https://www.cs.cornell.edu/projects/FractureSound/files/fractureSound.pdf#page=10"><span lang="en">Rigid-body acoustics · Contact forces, modes and sound radiation</span><span lang="zh">刚体声学 · 接触力、振动模态与声辐射</span> ↗</a></li>
+      </ol>
+    </details>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="{{ '/apps/' | relative_url }}">← <span lang="en">All apps</span><span lang="zh">返回 Apps</span></a>
+  <a href="#top"><span lang="en">Back to top</span><span lang="zh">回到顶部</span> ↑</a>
+</footer>
+</body>
+</html>

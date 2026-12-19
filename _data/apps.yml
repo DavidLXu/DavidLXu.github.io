@@ -1,3 +1,15 @@
+- id: multiscale-physics
+  group: research-tools
+  title: A World from First Principles
+  zh_title: 从物理出发，造一个世界
+  category: Multiscale physics
+  zh_category: 多尺度物理仿真
+  description: Can a robot feel a glass starting to slip? Explore six scales of physics, adjust a grip and listen to a tile ring in my long-term project to build a robot simulator from scratch.
+  zh_description: 杯子还没滑落，机械手能先察觉吗？从粒子到行星，探索六个尺度，调节指腹的夹持力，听一听麻将牌的余音。这是我从零写机器人仿真器的长期计划。
+  detail: Interactive notebook · EN / 中文
+  zh_detail: 交互手记 · 中英双语
+  url: /apps/multiscale-physics/
+
 - id: dexformer2
   group: research-tools
   title: DexFormer 2.0
