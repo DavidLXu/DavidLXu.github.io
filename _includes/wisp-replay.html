@@ -1,0 +1,69 @@
+{% assign zh = false %}
+{% if include.lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% assign spin = '/files/wisp/' | relative_url %}
+{% if zh %}
+  {% assign fingers = '食指|中指|无名指|拇指' | split: '|' %}
+{% else %}
+  {% assign fingers = 'Index|Middle|Ring|Thumb' | split: '|' %}
+  <link rel="stylesheet" href="{{ '/assets/css/wisp-replay.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/wisp-replay.js' | relative_url }}"></script>
+{% endif %}
+<figure markdown="0" lang="{{ include.lang }}" class="wisp-replay" data-spin="{{ spin }}">
+  <div class="wr-pair">
+    <video width="720" height="1280" playsinline muted controls preload="none"
+           aria-label="{% if zh %}灵巧手转网球与同步的神经网络激活{% else %}Tennis ball spin and synchronized network activations{% endif %}"
+           poster="{{ spin }}live-{{ include.lang }}.jpg" src="{{ spin }}live-{{ include.lang }}.mp4">
+      <a href="{{ spin }}live-{{ include.lang }}.mp4">{% if zh %}下载视频{% else %}Download video{% endif %}</a>
+    </video>
+    <div class="wr-inspector" hidden>
+      <div class="wr-line">
+        <label for="spin-output-{{ include.lang }}">{% if zh %}查看输出{% else %}Output{% endif %}</label>
+        <select id="spin-output-{{ include.lang }}">
+          {% for finger in fingers %}{% for joint in (1..4) %}
+            <option{% if forloop.parentloop.first and joint == 2 %} selected{% endif %}>{{ finger }} · {% if zh %}关节{% else %}joint{% endif %} {{ joint }}</option>
+          {% endfor %}{% endfor %}
+          {% for m in (1..2) %}<option>{% if zh %}记忆更新{% else %}Memory update{% endif %} {{ m }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="wr-readout">
+        <b data-value="action"></b>
+        <span data-value="delta"></span>
+      </div>
+      <div class="wr-timeline">
+        <svg viewBox="0 0 400 62" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 31H400" stroke="currentColor" opacity=".22"/>
+          <polyline fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+          <line stroke="currentColor" y1="0" y2="62" stroke-width="2"/>
+          <circle r="4.5" stroke-width="1.7"/>
+        </svg>
+        <input aria-label="{% if zh %}按 50 毫秒逐帧查看{% else %}Scrub the recording in 50 millisecond steps{% endif %}" type="range" min="0" max="399" value="0" step="1">
+      </div>
+      <div class="wr-line wr-seek">
+        <button type="button" data-step="-1" aria-label="{% if zh %}上一帧{% else %}Previous frame{% endif %}">←</button>
+        <strong data-value="time"></strong>
+        <button type="button" data-step="1" aria-label="{% if zh %}下一帧{% else %}Next frame{% endif %}">→</button>
+        <button type="button" data-frame="12">0.60 s</button>
+        <button type="button" data-frame="20">1.00 s</button>
+      </div>
+      <table>
+        <thead><tr>
+          <th scope="col">{% if zh %}来源{% else %}Source{% endif %}</th>
+          <th scope="col">{% if zh %}输入{% else %}Input{% endif %} <i>x</i></th>
+          <th scope="col">{% if zh %}权重{% else %}Weight{% endif %} <i>w</i></th>
+          <th scope="col">{% if zh %}贡献{% else %}Term{% endif %} <i>wx</i></th>
+        </tr></thead>
+        <tbody>
+          {% for n in (1..4) %}
+            <tr data-term=""><th scope="row"></th><td></td><td></td><td></td></tr>
+          {% endfor %}
+          <tr><th scope="row" colspan="3">{% if zh %}偏置{% else %}Bias{% endif %} <i>b</i></th><td data-value="bias"></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row" colspan="3">{% if zh %}限幅前的总和{% else %}Sum before clipping to [−1, 1]{% endif %}</th><td data-value="raw"></td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+  <figcaption>
+    {% if zh %}曲线画出所选输出在 20 秒内的变化。拖动曲线或用箭头逐帧查看。表中只列出这个输出用到的非零权重。{% else %}The trace shows the selected output over 20 seconds. Drag along it or use the arrows to step through frames. The table shows its nonzero weights.{% endif %}
+    <a href="{{ spin }}live-{{ include.lang }}.mp4" download>{% if zh %}下载视频{% else %}Download video{% endif %}</a>
+  </figcaption>
+</figure>

@@ -1,0 +1,103 @@
+.wisp-replay {
+  --wr-pos: #a94b09;
+  --wr-neg: #08699b;
+  --wr-rule: color-mix(in srgb, currentColor 19%, transparent);
+  display: block;
+  margin: 1.4em 0;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .wisp-replay { --wr-pos: #ffb352; --wr-neg: #54cfff; color-scheme: dark; }
+.wisp-replay [hidden], .wisp-matrix[hidden] { display: none; }
+.wisp-replay .wr-pair { display: grid; gap: 1em; align-items: center; }
+.wisp-replay video {
+  display: block;
+  width: min(100%, 345px, 34vh);
+  height: auto;
+  aspect-ratio: 9/16;
+  background: #0b131f;
+  border-radius: 10px;
+  justify-self: center;
+}
+.wisp-replay figcaption { margin-top: .75em; color: inherit; font-size: .82em; line-height: 1.55; }
+.wisp-replay .wr-inspector { font-size: clamp(14px, 2.35cqi, 16px); min-width: 0; line-height: 1.35; }
+.wisp-replay .wr-line, .wisp-replay .wr-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4em;
+}
+.wisp-replay label { display: inline; font: inherit; margin: 0; }
+.wisp-replay :is(button, select) {
+  display: inline-block;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  margin: 0;
+  padding: .35em .55em;
+  min-height: 36px;
+  width: auto;
+  height: auto;
+  border: 1px solid var(--wr-rule);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: none;
+}
+.wisp-replay select { max-width: 77%; font-weight: 600; }
+.wisp-replay button:hover:not(:disabled), .wisp-replay [aria-pressed="true"] { background: var(--wr-rule); }
+.wisp-replay button:disabled { cursor: default; opacity: .4; }
+.wisp-replay :focus-visible { outline: 2px solid var(--wr-neg); outline-offset: 2px; }
+.wisp-replay .wr-readout { margin: .7em 0 .42em; }
+.wisp-replay [data-value="action"] { font-size: 1.9em; letter-spacing: -.025em; }
+.wisp-replay [data-sign="1"] { color: var(--wr-pos); }
+.wisp-replay [data-sign="-1"] { color: var(--wr-neg); }
+.wisp-replay .wr-timeline { position: relative; height: 56px; margin: 0 0 .7em; color: var(--wr-neg); }
+.wisp-replay svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wisp-replay circle { fill: var(--global-bg-color, white); stroke: currentColor; }
+.wisp-replay .wr-timeline input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  padding: 0;
+  margin: 0;
+  cursor: ew-resize;
+}
+.wisp-replay .wr-timeline:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+.wisp-replay .wr-seek { flex-wrap: wrap; gap: .35em; }
+.wisp-replay [data-step] { min-width: 35px; }
+.wisp-replay [data-value="time"] { min-width: 4.2em; text-align: center; white-space: nowrap; }
+.wisp-replay [data-frame="12"] { margin-inline-start: auto; }
+.wisp-replay table { display: table; table-layout: fixed; width: 100%; font-size: .93em; margin: 1em 0 0; border: 0; }
+.wisp-replay thead { background: none; }
+.wisp-replay :is(td,th) {
+  border: none;
+  border-bottom: 1px solid var(--wr-rule);
+  padding: .43em .1em;
+  white-space: nowrap;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.wisp-replay th:first-child { text-align: start; }
+.wisp-replay tbody th, .wisp-replay tfoot th { font-weight: 400; }
+.wisp-replay tfoot td, .wisp-replay [data-term] td:last-child { font-weight: 650; }
+.wisp-replay tfoot :is(td,th) { border-bottom: none; padding-bottom: 0; }
+@container (min-width: 535px) {
+  .wisp-replay .wr-pair:has(.wr-inspector:not([hidden])) { grid-template-columns: minmax(0, .86fr) minmax(295px, 1.14fr); gap: 1.2em; }
+  .wisp-replay video { width: min(100%, 345px); }
+}
+@container (max-width: 345px) {
+  .wisp-replay .wr-seek button { padding-inline: .3em; }
+  .wisp-replay table { font-size: 12px; }
+}
+
+.wisp-matrix:not([hidden]) {
+  display: block;
+  width: min(100%, 610px);
+  margin: 1.2em auto;
+}
+.wisp-matrix svg { width: 100%; height: auto; display: block; }
+.wisp-matrix figcaption { color: inherit; font-size: .82em; margin: .65em 0 0; line-height: 1.5; }

@@ -548,7 +548,7 @@
         },
         {
           "id": "c465ccb63b12",
-          "score": 0.2529,
+          "score": 0.2528,
           "shared": [
             "grasp",
             "imitation",
@@ -559,7 +559,7 @@
         },
         {
           "id": "ec47bdb3ccad",
-          "score": 0.2418,
+          "score": 0.2421,
           "shared": [
             "planning",
             "sim2real",
@@ -570,7 +570,7 @@
         },
         {
           "id": "90cb4381b32d",
-          "score": 0.2416,
+          "score": 0.2409,
           "shared": [
             "grasp",
             "imitation",
@@ -583,7 +583,7 @@
         },
         {
           "id": "dc9928d53246",
-          "score": 0.2348,
+          "score": 0.2352,
           "shared": [
             "grasp",
             "imitation",
@@ -688,7 +688,7 @@
       "related": [
         {
           "id": "9bda28ea4b36",
-          "score": 0.3276,
+          "score": 0.3125,
           "shared": [
             "assembly",
             "planning",
@@ -702,7 +702,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.2784,
+          "score": 0.2785,
           "shared": [
             "grasp",
             "manipulation",
@@ -716,7 +716,7 @@
         },
         {
           "id": "ec47bdb3ccad",
-          "score": 0.249,
+          "score": 0.2492,
           "shared": [
             "planning",
             "bimanual",
@@ -741,7 +741,7 @@
         },
         {
           "id": "dc9928d53246",
-          "score": 0.2369,
+          "score": 0.2373,
           "shared": [
             "grasp",
             "assembly",
@@ -753,7 +753,7 @@
         },
         {
           "id": "5b2c55778df8",
-          "score": 0.2312,
+          "score": 0.231,
           "shared": [
             "manipulation",
             "planning",
@@ -860,19 +860,8 @@
       ],
       "related": [
         {
-          "id": "9bda28ea4b36",
-          "score": 0.2545,
-          "shared": [
-            "planning",
-            "dexterous_hand",
-            "vision",
-            "simulation",
-            "force"
-          ]
-        },
-        {
           "id": "03fc770d5656",
-          "score": 0.249,
+          "score": 0.2492,
           "shared": [
             "planning",
             "bimanual",
@@ -883,8 +872,19 @@
           ]
         },
         {
+          "id": "9bda28ea4b36",
+          "score": 0.248,
+          "shared": [
+            "planning",
+            "dexterous_hand",
+            "vision",
+            "simulation",
+            "force"
+          ]
+        },
+        {
           "id": "43d982822198",
-          "score": 0.2418,
+          "score": 0.2421,
           "shared": [
             "planning",
             "sim2real",
@@ -895,7 +895,7 @@
         },
         {
           "id": "dc9928d53246",
-          "score": 0.2273,
+          "score": 0.2271,
           "shared": [
             "planning",
             "retargeting",
@@ -906,7 +906,7 @@
         },
         {
           "id": "195461a7f838",
-          "score": 0.2251,
+          "score": 0.2247,
           "shared": [
             "planning",
             "retargeting",
@@ -947,7 +947,7 @@
         "Language Instructions",
         "Simulation"
       ],
-      "summary": "WISP uses a vision-language model to write and revise a small neural network that controls a four-fingered hand at 20 Hz using joint and tactile feedback. The model developed a policy in 2–13 trials per task across six hardware tasks.",
+      "summary": "WISP uses a vision-language model to write a small neural controller. Our MuJoCo reproduction lets you replay a 20-second tennis ball spin and inspect the weights and activations behind each joint command.",
       "facets": {
         "task": [
           "in_hand",
@@ -1013,7 +1013,7 @@
       "related": [
         {
           "id": "03fc770d5656",
-          "score": 0.3276,
+          "score": 0.3125,
           "shared": [
             "assembly",
             "planning",
@@ -1027,7 +1027,7 @@
         },
         {
           "id": "ec47bdb3ccad",
-          "score": 0.2545,
+          "score": 0.248,
           "shared": [
             "planning",
             "dexterous_hand",
@@ -1038,7 +1038,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.2168,
+          "score": 0.2077,
           "shared": [
             "planning",
             "vision",
@@ -1048,18 +1048,19 @@
           ]
         },
         {
-          "id": "43d982822198",
-          "score": 0.2067,
+          "id": "1440b1d158b1",
+          "score": 0.2025,
           "shared": [
             "planning",
-            "dexterous_hand",
             "vision",
-            "simulation"
+            "simulation",
+            "force",
+            "language"
           ]
         },
         {
           "id": "356eb18341b1",
-          "score": 0.2022,
+          "score": 0.2019,
           "shared": [
             "in_hand",
             "dexterous_hand",
@@ -1068,14 +1069,15 @@
           ]
         },
         {
-          "id": "1440b1d158b1",
+          "id": "fc24470329b8",
           "score": 0.2016,
           "shared": [
-            "planning",
+            "in_hand",
+            "dexterous_hand",
             "vision",
+            "tactile",
             "simulation",
-            "force",
-            "language"
+            "force"
           ]
         }
       ]
@@ -1168,7 +1170,7 @@
       "related": [
         {
           "id": "195461a7f838",
-          "score": 0.239,
+          "score": 0.2387,
           "shared": [
             "grasp",
             "planning",
@@ -1179,7 +1181,7 @@
         },
         {
           "id": "03fc770d5656",
-          "score": 0.2369,
+          "score": 0.2373,
           "shared": [
             "grasp",
             "assembly",
@@ -1191,7 +1193,7 @@
         },
         {
           "id": "43d982822198",
-          "score": 0.2348,
+          "score": 0.2352,
           "shared": [
             "grasp",
             "imitation",
@@ -1202,7 +1204,7 @@
         },
         {
           "id": "ec47bdb3ccad",
-          "score": 0.2273,
+          "score": 0.2271,
           "shared": [
             "planning",
             "retargeting",
@@ -1213,7 +1215,7 @@
         },
         {
           "id": "8d9e96abed7f",
-          "score": 0.2232,
+          "score": 0.2233,
           "shared": [
             "generative_policy",
             "planning",
@@ -1225,7 +1227,7 @@
         },
         {
           "id": "356eb18341b1",
-          "score": 0.222,
+          "score": 0.2219,
           "shared": [
             "grasp",
             "imitation",
@@ -1318,7 +1320,7 @@
         },
         {
           "id": "264a1bb5dfbe",
-          "score": 0.2822,
+          "score": 0.2823,
           "shared": [
             "in_hand",
             "rl",
@@ -1353,7 +1355,7 @@
         },
         {
           "id": "a1e1b80ac6c3",
-          "score": 0.2562,
+          "score": 0.2563,
           "shared": [
             "in_hand",
             "rl",
@@ -1442,7 +1444,7 @@
       "related": [
         {
           "id": "88b0ebe777e2",
-          "score": 0.2127,
+          "score": 0.2124,
           "shared": [
             "dexterous_hand",
             "simulation"
@@ -1450,7 +1452,7 @@
         },
         {
           "id": "a150f6564c41",
-          "score": 0.1871,
+          "score": 0.1872,
           "shared": [
             "in_hand",
             "locomotion",
@@ -1461,7 +1463,7 @@
         },
         {
           "id": "995170b80e81",
-          "score": 0.1858,
+          "score": 0.1854,
           "shared": [
             "dexterous_hand",
             "simulation"
@@ -1469,7 +1471,7 @@
         },
         {
           "id": "cde72c7bfbbe",
-          "score": 0.1716,
+          "score": 0.1713,
           "shared": [
             "locomotion",
             "humanoid"
@@ -1477,7 +1479,7 @@
         },
         {
           "id": "0d7ad1192eda",
-          "score": 0.1697,
+          "score": 0.1696,
           "shared": [
             "locomotion",
             "humanoid",
@@ -1486,7 +1488,7 @@
         },
         {
           "id": "ae1f2abd67cc",
-          "score": 0.1693,
+          "score": 0.1694,
           "shared": [
             "locomotion",
             "humanoid",
@@ -1544,7 +1546,7 @@
       "related": [
         {
           "id": "3eee620ee499",
-          "score": 0.1627,
+          "score": 0.1629,
           "shared": [
             "manipulation",
             "planning"
@@ -1552,7 +1554,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.1483,
+          "score": 0.1487,
           "shared": [
             "manipulation",
             "planning",
@@ -1561,7 +1563,7 @@
         },
         {
           "id": "43d982822198",
-          "score": 0.1416,
+          "score": 0.1421,
           "shared": [
             "planning",
             "single_arm"
@@ -1666,7 +1668,7 @@
         },
         {
           "id": "0ceea792f3c8",
-          "score": 0.228,
+          "score": 0.2281,
           "shared": [
             "manipulation",
             "world_model",
@@ -1944,7 +1946,7 @@
         },
         {
           "id": "a469969fe36c",
-          "score": 0.1788,
+          "score": 0.1787,
           "shared": [
             "world_model",
             "vision"
@@ -1952,7 +1954,7 @@
         },
         {
           "id": "920abc919c5a",
-          "score": 0.1695,
+          "score": 0.1694,
           "shared": [
             "vision",
             "simulation"
@@ -1969,7 +1971,7 @@
         },
         {
           "id": "2910b38ffdef",
-          "score": 0.1577,
+          "score": 0.1576,
           "shared": [
             "world_model",
             "generative_policy",
@@ -2079,7 +2081,7 @@
         },
         {
           "id": "4bc15c15398b",
-          "score": 0.196,
+          "score": 0.1961,
           "shared": [
             "locomotion",
             "sim2real",
@@ -2090,7 +2092,7 @@
         },
         {
           "id": "ae1f2abd67cc",
-          "score": 0.1895,
+          "score": 0.1894,
           "shared": [
             "locomotion",
             "manipulation",
@@ -2102,7 +2104,7 @@
         },
         {
           "id": "0d7ad1192eda",
-          "score": 0.1848,
+          "score": 0.185,
           "shared": [
             "locomotion",
             "sim2real",
@@ -2230,7 +2232,7 @@
         },
         {
           "id": "8b313c23aeae",
-          "score": 0.248,
+          "score": 0.2481,
           "shared": [
             "manipulation",
             "vla",
@@ -2253,7 +2255,7 @@
         },
         {
           "id": "cd6a943ab35b",
-          "score": 0.2427,
+          "score": 0.2428,
           "shared": [
             "manipulation",
             "vla",
@@ -2381,7 +2383,7 @@
         },
         {
           "id": "9e77773ef8ee",
-          "score": 0.2324,
+          "score": 0.2323,
           "shared": [
             "locomotion",
             "rl",
@@ -2392,7 +2394,7 @@
         },
         {
           "id": "ae7dfcd3078c",
-          "score": 0.2317,
+          "score": 0.2316,
           "shared": [
             "rl",
             "sim2real",
@@ -2504,7 +2506,7 @@
         },
         {
           "id": "ae1f2abd67cc",
-          "score": 0.2324,
+          "score": 0.2323,
           "shared": [
             "locomotion",
             "rl",
@@ -2515,7 +2517,7 @@
         },
         {
           "id": "a5c9a400ee08",
-          "score": 0.2268,
+          "score": 0.2269,
           "shared": [
             "locomotion",
             "rl",
@@ -2702,7 +2704,7 @@
         },
         {
           "id": "2910b38ffdef",
-          "score": 0.2463,
+          "score": 0.2464,
           "shared": [
             "manipulation",
             "world_model",
@@ -2804,7 +2806,7 @@
         },
         {
           "id": "f223bb245c12",
-          "score": 0.3033,
+          "score": 0.3032,
           "shared": [
             "manipulation",
             "rl",
@@ -2953,7 +2955,7 @@
         },
         {
           "id": "334bde1459ae",
-          "score": 0.1998,
+          "score": 0.1999,
           "shared": [
             "locomotion",
             "retargeting",
@@ -3080,7 +3082,7 @@
         },
         {
           "id": "489a97077293",
-          "score": 0.3588,
+          "score": 0.3587,
           "shared": [
             "manipulation",
             "rl",
@@ -3125,7 +3127,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.2689,
+          "score": 0.269,
           "shared": [
             "manipulation",
             "planning",
@@ -3240,7 +3242,7 @@
         },
         {
           "id": "dfa7e060e038",
-          "score": 0.2034,
+          "score": 0.2035,
           "shared": [
             "grasp",
             "rl",
@@ -3250,7 +3252,7 @@
         },
         {
           "id": "0ceea792f3c8",
-          "score": 0.2015,
+          "score": 0.2016,
           "shared": [
             "grasp",
             "planning",
@@ -3261,7 +3263,7 @@
         },
         {
           "id": "c2d20ab65ee2",
-          "score": 0.2001,
+          "score": 0.2002,
           "shared": [
             "grasp",
             "rl",
@@ -3271,7 +3273,7 @@
         },
         {
           "id": "dc9928d53246",
-          "score": 0.1914,
+          "score": 0.1915,
           "shared": [
             "grasp",
             "imitation",
@@ -3346,7 +3348,7 @@
       "related": [
         {
           "id": "195461a7f838",
-          "score": 0.1617,
+          "score": 0.1618,
           "shared": [
             "planning",
             "vision",
@@ -3355,7 +3357,7 @@
         },
         {
           "id": "5194967b8dfc",
-          "score": 0.1567,
+          "score": 0.1569,
           "shared": [
             "planning",
             "vision",
@@ -3372,7 +3374,7 @@
         },
         {
           "id": "920abc919c5a",
-          "score": 0.1518,
+          "score": 0.1519,
           "shared": [
             "vision",
             "simulation"
@@ -3380,7 +3382,7 @@
         },
         {
           "id": "1b911443e8c6",
-          "score": 0.1432,
+          "score": 0.1433,
           "shared": [
             "navigation",
             "planning",
@@ -3390,7 +3392,7 @@
         },
         {
           "id": "b80134d601b4",
-          "score": 0.1426,
+          "score": 0.1427,
           "shared": [
             "planning",
             "simulation"
@@ -3475,7 +3477,7 @@
       "related": [
         {
           "id": "5947ae3fe023",
-          "score": 0.3588,
+          "score": 0.3587,
           "shared": [
             "manipulation",
             "rl",
@@ -3516,7 +3518,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.2409,
+          "score": 0.241,
           "shared": [
             "manipulation",
             "single_arm",
@@ -3529,7 +3531,7 @@
         },
         {
           "id": "1440b1d158b1",
-          "score": 0.2323,
+          "score": 0.2324,
           "shared": [
             "manipulation",
             "single_arm",
@@ -3542,7 +3544,7 @@
         },
         {
           "id": "5b2c55778df8",
-          "score": 0.224,
+          "score": 0.2241,
           "shared": [
             "manipulation",
             "bimanual",
@@ -3660,7 +3662,7 @@
         },
         {
           "id": "1440b1d158b1",
-          "score": 0.2455,
+          "score": 0.2456,
           "shared": [
             "manipulation",
             "planning",
@@ -3673,7 +3675,7 @@
         },
         {
           "id": "03fc770d5656",
-          "score": 0.2277,
+          "score": 0.2276,
           "shared": [
             "manipulation",
             "assembly",
@@ -3713,7 +3715,7 @@
         },
         {
           "id": "ec47bdb3ccad",
-          "score": 0.2032,
+          "score": 0.2031,
           "shared": [
             "deformable",
             "long_horizon",
@@ -3799,7 +3801,7 @@
       "related": [
         {
           "id": "6d31e7101c83",
-          "score": 0.3079,
+          "score": 0.3075,
           "shared": [
             "manipulation",
             "retargeting",
@@ -3810,7 +3812,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.2762,
+          "score": 0.2765,
           "shared": [
             "manipulation",
             "retargeting",
@@ -3841,7 +3843,7 @@
         },
         {
           "id": "df3153510517",
-          "score": 0.2138,
+          "score": 0.2139,
           "shared": [
             "manipulation",
             "retargeting",
@@ -3852,7 +3854,7 @@
         },
         {
           "id": "b80134d601b4",
-          "score": 0.2127,
+          "score": 0.2124,
           "shared": [
             "dexterous_hand",
             "simulation"
@@ -3921,7 +3923,7 @@
       "related": [
         {
           "id": "71ccf0edebe3",
-          "score": 0.3176,
+          "score": 0.3177,
           "shared": [
             "manipulation",
             "retargeting",
@@ -3932,7 +3934,7 @@
         },
         {
           "id": "88b0ebe777e2",
-          "score": 0.3079,
+          "score": 0.3075,
           "shared": [
             "manipulation",
             "retargeting",
@@ -3943,7 +3945,7 @@
         },
         {
           "id": "df3153510517",
-          "score": 0.2536,
+          "score": 0.2538,
           "shared": [
             "manipulation",
             "retargeting",
@@ -3964,7 +3966,7 @@
         },
         {
           "id": "caf7147e5918",
-          "score": 0.2307,
+          "score": 0.2308,
           "shared": [
             "manipulation",
             "retargeting",
@@ -3974,7 +3976,7 @@
         },
         {
           "id": "5ab1bbf96884",
-          "score": 0.2253,
+          "score": 0.2254,
           "shared": [
             "manipulation",
             "retargeting",
@@ -4111,7 +4113,7 @@
         },
         {
           "id": "019df4f19603",
-          "score": 0.2562,
+          "score": 0.2563,
           "shared": [
             "in_hand",
             "rl",
@@ -4215,7 +4217,7 @@
       "related": [
         {
           "id": "31bb7f678412",
-          "score": 0.3965,
+          "score": 0.3966,
           "shared": [
             "grasp",
             "manipulation",
@@ -4378,7 +4380,7 @@
       "related": [
         {
           "id": "90cb4381b32d",
-          "score": 0.2121,
+          "score": 0.2123,
           "shared": [
             "manipulation",
             "imitation",
@@ -4392,7 +4394,7 @@
         },
         {
           "id": "fd02b0f8230b",
-          "score": 0.201,
+          "score": 0.2009,
           "shared": [
             "manipulation",
             "imitation",
@@ -4405,7 +4407,7 @@
         },
         {
           "id": "7fd22e9c904e",
-          "score": 0.2006,
+          "score": 0.2007,
           "shared": [
             "manipulation",
             "sim2real",
@@ -4418,7 +4420,7 @@
         },
         {
           "id": "3b473f744bde",
-          "score": 0.198,
+          "score": 0.1982,
           "shared": [
             "manipulation",
             "imitation",
@@ -4441,12 +4443,14 @@
           ]
         },
         {
-          "id": "f54f7c6bffb4",
-          "score": 0.1887,
+          "id": "722420d91db0",
+          "score": 0.1884,
           "shared": [
             "manipulation",
-            "imitation",
-            "teleop",
+            "sim2real",
+            "single_arm",
+            "force",
+            "simulation",
             "vision"
           ]
         }
@@ -4603,7 +4607,7 @@
       "related": [
         {
           "id": "6d31e7101c83",
-          "score": 0.3176,
+          "score": 0.3177,
           "shared": [
             "manipulation",
             "retargeting",
@@ -4614,7 +4618,7 @@
         },
         {
           "id": "b1f186f47428",
-          "score": 0.3024,
+          "score": 0.3025,
           "shared": [
             "manipulation",
             "rl",
@@ -4625,7 +4629,7 @@
         },
         {
           "id": "f223bb245c12",
-          "score": 0.2968,
+          "score": 0.2969,
           "shared": [
             "manipulation",
             "rl",
@@ -4661,7 +4665,7 @@
         },
         {
           "id": "88b0ebe777e2",
-          "score": 0.2762,
+          "score": 0.2765,
           "shared": [
             "manipulation",
             "retargeting",
@@ -4750,7 +4754,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.2323,
+          "score": 0.2324,
           "shared": [
             "manipulation",
             "sim2real",
@@ -4782,7 +4786,7 @@
         },
         {
           "id": "269f5d2a62c3",
-          "score": 0.2192,
+          "score": 0.2193,
           "shared": [
             "manipulation",
             "sim2real",
@@ -4889,7 +4893,7 @@
       "related": [
         {
           "id": "71ccf0edebe3",
-          "score": 0.268,
+          "score": 0.2681,
           "shared": [
             "manipulation",
             "retargeting",
@@ -4913,7 +4917,7 @@
         },
         {
           "id": "fca9f4993c6c",
-          "score": 0.2439,
+          "score": 0.244,
           "shared": [
             "manipulation",
             "generative_policy",
@@ -4937,7 +4941,7 @@
         },
         {
           "id": "dc9928d53246",
-          "score": 0.2232,
+          "score": 0.2233,
           "shared": [
             "generative_policy",
             "planning",
@@ -4949,7 +4953,7 @@
         },
         {
           "id": "ef68f512c4df",
-          "score": 0.2228,
+          "score": 0.2229,
           "shared": [
             "manipulation",
             "retargeting",
@@ -5059,7 +5063,7 @@
       "related": [
         {
           "id": "9e6b717cf17a",
-          "score": 0.2789,
+          "score": 0.2792,
           "shared": [
             "grasp",
             "rl",
@@ -5071,7 +5075,7 @@
         },
         {
           "id": "7fd22e9c904e",
-          "score": 0.261,
+          "score": 0.2606,
           "shared": [
             "grasp",
             "rl",
@@ -5083,7 +5087,7 @@
         },
         {
           "id": "43d982822198",
-          "score": 0.2529,
+          "score": 0.2528,
           "shared": [
             "grasp",
             "imitation",
@@ -5094,7 +5098,7 @@
         },
         {
           "id": "11fbdc4c86ca",
-          "score": 0.2221,
+          "score": 0.2223,
           "shared": [
             "grasp",
             "rl",
@@ -5104,7 +5108,7 @@
         },
         {
           "id": "264a1bb5dfbe",
-          "score": 0.2139,
+          "score": 0.2142,
           "shared": [
             "rl",
             "dexterous_hand",
@@ -5114,7 +5118,7 @@
         },
         {
           "id": "03fc770d5656",
-          "score": 0.2126,
+          "score": 0.2129,
           "shared": [
             "grasp",
             "dexterous_hand",
@@ -5249,7 +5253,7 @@
         },
         {
           "id": "151e1163b1bd",
-          "score": 0.2834,
+          "score": 0.2835,
           "shared": [
             "manipulation",
             "bimanual",
@@ -5273,7 +5277,7 @@
         },
         {
           "id": "c57e481f3b43",
-          "score": 0.2697,
+          "score": 0.2701,
           "shared": [
             "manipulation",
             "vla",
@@ -5285,7 +5289,7 @@
         },
         {
           "id": "452e5975093d",
-          "score": 0.2607,
+          "score": 0.2611,
           "shared": [
             "manipulation",
             "vla",
@@ -5408,7 +5412,7 @@
         },
         {
           "id": "195461a7f838",
-          "score": 0.2734,
+          "score": 0.2731,
           "shared": [
             "retargeting",
             "dexterous_hand",
@@ -5429,7 +5433,7 @@
         },
         {
           "id": "6d31e7101c83",
-          "score": 0.2536,
+          "score": 0.2538,
           "shared": [
             "manipulation",
             "retargeting",
@@ -5440,7 +5444,7 @@
         },
         {
           "id": "ef2644650b63",
-          "score": 0.251,
+          "score": 0.2511,
           "shared": [
             "manipulation",
             "bimanual",
@@ -5534,7 +5538,7 @@
       "related": [
         {
           "id": "1440b1d158b1",
-          "score": 0.3705,
+          "score": 0.371,
           "shared": [
             "manipulation",
             "planning",
@@ -5549,7 +5553,7 @@
         },
         {
           "id": "fd02b0f8230b",
-          "score": 0.2884,
+          "score": 0.2885,
           "shared": [
             "manipulation",
             "planning",
@@ -5563,7 +5567,7 @@
         },
         {
           "id": "03fc770d5656",
-          "score": 0.2784,
+          "score": 0.2785,
           "shared": [
             "manipulation",
             "grasp",
@@ -5577,7 +5581,7 @@
         },
         {
           "id": "5b2c55778df8",
-          "score": 0.2771,
+          "score": 0.2772,
           "shared": [
             "manipulation",
             "planning",
@@ -5590,7 +5594,7 @@
         },
         {
           "id": "5947ae3fe023",
-          "score": 0.2689,
+          "score": 0.269,
           "shared": [
             "manipulation",
             "planning",
@@ -5691,7 +5695,7 @@
       "related": [
         {
           "id": "269f5d2a62c3",
-          "score": 0.2546,
+          "score": 0.2547,
           "shared": [
             "manipulation",
             "imitation",
@@ -5728,7 +5732,7 @@
         },
         {
           "id": "179254b32a25",
-          "score": 0.2306,
+          "score": 0.2307,
           "shared": [
             "manipulation",
             "rl",
@@ -5828,7 +5832,7 @@
       "related": [
         {
           "id": "ef2644650b63",
-          "score": 0.2834,
+          "score": 0.2835,
           "shared": [
             "manipulation",
             "bimanual",
@@ -5884,7 +5888,7 @@
         },
         {
           "id": "da55e3bb4e5f",
-          "score": 0.2008,
+          "score": 0.2009,
           "shared": [
             "manipulation",
             "bimanual",
@@ -6007,7 +6011,7 @@
         },
         {
           "id": "4bc15c15398b",
-          "score": 0.2841,
+          "score": 0.2842,
           "shared": [
             "locomotion",
             "vla",
@@ -6036,7 +6040,7 @@
         },
         {
           "id": "4781a9441172",
-          "score": 0.2524,
+          "score": 0.2523,
           "shared": [
             "locomotion",
             "imitation",
@@ -6171,7 +6175,7 @@
         },
         {
           "id": "1b911443e8c6",
-          "score": 0.228,
+          "score": 0.2281,
           "shared": [
             "manipulation",
             "world_model",
@@ -6208,26 +6212,26 @@
           ]
         },
         {
-          "id": "b1966a193f26",
-          "score": 0.2127,
-          "shared": [
-            "grasp",
-            "manipulation",
-            "planning",
-            "single_arm",
-            "vision",
-            "simulation"
-          ]
-        },
-        {
           "id": "16b4cd88127b",
-          "score": 0.2122,
+          "score": 0.2123,
           "shared": [
             "manipulation",
             "retargeting",
             "dexterous_hand",
             "vision",
             "human_video",
+            "simulation"
+          ]
+        },
+        {
+          "id": "b1966a193f26",
+          "score": 0.2123,
+          "shared": [
+            "grasp",
+            "manipulation",
+            "planning",
+            "single_arm",
+            "vision",
             "simulation"
           ]
         }
@@ -6333,7 +6337,7 @@
         },
         {
           "id": "ea1d83fc04cf",
-          "score": 0.1952,
+          "score": 0.195,
           "shared": [
             "manipulation",
             "assembly",
@@ -6343,7 +6347,7 @@
         },
         {
           "id": "615ffd906e36",
-          "score": 0.1945,
+          "score": 0.1946,
           "shared": [
             "manipulation",
             "assembly",
@@ -6378,7 +6382,7 @@
         },
         {
           "id": "fca9f4993c6c",
-          "score": 0.1662,
+          "score": 0.1661,
           "shared": [
             "manipulation",
             "generative_policy",
@@ -6486,7 +6490,7 @@
       "related": [
         {
           "id": "7fd22e9c904e",
-          "score": 0.2471,
+          "score": 0.2473,
           "shared": [
             "grasp",
             "manipulation",
@@ -6501,7 +6505,7 @@
         },
         {
           "id": "43d982822198",
-          "score": 0.2416,
+          "score": 0.2409,
           "shared": [
             "grasp",
             "imitation",
@@ -6514,7 +6518,7 @@
         },
         {
           "id": "c098af6f9ba2",
-          "score": 0.2267,
+          "score": 0.2269,
           "shared": [
             "manipulation",
             "imitation",
@@ -6526,7 +6530,7 @@
         },
         {
           "id": "3b473f744bde",
-          "score": 0.2243,
+          "score": 0.2244,
           "shared": [
             "manipulation",
             "imitation",
@@ -6540,7 +6544,7 @@
         },
         {
           "id": "9fc5ccab432e",
-          "score": 0.2121,
+          "score": 0.2123,
           "shared": [
             "manipulation",
             "imitation",
@@ -6554,7 +6558,7 @@
         },
         {
           "id": "c465ccb63b12",
-          "score": 0.2072,
+          "score": 0.2076,
           "shared": [
             "grasp",
             "imitation",
@@ -6785,7 +6789,7 @@
       "related": [
         {
           "id": "722420d91db0",
-          "score": 0.3965,
+          "score": 0.3966,
           "shared": [
             "grasp",
             "manipulation",
@@ -6829,7 +6833,7 @@
         },
         {
           "id": "1440b1d158b1",
-          "score": 0.2568,
+          "score": 0.2567,
           "shared": [
             "manipulation",
             "sim2real",
@@ -6842,7 +6846,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.2365,
+          "score": 0.2366,
           "shared": [
             "grasp",
             "manipulation",
@@ -6964,7 +6968,7 @@
         },
         {
           "id": "5b2c55778df8",
-          "score": 0.3578,
+          "score": 0.3579,
           "shared": [
             "manipulation",
             "planning",
@@ -6977,7 +6981,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.2884,
+          "score": 0.2885,
           "shared": [
             "manipulation",
             "planning",
@@ -6991,7 +6995,7 @@
         },
         {
           "id": "1440b1d158b1",
-          "score": 0.2661,
+          "score": 0.2662,
           "shared": [
             "manipulation",
             "planning",
@@ -7013,7 +7017,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2287,
+          "score": 0.2288,
           "shared": [
             "manipulation",
             "imitation",
@@ -7106,7 +7110,7 @@
       "related": [
         {
           "id": "c465ccb63b12",
-          "score": 0.261,
+          "score": 0.2606,
           "shared": [
             "grasp",
             "rl",
@@ -7118,7 +7122,7 @@
         },
         {
           "id": "90cb4381b32d",
-          "score": 0.2471,
+          "score": 0.2473,
           "shared": [
             "grasp",
             "manipulation",
@@ -7145,7 +7149,7 @@
         },
         {
           "id": "c098af6f9ba2",
-          "score": 0.2137,
+          "score": 0.2138,
           "shared": [
             "manipulation",
             "rl",
@@ -7157,7 +7161,7 @@
         },
         {
           "id": "019df4f19603",
-          "score": 0.213,
+          "score": 0.2128,
           "shared": [
             "rl",
             "sim2real",
@@ -7250,7 +7254,7 @@
       "related": [
         {
           "id": "fd02b0f8230b",
-          "score": 0.3578,
+          "score": 0.3579,
           "shared": [
             "manipulation",
             "planning",
@@ -7276,7 +7280,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.2771,
+          "score": 0.2772,
           "shared": [
             "manipulation",
             "planning",
@@ -7301,7 +7305,7 @@
         },
         {
           "id": "03fc770d5656",
-          "score": 0.2312,
+          "score": 0.231,
           "shared": [
             "manipulation",
             "planning",
@@ -7314,7 +7318,7 @@
         },
         {
           "id": "489a97077293",
-          "score": 0.224,
+          "score": 0.2241,
           "shared": [
             "manipulation",
             "bimanual",
@@ -7446,7 +7450,7 @@
         },
         {
           "id": "ef2644650b63",
-          "score": 0.2607,
+          "score": 0.2611,
           "shared": [
             "manipulation",
             "vla",
@@ -7461,7 +7465,7 @@
         },
         {
           "id": "c57e481f3b43",
-          "score": 0.2398,
+          "score": 0.2401,
           "shared": [
             "manipulation",
             "vla",
@@ -7485,7 +7489,7 @@
         },
         {
           "id": "dc4519f9f5de",
-          "score": 0.2226,
+          "score": 0.2227,
           "shared": [
             "manipulation",
             "vla",
@@ -7590,7 +7594,7 @@
       "related": [
         {
           "id": "b1966a193f26",
-          "score": 0.3705,
+          "score": 0.371,
           "shared": [
             "manipulation",
             "planning",
@@ -7634,7 +7638,7 @@
         },
         {
           "id": "fd02b0f8230b",
-          "score": 0.2661,
+          "score": 0.2662,
           "shared": [
             "manipulation",
             "planning",
@@ -7648,7 +7652,7 @@
         },
         {
           "id": "31bb7f678412",
-          "score": 0.2568,
+          "score": 0.2567,
           "shared": [
             "manipulation",
             "sim2real",
@@ -7742,7 +7746,7 @@
       "related": [
         {
           "id": "a199e45d177b",
-          "score": 0.2773,
+          "score": 0.2774,
           "shared": [
             "retargeting",
             "dexterous_hand",
@@ -7753,7 +7757,7 @@
         },
         {
           "id": "df3153510517",
-          "score": 0.2734,
+          "score": 0.2731,
           "shared": [
             "retargeting",
             "dexterous_hand",
@@ -7776,7 +7780,7 @@
         },
         {
           "id": "5ba5e325bfdd",
-          "score": 0.2598,
+          "score": 0.2599,
           "shared": [
             "planning",
             "retargeting",
@@ -7903,7 +7907,7 @@
         },
         {
           "id": "3b473f744bde",
-          "score": 0.1995,
+          "score": 0.1994,
           "shared": [
             "deformable",
             "bimanual",
@@ -7927,7 +7931,7 @@
         },
         {
           "id": "ea1d83fc04cf",
-          "score": 0.1843,
+          "score": 0.1845,
           "shared": [
             "assembly",
             "single_arm",
@@ -7950,7 +7954,7 @@
         },
         {
           "id": "0ceea792f3c8",
-          "score": 0.1752,
+          "score": 0.1753,
           "shared": [
             "world_model",
             "planning",
@@ -8033,7 +8037,7 @@
       "related": [
         {
           "id": "16b4cd88127b",
-          "score": 0.216,
+          "score": 0.2159,
           "shared": [
             "manipulation",
             "rl",
@@ -8044,7 +8048,7 @@
         },
         {
           "id": "24ca1ef08088",
-          "score": 0.2098,
+          "score": 0.2099,
           "shared": [
             "manipulation",
             "single_arm",
@@ -8055,7 +8059,7 @@
         },
         {
           "id": "c465ccb63b12",
-          "score": 0.2072,
+          "score": 0.2075,
           "shared": [
             "rl",
             "single_arm",
@@ -8073,7 +8077,7 @@
         },
         {
           "id": "d7245d20808c",
-          "score": 0.2002,
+          "score": 0.2003,
           "shared": [
             "manipulation",
             "vision",
@@ -8083,7 +8087,7 @@
         },
         {
           "id": "2074eedfad72",
-          "score": 0.1981,
+          "score": 0.198,
           "shared": [
             "manipulation",
             "vision",
@@ -8176,7 +8180,7 @@
         },
         {
           "id": "c465ccb63b12",
-          "score": 0.2073,
+          "score": 0.2076,
           "shared": [
             "rl",
             "single_arm",
@@ -8186,7 +8190,7 @@
         },
         {
           "id": "b80134d601b4",
-          "score": 0.1871,
+          "score": 0.1872,
           "shared": [
             "locomotion",
             "in_hand",
@@ -8197,7 +8201,7 @@
         },
         {
           "id": "df3153510517",
-          "score": 0.1838,
+          "score": 0.1837,
           "shared": [
             "manipulation",
             "rl",
@@ -8208,7 +8212,7 @@
         },
         {
           "id": "b1f186f47428",
-          "score": 0.1827,
+          "score": 0.1828,
           "shared": [
             "manipulation",
             "rl",
@@ -8299,7 +8303,7 @@
       "related": [
         {
           "id": "babdebe00204",
-          "score": 0.2672,
+          "score": 0.2673,
           "shared": [
             "grasp",
             "imitation",
@@ -8310,7 +8314,7 @@
         },
         {
           "id": "dc9928d53246",
-          "score": 0.222,
+          "score": 0.2219,
           "shared": [
             "grasp",
             "imitation",
@@ -8340,7 +8344,7 @@
         },
         {
           "id": "52f408326cda",
-          "score": 0.2064,
+          "score": 0.2065,
           "shared": [
             "grasp",
             "generative_policy",
@@ -8349,7 +8353,7 @@
         },
         {
           "id": "264a1bb5dfbe",
-          "score": 0.2029,
+          "score": 0.203,
           "shared": [
             "in_hand",
             "dexterous_hand",
@@ -8428,7 +8432,7 @@
       "related": [
         {
           "id": "8d9e96abed7f",
-          "score": 0.2439,
+          "score": 0.244,
           "shared": [
             "manipulation",
             "generative_policy",
@@ -8451,7 +8455,7 @@
         },
         {
           "id": "df3153510517",
-          "score": 0.2322,
+          "score": 0.2324,
           "shared": [
             "manipulation",
             "retargeting",
@@ -8462,7 +8466,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.2294,
+          "score": 0.2295,
           "shared": [
             "manipulation",
             "retargeting",
@@ -8472,7 +8476,7 @@
         },
         {
           "id": "a199e45d177b",
-          "score": 0.2294,
+          "score": 0.2295,
           "shared": [
             "manipulation",
             "retargeting",
@@ -8554,7 +8558,7 @@
       "related": [
         {
           "id": "03fc770d5656",
-          "score": 0.2022,
+          "score": 0.202,
           "shared": [
             "planning",
             "bimanual",
@@ -8583,7 +8587,7 @@
         },
         {
           "id": "b1966a193f26",
-          "score": 0.1863,
+          "score": 0.1864,
           "shared": [
             "planning",
             "bimanual",
@@ -8592,7 +8596,7 @@
         },
         {
           "id": "1440b1d158b1",
-          "score": 0.1844,
+          "score": 0.1843,
           "shared": [
             "planning",
             "bimanual",
@@ -8673,7 +8677,7 @@
       "related": [
         {
           "id": "16b4cd88127b",
-          "score": 0.2727,
+          "score": 0.2728,
           "shared": [
             "manipulation",
             "retargeting",
@@ -8695,7 +8699,7 @@
         },
         {
           "id": "66691161d1e4",
-          "score": 0.2557,
+          "score": 0.2558,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -8705,7 +8709,7 @@
         },
         {
           "id": "bad19f81c263",
-          "score": 0.2504,
+          "score": 0.2505,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -8715,7 +8719,7 @@
         },
         {
           "id": "17440b2ce07b",
-          "score": 0.2362,
+          "score": 0.2363,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -8724,7 +8728,7 @@
         },
         {
           "id": "df3153510517",
-          "score": 0.2276,
+          "score": 0.2275,
           "shared": [
             "manipulation",
             "retargeting",
@@ -8829,7 +8833,7 @@
         },
         {
           "id": "114163bc9e5f",
-          "score": 0.2841,
+          "score": 0.2842,
           "shared": [
             "locomotion",
             "imitation",
@@ -8851,7 +8855,7 @@
         },
         {
           "id": "0e1569a574f6",
-          "score": 0.196,
+          "score": 0.1961,
           "shared": [
             "locomotion",
             "sim2real",
@@ -8862,7 +8866,7 @@
         },
         {
           "id": "995170b80e81",
-          "score": 0.1956,
+          "score": 0.1952,
           "shared": [
             "imitation",
             "sim2real",
@@ -8970,7 +8974,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.2692,
+          "score": 0.2693,
           "shared": [
             "manipulation",
             "rl",
@@ -9004,7 +9008,7 @@
         },
         {
           "id": "615ffd906e36",
-          "score": 0.2546,
+          "score": 0.2547,
           "shared": [
             "manipulation",
             "imitation",
@@ -9072,7 +9076,7 @@
         },
         {
           "id": "aeacad3587b1",
-          "score": 0.2312,
+          "score": 0.2311,
           "shared": [
             "manipulation",
             "tactile",
@@ -9090,7 +9094,7 @@
         },
         {
           "id": "2074eedfad72",
-          "score": 0.1848,
+          "score": 0.1847,
           "shared": [
             "manipulation",
             "tactile"
@@ -9159,7 +9163,7 @@
       "related": [
         {
           "id": "4e1addd18ce2",
-          "score": 0.2541,
+          "score": 0.254,
           "shared": [
             "vla",
             "vision",
@@ -9168,7 +9172,7 @@
         },
         {
           "id": "2eea4fdfcb3f",
-          "score": 0.2494,
+          "score": 0.249,
           "shared": [
             "vla",
             "vision",
@@ -9177,7 +9181,7 @@
         },
         {
           "id": "023d509ab1fb",
-          "score": 0.2491,
+          "score": 0.249,
           "shared": [
             "vla",
             "vision",
@@ -9186,7 +9190,7 @@
         },
         {
           "id": "6bb14bb5ffda",
-          "score": 0.232,
+          "score": 0.2319,
           "shared": [
             "vla",
             "vision",
@@ -9195,7 +9199,7 @@
         },
         {
           "id": "53f65adebea0",
-          "score": 0.2205,
+          "score": 0.2211,
           "shared": [
             "vla",
             "vision",
@@ -9204,7 +9208,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2139,
+          "score": 0.2138,
           "shared": [
             "vla",
             "vision",
@@ -9263,7 +9267,7 @@
       "related": [
         {
           "id": "bad19f81c263",
-          "score": 0.3326,
+          "score": 0.3327,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -9283,7 +9287,7 @@
         },
         {
           "id": "c538063d4e18",
-          "score": 0.3266,
+          "score": 0.3267,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -9387,7 +9391,7 @@
       "related": [
         {
           "id": "d6bc21f6140c",
-          "score": 0.3326,
+          "score": 0.3327,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -9439,7 +9443,7 @@
         },
         {
           "id": "c3ba0846f49e",
-          "score": 0.2504,
+          "score": 0.2505,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -9502,7 +9506,7 @@
         },
         {
           "id": "aeacad3587b1",
-          "score": 0.2878,
+          "score": 0.2877,
           "shared": [
             "manipulation",
             "tactile",
@@ -9519,7 +9523,7 @@
         },
         {
           "id": "17440b2ce07b",
-          "score": 0.2022,
+          "score": 0.2023,
           "shared": [
             "manipulation",
             "tactile",
@@ -9537,7 +9541,7 @@
         },
         {
           "id": "bad19f81c263",
-          "score": 0.1784,
+          "score": 0.1785,
           "shared": [
             "manipulation",
             "tactile"
@@ -9568,13 +9572,7 @@
         -2.8901,
         -2.5242
       ],
-      "related": [
-        {
-          "id": "1440b1d158b1",
-          "score": 0.1401,
-          "shared": []
-        }
-      ]
+      "related": []
     },
     {
       "id": "2074eedfad72",
@@ -9717,7 +9715,7 @@
       "related": [
         {
           "id": "285ca34f7bce",
-          "score": 0.2204,
+          "score": 0.2203,
           "shared": [
             "representation",
             "human_video"
@@ -9725,7 +9723,7 @@
         },
         {
           "id": "8fcb2d661e6d",
-          "score": 0.1834,
+          "score": 0.1833,
           "shared": [
             "vision",
             "human_video"
@@ -9733,14 +9731,14 @@
         },
         {
           "id": "d3b9962d1603",
-          "score": 0.1605,
+          "score": 0.1606,
           "shared": [
             "vision"
           ]
         },
         {
           "id": "75c75b12ca45",
-          "score": 0.1591,
+          "score": 0.159,
           "shared": [
             "vision",
             "human_video"
@@ -9756,7 +9754,7 @@
         },
         {
           "id": "bad19f81c263",
-          "score": 0.1581,
+          "score": 0.158,
           "shared": [
             "vision",
             "human_video"
@@ -9814,7 +9812,7 @@
       "related": [
         {
           "id": "caf7147e5918",
-          "score": 0.3218,
+          "score": 0.3219,
           "shared": [
             "manipulation",
             "rl",
@@ -9844,7 +9842,7 @@
         },
         {
           "id": "ce889227443f",
-          "score": 0.2784,
+          "score": 0.2785,
           "shared": [
             "manipulation",
             "rl",
@@ -9969,7 +9967,7 @@
         },
         {
           "id": "90cb4381b32d",
-          "score": 0.2243,
+          "score": 0.2244,
           "shared": [
             "manipulation",
             "imitation",
@@ -9983,7 +9981,7 @@
         },
         {
           "id": "da55e3bb4e5f",
-          "score": 0.224,
+          "score": 0.2239,
           "shared": [
             "manipulation",
             "imitation",
@@ -9996,7 +9994,7 @@
         },
         {
           "id": "eca668a7ade4",
-          "score": 0.1995,
+          "score": 0.1994,
           "shared": [
             "deformable",
             "single_arm",
@@ -10008,7 +10006,7 @@
         },
         {
           "id": "9fc5ccab432e",
-          "score": 0.198,
+          "score": 0.1982,
           "shared": [
             "manipulation",
             "imitation",
@@ -10104,7 +10102,7 @@
         },
         {
           "id": "c99095f2c788",
-          "score": 0.2538,
+          "score": 0.2536,
           "shared": [
             "locomotion",
             "rl",
@@ -10122,7 +10120,7 @@
         },
         {
           "id": "c1f7b12b3017",
-          "score": 0.2324,
+          "score": 0.2323,
           "shared": [
             "locomotion",
             "rl",
@@ -10131,7 +10129,7 @@
         },
         {
           "id": "a5c9a400ee08",
-          "score": 0.2238,
+          "score": 0.2237,
           "shared": [
             "locomotion",
             "rl",
@@ -10207,7 +10205,7 @@
         },
         {
           "id": "0185a87289d0",
-          "score": 0.3218,
+          "score": 0.3219,
           "shared": [
             "manipulation",
             "rl",
@@ -10228,7 +10226,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.272,
+          "score": 0.2721,
           "shared": [
             "manipulation",
             "rl",
@@ -10239,7 +10237,7 @@
         },
         {
           "id": "269f5d2a62c3",
-          "score": 0.2519,
+          "score": 0.2518,
           "shared": [
             "manipulation",
             "rl",
@@ -10249,7 +10247,7 @@
         },
         {
           "id": "ce889227443f",
-          "score": 0.2474,
+          "score": 0.2475,
           "shared": [
             "manipulation",
             "rl",
@@ -10305,7 +10303,7 @@
       "related": [
         {
           "id": "01f4e6a501a5",
-          "score": 0.197,
+          "score": 0.1971,
           "shared": [
             "assembly",
             "rl",
@@ -10314,7 +10312,7 @@
         },
         {
           "id": "15001aab0ec5",
-          "score": 0.1847,
+          "score": 0.1842,
           "shared": [
             "assembly",
             "rl"
@@ -10330,7 +10328,7 @@
         },
         {
           "id": "c465ccb63b12",
-          "score": 0.1829,
+          "score": 0.1833,
           "shared": [
             "rl",
             "simulation"
@@ -10338,7 +10336,7 @@
         },
         {
           "id": "f656acde39fc",
-          "score": 0.1732,
+          "score": 0.1733,
           "shared": [
             "assembly",
             "rl",
@@ -10347,7 +10345,7 @@
         },
         {
           "id": "dc9928d53246",
-          "score": 0.1651,
+          "score": 0.1652,
           "shared": [
             "assembly",
             "rl",
@@ -10427,7 +10425,7 @@
         },
         {
           "id": "a7005a10fea9",
-          "score": 0.1588,
+          "score": 0.1589,
           "shared": [
             "rl",
             "simulation"
@@ -10502,7 +10500,7 @@
       "related": [
         {
           "id": "dc4519f9f5de",
-          "score": 0.2803,
+          "score": 0.2802,
           "shared": [
             "manipulation",
             "vla",
@@ -10537,7 +10535,7 @@
         },
         {
           "id": "2910b38ffdef",
-          "score": 0.2698,
+          "score": 0.2697,
           "shared": [
             "manipulation",
             "vla",
@@ -10659,7 +10657,7 @@
         },
         {
           "id": "c538063d4e18",
-          "score": 0.2104,
+          "score": 0.2105,
           "shared": [
             "dexterous_hand",
             "vision",
@@ -10668,7 +10666,7 @@
         },
         {
           "id": "64e5ac14880b",
-          "score": 0.206,
+          "score": 0.2061,
           "shared": [
             "vision",
             "tactile"
@@ -10733,7 +10731,7 @@
       "related": [
         {
           "id": "fca9f4993c6c",
-          "score": 0.2201,
+          "score": 0.2202,
           "shared": [
             "manipulation",
             "planning",
@@ -10769,7 +10767,7 @@
         },
         {
           "id": "0ceea792f3c8",
-          "score": 0.1959,
+          "score": 0.1958,
           "shared": [
             "manipulation",
             "world_model",
@@ -10840,7 +10838,7 @@
       "related": [
         {
           "id": "d271b9594227",
-          "score": 0.2754,
+          "score": 0.2755,
           "shared": [
             "grasp",
             "rl",
@@ -10850,7 +10848,7 @@
         },
         {
           "id": "f223bb245c12",
-          "score": 0.2587,
+          "score": 0.2586,
           "shared": [
             "rl",
             "retargeting",
@@ -10886,7 +10884,7 @@
         },
         {
           "id": "caf7147e5918",
-          "score": 0.239,
+          "score": 0.2391,
           "shared": [
             "rl",
             "retargeting",
@@ -10951,7 +10949,7 @@
         },
         {
           "id": "bf5964cc5cf2",
-          "score": 0.1812,
+          "score": 0.1813,
           "shared": [
             "world_model"
           ]
@@ -11049,7 +11047,7 @@
         },
         {
           "id": "580417da3e68",
-          "score": 0.2034,
+          "score": 0.2035,
           "shared": [
             "grasp",
             "rl",
@@ -11059,7 +11057,7 @@
         },
         {
           "id": "01f4e6a501a5",
-          "score": 0.199,
+          "score": 0.1991,
           "shared": [
             "grasp",
             "rl",
@@ -11068,7 +11066,7 @@
         },
         {
           "id": "c2d20ab65ee2",
-          "score": 0.1901,
+          "score": 0.1902,
           "shared": [
             "grasp",
             "rl",
@@ -11155,7 +11153,7 @@
         },
         {
           "id": "334bde1459ae",
-          "score": 0.2537,
+          "score": 0.2539,
           "shared": [
             "locomotion",
             "rl",
@@ -11165,7 +11163,7 @@
         },
         {
           "id": "ef68f512c4df",
-          "score": 0.2453,
+          "score": 0.2452,
           "shared": [
             "rl",
             "retargeting",
@@ -11175,7 +11173,7 @@
         },
         {
           "id": "df3153510517",
-          "score": 0.2395,
+          "score": 0.2396,
           "shared": [
             "rl",
             "retargeting",
@@ -11185,7 +11183,7 @@
         },
         {
           "id": "4fb7e1210c47",
-          "score": 0.2308,
+          "score": 0.2307,
           "shared": [
             "rl",
             "retargeting",
@@ -11257,7 +11255,7 @@
         },
         {
           "id": "5619cee13687",
-          "score": 0.2069,
+          "score": 0.2068,
           "shared": [
             "deformable",
             "simulation"
@@ -11274,7 +11272,7 @@
         },
         {
           "id": "64e5ac14880b",
-          "score": 0.147,
+          "score": 0.1469,
           "shared": [
             "deformable",
             "vision"
@@ -11371,7 +11369,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.3024,
+          "score": 0.3025,
           "shared": [
             "manipulation",
             "rl",
@@ -11382,7 +11380,7 @@
         },
         {
           "id": "f223bb245c12",
-          "score": 0.2813,
+          "score": 0.2812,
           "shared": [
             "manipulation",
             "rl",
@@ -11473,7 +11471,7 @@
         },
         {
           "id": "66691161d1e4",
-          "score": 0.2315,
+          "score": 0.2316,
           "shared": [
             "imitation",
             "dexterous_hand",
@@ -11501,7 +11499,7 @@
         },
         {
           "id": "90cb4381b32d",
-          "score": 0.2053,
+          "score": 0.2054,
           "shared": [
             "grasp",
             "imitation",
@@ -11512,7 +11510,7 @@
         },
         {
           "id": "2c9be4d44b9c",
-          "score": 0.2046,
+          "score": 0.2047,
           "shared": [
             "imitation",
             "dexterous_hand"
@@ -11588,7 +11586,7 @@
         },
         {
           "id": "c3ba0846f49e",
-          "score": 0.2557,
+          "score": 0.2558,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -11598,7 +11596,7 @@
         },
         {
           "id": "b12f1cb06751",
-          "score": 0.2315,
+          "score": 0.2316,
           "shared": [
             "imitation",
             "dexterous_hand",
@@ -11698,7 +11696,7 @@
       "related": [
         {
           "id": "dc4519f9f5de",
-          "score": 0.3344,
+          "score": 0.3343,
           "shared": [
             "manipulation",
             "vla",
@@ -11741,7 +11739,7 @@
         },
         {
           "id": "582046ec1d77",
-          "score": 0.2478,
+          "score": 0.2476,
           "shared": [
             "manipulation",
             "vla",
@@ -11752,7 +11750,7 @@
         },
         {
           "id": "d3317ae52ef2",
-          "score": 0.2418,
+          "score": 0.2417,
           "shared": [
             "manipulation",
             "vla",
@@ -11816,7 +11814,7 @@
       "related": [
         {
           "id": "4b6829219cd3",
-          "score": 0.275,
+          "score": 0.2747,
           "shared": [
             "in_hand",
             "rl",
@@ -11825,7 +11823,7 @@
         },
         {
           "id": "c16209038a6d",
-          "score": 0.2699,
+          "score": 0.2698,
           "shared": [
             "in_hand",
             "rl",
@@ -11943,16 +11941,16 @@
           ]
         },
         {
-          "id": "ebb918baa301",
-          "score": 0.1583,
+          "id": "3eee620ee499",
+          "score": 0.1577,
           "shared": [
             "vision",
             "language"
           ]
         },
         {
-          "id": "3eee620ee499",
-          "score": 0.1577,
+          "id": "ebb918baa301",
+          "score": 0.1574,
           "shared": [
             "vision",
             "language"
@@ -12021,7 +12019,7 @@
       "related": [
         {
           "id": "705b397175d8",
-          "score": 0.275,
+          "score": 0.2747,
           "shared": [
             "in_hand",
             "rl",
@@ -12030,7 +12028,7 @@
         },
         {
           "id": "fc24470329b8",
-          "score": 0.2635,
+          "score": 0.2634,
           "shared": [
             "in_hand",
             "rl",
@@ -12040,7 +12038,7 @@
         },
         {
           "id": "264a1bb5dfbe",
-          "score": 0.2585,
+          "score": 0.2582,
           "shared": [
             "in_hand",
             "rl",
@@ -12060,7 +12058,7 @@
         },
         {
           "id": "234a0f375dca",
-          "score": 0.1969,
+          "score": 0.1966,
           "shared": [
             "in_hand",
             "rl",
@@ -12069,7 +12067,7 @@
         },
         {
           "id": "c2d20ab65ee2",
-          "score": 0.1956,
+          "score": 0.1955,
           "shared": [
             "in_hand",
             "rl",
@@ -12146,7 +12144,7 @@
         },
         {
           "id": "2eea4fdfcb3f",
-          "score": 0.3114,
+          "score": 0.3109,
           "shared": [
             "imitation",
             "vla",
@@ -12166,7 +12164,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.2736,
+          "score": 0.2723,
           "shared": [
             "manipulation",
             "vla",
@@ -12176,7 +12174,7 @@
         },
         {
           "id": "2910b38ffdef",
-          "score": 0.2701,
+          "score": 0.2702,
           "shared": [
             "manipulation",
             "vla",
@@ -12186,7 +12184,7 @@
         },
         {
           "id": "6bb14bb5ffda",
-          "score": 0.2649,
+          "score": 0.2648,
           "shared": [
             "manipulation",
             "vla",
@@ -12248,7 +12246,7 @@
       "related": [
         {
           "id": "d52d9313e9ff",
-          "score": 0.2946,
+          "score": 0.2947,
           "shared": [
             "manipulation",
             "vla",
@@ -12267,16 +12265,6 @@
           ]
         },
         {
-          "id": "ebb918baa301",
-          "score": 0.2808,
-          "shared": [
-            "manipulation",
-            "vla",
-            "vision",
-            "language"
-          ]
-        },
-        {
           "id": "4ac9027be283",
           "score": 0.2799,
           "shared": [
@@ -12287,8 +12275,18 @@
           ]
         },
         {
+          "id": "ebb918baa301",
+          "score": 0.2799,
+          "shared": [
+            "manipulation",
+            "vla",
+            "vision",
+            "language"
+          ]
+        },
+        {
           "id": "c3963efd3d9b",
-          "score": 0.2741,
+          "score": 0.2742,
           "shared": [
             "manipulation",
             "vla",
@@ -12387,7 +12385,7 @@
         },
         {
           "id": "dc4519f9f5de",
-          "score": 0.2574,
+          "score": 0.2573,
           "shared": [
             "manipulation",
             "vla",
@@ -12421,7 +12419,7 @@
         },
         {
           "id": "3bef8fac9164",
-          "score": 0.2479,
+          "score": 0.2478,
           "shared": [
             "manipulation",
             "vla",
@@ -12511,7 +12509,7 @@
         },
         {
           "id": "2eea4fdfcb3f",
-          "score": 0.3007,
+          "score": 0.3003,
           "shared": [
             "imitation",
             "vla",
@@ -12541,7 +12539,7 @@
         },
         {
           "id": "e5e0ea460833",
-          "score": 0.2106,
+          "score": 0.2105,
           "shared": [
             "vla",
             "vision",
@@ -12624,7 +12622,7 @@
         },
         {
           "id": "1a0cb1f79f9a",
-          "score": 0.2056,
+          "score": 0.2057,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -12641,7 +12639,7 @@
         },
         {
           "id": "11fbdc4c86ca",
-          "score": 0.1969,
+          "score": 0.1968,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -12709,7 +12707,7 @@
       "related": [
         {
           "id": "4ac9027be283",
-          "score": 0.3114,
+          "score": 0.3109,
           "shared": [
             "imitation",
             "vla",
@@ -12719,7 +12717,7 @@
         },
         {
           "id": "428b1a10df2e",
-          "score": 0.3007,
+          "score": 0.3003,
           "shared": [
             "imitation",
             "vla",
@@ -12739,7 +12737,7 @@
         },
         {
           "id": "7825ffb9cfe5",
-          "score": 0.2682,
+          "score": 0.2677,
           "shared": [
             "vla",
             "vision",
@@ -12748,7 +12746,7 @@
         },
         {
           "id": "4e1addd18ce2",
-          "score": 0.2628,
+          "score": 0.2624,
           "shared": [
             "vla",
             "vision",
@@ -12757,7 +12755,7 @@
         },
         {
           "id": "e5e0ea460833",
-          "score": 0.2494,
+          "score": 0.249,
           "shared": [
             "vla",
             "vision",
@@ -12831,7 +12829,7 @@
         },
         {
           "id": "8360ceead094",
-          "score": 0.1968,
+          "score": 0.1969,
           "shared": [
             "rl"
           ]
@@ -12947,7 +12945,7 @@
         },
         {
           "id": "a199e45d177b",
-          "score": 0.3038,
+          "score": 0.3037,
           "shared": [
             "manipulation",
             "retargeting",
@@ -12971,7 +12969,7 @@
         },
         {
           "id": "5ab1bbf96884",
-          "score": 0.3033,
+          "score": 0.3032,
           "shared": [
             "manipulation",
             "rl",
@@ -12982,7 +12980,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.2968,
+          "score": 0.2969,
           "shared": [
             "manipulation",
             "rl",
@@ -13043,7 +13041,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.2236,
+          "score": 0.2222,
           "shared": [
             "manipulation",
             "vision"
@@ -13051,7 +13049,7 @@
         },
         {
           "id": "fd02b0f8230b",
-          "score": 0.2104,
+          "score": 0.2105,
           "shared": [
             "manipulation",
             "vision"
@@ -13059,7 +13057,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2083,
+          "score": 0.2084,
           "shared": [
             "manipulation",
             "vision"
@@ -13183,7 +13181,7 @@
         },
         {
           "id": "c538063d4e18",
-          "score": 0.2829,
+          "score": 0.283,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -13193,7 +13191,7 @@
         },
         {
           "id": "522c3da19f23",
-          "score": 0.277,
+          "score": 0.2771,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -13265,7 +13263,7 @@
       "related": [
         {
           "id": "f223bb245c12",
-          "score": 0.2611,
+          "score": 0.261,
           "shared": [
             "manipulation",
             "sim2real",
@@ -13317,7 +13315,7 @@
         },
         {
           "id": "582046ec1d77",
-          "score": 0.2212,
+          "score": 0.2211,
           "shared": [
             "manipulation",
             "representation",
@@ -13426,7 +13424,7 @@
         },
         {
           "id": "3daf785bdf27",
-          "score": 0.2643,
+          "score": 0.2644,
           "shared": [
             "manipulation",
             "generative_policy",
@@ -13572,7 +13570,7 @@
         },
         {
           "id": "ea1d83fc04cf",
-          "score": 0.2098,
+          "score": 0.2099,
           "shared": [
             "manipulation",
             "single_arm",
@@ -13583,7 +13581,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2092,
+          "score": 0.2091,
           "shared": [
             "manipulation",
             "imitation",
@@ -13753,7 +13751,7 @@
         },
         {
           "id": "4fb7e1210c47",
-          "score": 0.2754,
+          "score": 0.2755,
           "shared": [
             "grasp",
             "rl",
@@ -13782,7 +13780,7 @@
         },
         {
           "id": "c1f7b12b3017",
-          "score": 0.2329,
+          "score": 0.233,
           "shared": [
             "locomotion",
             "rl",
@@ -13871,7 +13869,7 @@
         },
         {
           "id": "8b313c23aeae",
-          "score": 0.2714,
+          "score": 0.2712,
           "shared": [
             "manipulation",
             "vla",
@@ -13894,7 +13892,7 @@
         },
         {
           "id": "dc4519f9f5de",
-          "score": 0.2641,
+          "score": 0.2642,
           "shared": [
             "manipulation",
             "vla",
@@ -13992,7 +13990,7 @@
       "related": [
         {
           "id": "52f408326cda",
-          "score": 0.3091,
+          "score": 0.3093,
           "shared": [
             "grasp",
             "sim2real",
@@ -14024,7 +14022,7 @@
         },
         {
           "id": "01f4e6a501a5",
-          "score": 0.2778,
+          "score": 0.2777,
           "shared": [
             "grasp",
             "in_hand",
@@ -14036,7 +14034,7 @@
         },
         {
           "id": "234a0f375dca",
-          "score": 0.2711,
+          "score": 0.2712,
           "shared": [
             "in_hand",
             "rl",
@@ -14047,7 +14045,7 @@
         },
         {
           "id": "de6ef1fffcc0",
-          "score": 0.2576,
+          "score": 0.2577,
           "shared": [
             "grasp",
             "rl",
@@ -14136,7 +14134,7 @@
       "related": [
         {
           "id": "234a0f375dca",
-          "score": 0.3023,
+          "score": 0.3024,
           "shared": [
             "in_hand",
             "rl",
@@ -14174,7 +14172,7 @@
         },
         {
           "id": "9e6b717cf17a",
-          "score": 0.2644,
+          "score": 0.2645,
           "shared": [
             "in_hand",
             "rl",
@@ -14187,7 +14185,7 @@
         },
         {
           "id": "4b6829219cd3",
-          "score": 0.2635,
+          "score": 0.2634,
           "shared": [
             "in_hand",
             "rl",
@@ -14268,7 +14266,7 @@
       "related": [
         {
           "id": "705b397175d8",
-          "score": 0.2699,
+          "score": 0.2698,
           "shared": [
             "in_hand",
             "rl",
@@ -14278,7 +14276,7 @@
         },
         {
           "id": "fc24470329b8",
-          "score": 0.2474,
+          "score": 0.2472,
           "shared": [
             "in_hand",
             "rl",
@@ -14309,7 +14307,7 @@
         },
         {
           "id": "f656acde39fc",
-          "score": 0.2255,
+          "score": 0.2256,
           "shared": [
             "in_hand",
             "rl",
@@ -14319,7 +14317,7 @@
         },
         {
           "id": "16b4cd88127b",
-          "score": 0.2136,
+          "score": 0.2137,
           "shared": [
             "rl",
             "dexterous_hand",
@@ -14378,7 +14376,7 @@
         },
         {
           "id": "1a0cb1f79f9a",
-          "score": 0.2186,
+          "score": 0.2187,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -14386,7 +14384,7 @@
         },
         {
           "id": "f3fb46945019",
-          "score": 0.2068,
+          "score": 0.2067,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -14394,7 +14392,7 @@
         },
         {
           "id": "634fd2a6460c",
-          "score": 0.2009,
+          "score": 0.2006,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -14402,7 +14400,7 @@
         },
         {
           "id": "c2d20ab65ee2",
-          "score": 0.198,
+          "score": 0.1979,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -14410,7 +14408,7 @@
         },
         {
           "id": "4fb7e1210c47",
-          "score": 0.1941,
+          "score": 0.1942,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -14552,7 +14550,7 @@
         },
         {
           "id": "c3ba0846f49e",
-          "score": 0.2727,
+          "score": 0.2728,
           "shared": [
             "manipulation",
             "retargeting",
@@ -14564,7 +14562,7 @@
         },
         {
           "id": "1788c6c5b5f4",
-          "score": 0.2607,
+          "score": 0.2608,
           "shared": [
             "manipulation",
             "rl",
@@ -14671,7 +14669,7 @@
         },
         {
           "id": "ed3a9f79bb86",
-          "score": 0.2573,
+          "score": 0.2574,
           "shared": [
             "locomotion",
             "sim2real",
@@ -14681,7 +14679,7 @@
         },
         {
           "id": "c1f7b12b3017",
-          "score": 0.2568,
+          "score": 0.2569,
           "shared": [
             "locomotion",
             "rl",
@@ -14690,7 +14688,7 @@
         },
         {
           "id": "d9bca3c01248",
-          "score": 0.2537,
+          "score": 0.2539,
           "shared": [
             "locomotion",
             "rl",
@@ -14779,7 +14777,7 @@
       "related": [
         {
           "id": "f656acde39fc",
-          "score": 0.32,
+          "score": 0.3201,
           "shared": [
             "in_hand",
             "rl",
@@ -14920,7 +14918,7 @@
       "related": [
         {
           "id": "264a1bb5dfbe",
-          "score": 0.32,
+          "score": 0.3201,
           "shared": [
             "in_hand",
             "rl",
@@ -14968,7 +14966,7 @@
         },
         {
           "id": "11fbdc4c86ca",
-          "score": 0.2447,
+          "score": 0.2448,
           "shared": [
             "in_hand",
             "rl",
@@ -14979,7 +14977,7 @@
         },
         {
           "id": "fc24470329b8",
-          "score": 0.2397,
+          "score": 0.2398,
           "shared": [
             "in_hand",
             "rl",
@@ -15060,7 +15058,7 @@
         },
         {
           "id": "11fbdc4c86ca",
-          "score": 0.2576,
+          "score": 0.2577,
           "shared": [
             "grasp",
             "rl",
@@ -15145,14 +15143,14 @@
       "related": [
         {
           "id": "ebdcfb5e9474",
-          "score": 0.1668,
+          "score": 0.1669,
           "shared": [
             "manipulation"
           ]
         },
         {
           "id": "f99778f21bec",
-          "score": 0.161,
+          "score": 0.1609,
           "shared": [
             "manipulation"
           ]
@@ -15275,7 +15273,7 @@
         },
         {
           "id": "f3fb46945019",
-          "score": 0.2236,
+          "score": 0.2237,
           "shared": [
             "grasp",
             "sim2real",
@@ -15285,7 +15283,7 @@
         },
         {
           "id": "f96255a2098b",
-          "score": 0.221,
+          "score": 0.2211,
           "shared": [
             "rl",
             "sim2real",
@@ -15296,7 +15294,7 @@
         },
         {
           "id": "3daf785bdf27",
-          "score": 0.2205,
+          "score": 0.2206,
           "shared": [
             "generative_policy",
             "dexterous_hand",
@@ -15426,7 +15424,7 @@
         },
         {
           "id": "429f0851e898",
-          "score": 0.2802,
+          "score": 0.2801,
           "shared": [
             "manipulation",
             "vla",
@@ -15504,7 +15502,7 @@
       "related": [
         {
           "id": "6bb14bb5ffda",
-          "score": 0.2968,
+          "score": 0.2957,
           "shared": [
             "manipulation",
             "vla",
@@ -15514,7 +15512,7 @@
         },
         {
           "id": "dc4519f9f5de",
-          "score": 0.2956,
+          "score": 0.294,
           "shared": [
             "manipulation",
             "vla",
@@ -15524,7 +15522,7 @@
         },
         {
           "id": "d52d9313e9ff",
-          "score": 0.285,
+          "score": 0.2836,
           "shared": [
             "manipulation",
             "vla",
@@ -15534,7 +15532,7 @@
         },
         {
           "id": "023d509ab1fb",
-          "score": 0.2808,
+          "score": 0.2799,
           "shared": [
             "manipulation",
             "vla",
@@ -15544,7 +15542,7 @@
         },
         {
           "id": "9b99eec315a2",
-          "score": 0.2765,
+          "score": 0.2751,
           "shared": [
             "manipulation",
             "vla",
@@ -15554,7 +15552,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2736,
+          "score": 0.2723,
           "shared": [
             "manipulation",
             "vla",
@@ -15766,7 +15764,7 @@
         },
         {
           "id": "cde72c7bfbbe",
-          "score": 0.2538,
+          "score": 0.2536,
           "shared": [
             "locomotion",
             "rl",
@@ -15888,7 +15886,7 @@
         },
         {
           "id": "334bde1459ae",
-          "score": 0.2442,
+          "score": 0.2443,
           "shared": [
             "locomotion",
             "rl",
@@ -15909,7 +15907,7 @@
         },
         {
           "id": "9e77773ef8ee",
-          "score": 0.2268,
+          "score": 0.2269,
           "shared": [
             "locomotion",
             "rl",
@@ -15988,16 +15986,6 @@
           ]
         },
         {
-          "id": "ebb918baa301",
-          "score": 0.2765,
-          "shared": [
-            "manipulation",
-            "vla",
-            "vision",
-            "language"
-          ]
-        },
-        {
           "id": "b7b0e6ae2885",
           "score": 0.2763,
           "shared": [
@@ -16015,6 +16003,16 @@
             "manipulation",
             "vla",
             "bimanual",
+            "vision",
+            "language"
+          ]
+        },
+        {
+          "id": "ebb918baa301",
+          "score": 0.2751,
+          "shared": [
+            "manipulation",
+            "vla",
             "vision",
             "language"
           ]
@@ -16097,7 +16095,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.2724,
+          "score": 0.2709,
           "shared": [
             "vla",
             "vision",
@@ -16106,7 +16104,7 @@
         },
         {
           "id": "a025156ff12e",
-          "score": 0.2688,
+          "score": 0.2689,
           "shared": [
             "vla",
             "vision",
@@ -16115,7 +16113,7 @@
         },
         {
           "id": "2eea4fdfcb3f",
-          "score": 0.2628,
+          "score": 0.2624,
           "shared": [
             "vla",
             "vision",
@@ -16133,7 +16131,7 @@
         },
         {
           "id": "e5e0ea460833",
-          "score": 0.2541,
+          "score": 0.254,
           "shared": [
             "vla",
             "vision",
@@ -16220,7 +16218,7 @@
       "related": [
         {
           "id": "234a0f375dca",
-          "score": 0.2865,
+          "score": 0.2866,
           "shared": [
             "in_hand",
             "rl",
@@ -16232,7 +16230,7 @@
         },
         {
           "id": "01f4e6a501a5",
-          "score": 0.2801,
+          "score": 0.2802,
           "shared": [
             "grasp",
             "in_hand",
@@ -16244,7 +16242,7 @@
         },
         {
           "id": "c465ccb63b12",
-          "score": 0.2789,
+          "score": 0.2792,
           "shared": [
             "grasp",
             "imitation",
@@ -16268,7 +16266,7 @@
         },
         {
           "id": "fc24470329b8",
-          "score": 0.2644,
+          "score": 0.2645,
           "shared": [
             "in_hand",
             "rl",
@@ -16343,7 +16341,7 @@
       "related": [
         {
           "id": "ebb918baa301",
-          "score": 0.2968,
+          "score": 0.2957,
           "shared": [
             "manipulation",
             "vla",
@@ -16363,7 +16361,7 @@
         },
         {
           "id": "d52d9313e9ff",
-          "score": 0.2848,
+          "score": 0.2849,
           "shared": [
             "manipulation",
             "vla",
@@ -16373,7 +16371,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2649,
+          "score": 0.2648,
           "shared": [
             "manipulation",
             "vla",
@@ -16479,7 +16477,7 @@
         },
         {
           "id": "54d78cd9b122",
-          "score": 0.206,
+          "score": 0.2061,
           "shared": [
             "vision",
             "tactile"
@@ -16487,7 +16485,7 @@
         },
         {
           "id": "285ac43395dc",
-          "score": 0.2041,
+          "score": 0.2042,
           "shared": [
             "vision",
             "tactile"
@@ -16568,7 +16566,7 @@
         },
         {
           "id": "53f65adebea0",
-          "score": 0.1735,
+          "score": 0.1738,
           "shared": [
             "vision",
             "language"
@@ -16576,7 +16574,7 @@
         },
         {
           "id": "e5e0ea460833",
-          "score": 0.1718,
+          "score": 0.1724,
           "shared": [
             "vision",
             "language"
@@ -16584,7 +16582,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.1674,
+          "score": 0.1665,
           "shared": [
             "vision",
             "language"
@@ -16696,7 +16694,7 @@
         },
         {
           "id": "285ac43395dc",
-          "score": 0.2294,
+          "score": 0.2295,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -16788,7 +16786,7 @@
         },
         {
           "id": "356eb18341b1",
-          "score": 0.2672,
+          "score": 0.2673,
           "shared": [
             "grasp",
             "imitation",
@@ -16799,7 +16797,7 @@
         },
         {
           "id": "09cd71c6767d",
-          "score": 0.2522,
+          "score": 0.2524,
           "shared": [
             "dexterous_hand",
             "vision",
@@ -16828,7 +16826,7 @@
         },
         {
           "id": "90cb4381b32d",
-          "score": 0.2018,
+          "score": 0.2019,
           "shared": [
             "grasp",
             "imitation",
@@ -16897,7 +16895,7 @@
         },
         {
           "id": "80baa8a5ed7e",
-          "score": 0.1935,
+          "score": 0.1937,
           "shared": [
             "dexterous_hand"
           ]
@@ -16912,7 +16910,7 @@
         },
         {
           "id": "828fca0794c2",
-          "score": 0.1867,
+          "score": 0.1868,
           "shared": [
             "manipulation",
             "dexterous_hand"
@@ -17048,7 +17046,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.2329,
+          "score": 0.233,
           "shared": [
             "manipulation",
             "sim2real",
@@ -17059,7 +17057,7 @@
         },
         {
           "id": "b6fa1984302b",
-          "score": 0.2278,
+          "score": 0.2277,
           "shared": [
             "generative_policy",
             "sim2real",
@@ -17117,7 +17115,7 @@
       "related": [
         {
           "id": "c538063d4e18",
-          "score": 0.292,
+          "score": 0.2921,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -17135,7 +17133,7 @@
         },
         {
           "id": "76f0dccd769a",
-          "score": 0.277,
+          "score": 0.2771,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -17236,7 +17234,7 @@
         },
         {
           "id": "20f950ab618e",
-          "score": 0.1653,
+          "score": 0.1652,
           "shared": [
             "rl"
           ]
@@ -17326,7 +17324,7 @@
         },
         {
           "id": "f3fb46945019",
-          "score": 0.3086,
+          "score": 0.3085,
           "shared": [
             "sim2real",
             "dexterous_hand",
@@ -17569,7 +17567,7 @@
         },
         {
           "id": "8360ceead094",
-          "score": 0.1492,
+          "score": 0.149,
           "shared": [
             "design"
           ]
@@ -17644,7 +17642,7 @@
       "related": [
         {
           "id": "5ba5e325bfdd",
-          "score": 0.3652,
+          "score": 0.3651,
           "shared": [
             "manipulation",
             "rl",
@@ -17776,7 +17774,7 @@
         },
         {
           "id": "c3ba0846f49e",
-          "score": 0.2092,
+          "score": 0.2093,
           "shared": [
             "manipulation",
             "human_video",
@@ -17785,7 +17783,7 @@
         },
         {
           "id": "d75c9c36c685",
-          "score": 0.2034,
+          "score": 0.2032,
           "shared": [
             "generative_policy",
             "human_video"
@@ -17793,7 +17791,7 @@
         },
         {
           "id": "6075bb29a07b",
-          "score": 0.19,
+          "score": 0.1901,
           "shared": [
             "manipulation"
           ]
@@ -17809,7 +17807,7 @@
         },
         {
           "id": "16b4cd88127b",
-          "score": 0.1489,
+          "score": 0.149,
           "shared": [
             "manipulation",
             "human_video",
@@ -17876,7 +17874,7 @@
       "related": [
         {
           "id": "ab7e369d0b64",
-          "score": 0.2875,
+          "score": 0.2877,
           "shared": [
             "imitation",
             "human_video"
@@ -17903,7 +17901,7 @@
         },
         {
           "id": "e8a4069565ea",
-          "score": 0.2034,
+          "score": 0.2032,
           "shared": [
             "generative_policy",
             "human_video"
@@ -17911,7 +17909,7 @@
         },
         {
           "id": "da55e3bb4e5f",
-          "score": 0.184,
+          "score": 0.1841,
           "shared": [
             "imitation",
             "generative_policy",
@@ -17920,7 +17918,7 @@
         },
         {
           "id": "cbe6293c4453",
-          "score": 0.1784,
+          "score": 0.1785,
           "shared": [
             "imitation",
             "human_video"
@@ -17970,7 +17968,7 @@
       "related": [
         {
           "id": "15a299f17498",
-          "score": 0.2204,
+          "score": 0.2203,
           "shared": [
             "representation",
             "human_video"
@@ -17978,14 +17976,14 @@
         },
         {
           "id": "ab7e369d0b64",
-          "score": 0.1922,
+          "score": 0.1921,
           "shared": [
             "human_video"
           ]
         },
         {
           "id": "88664654e0d0",
-          "score": 0.181,
+          "score": 0.1809,
           "shared": [
             "human_video"
           ]
@@ -18070,7 +18068,7 @@
       "related": [
         {
           "id": "264a1bb5dfbe",
-          "score": 0.282,
+          "score": 0.2818,
           "shared": [
             "in_hand",
             "rl",
@@ -18091,7 +18089,7 @@
         },
         {
           "id": "01f4e6a501a5",
-          "score": 0.2676,
+          "score": 0.2674,
           "shared": [
             "grasp",
             "in_hand",
@@ -18207,7 +18205,7 @@
         },
         {
           "id": "c098af6f9ba2",
-          "score": 0.2155,
+          "score": 0.2154,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -18306,7 +18304,7 @@
       "related": [
         {
           "id": "1788c6c5b5f4",
-          "score": 0.3114,
+          "score": 0.3115,
           "shared": [
             "manipulation",
             "rl",
@@ -18362,7 +18360,7 @@
         },
         {
           "id": "f223bb245c12",
-          "score": 0.2615,
+          "score": 0.2614,
           "shared": [
             "manipulation",
             "rl",
@@ -18648,7 +18646,7 @@
         },
         {
           "id": "bedcbb2393a5",
-          "score": 0.2802,
+          "score": 0.2801,
           "shared": [
             "manipulation",
             "vla",
@@ -18674,7 +18672,7 @@
         },
         {
           "id": "75c75b12ca45",
-          "score": 0.2687,
+          "score": 0.2686,
           "shared": [
             "manipulation",
             "vla",
@@ -18686,7 +18684,7 @@
         },
         {
           "id": "2910b38ffdef",
-          "score": 0.2673,
+          "score": 0.2674,
           "shared": [
             "manipulation",
             "vla",
@@ -18698,7 +18696,7 @@
         },
         {
           "id": "c57e481f3b43",
-          "score": 0.2627,
+          "score": 0.2626,
           "shared": [
             "manipulation",
             "vla",
@@ -18790,7 +18788,7 @@
         },
         {
           "id": "9e6b717cf17a",
-          "score": 0.2801,
+          "score": 0.2802,
           "shared": [
             "grasp",
             "in_hand",
@@ -18802,7 +18800,7 @@
         },
         {
           "id": "11fbdc4c86ca",
-          "score": 0.2778,
+          "score": 0.2777,
           "shared": [
             "grasp",
             "in_hand",
@@ -18814,7 +18812,7 @@
         },
         {
           "id": "c2d20ab65ee2",
-          "score": 0.2676,
+          "score": 0.2674,
           "shared": [
             "grasp",
             "in_hand",
@@ -18825,7 +18823,7 @@
         },
         {
           "id": "264a1bb5dfbe",
-          "score": 0.2609,
+          "score": 0.2608,
           "shared": [
             "in_hand",
             "rl",
@@ -18836,7 +18834,7 @@
         },
         {
           "id": "ad6416c562fc",
-          "score": 0.2488,
+          "score": 0.2487,
           "shared": [
             "in_hand",
             "rl",
@@ -18927,7 +18925,7 @@
         },
         {
           "id": "ef68f512c4df",
-          "score": 0.2414,
+          "score": 0.2415,
           "shared": [
             "manipulation",
             "rl",
@@ -18949,7 +18947,7 @@
         },
         {
           "id": "615ffd906e36",
-          "score": 0.2306,
+          "score": 0.2307,
           "shared": [
             "manipulation",
             "rl",
@@ -18959,11 +18957,12 @@
           ]
         },
         {
-          "id": "5ab1bbf96884",
-          "score": 0.2241,
+          "id": "71ccf0edebe3",
+          "score": 0.2242,
           "shared": [
             "manipulation",
             "rl",
+            "sim2real",
             "dexterous_hand",
             "simulation"
           ]
@@ -19070,7 +19069,7 @@
         },
         {
           "id": "1788c6c5b5f4",
-          "score": 0.2547,
+          "score": 0.2548,
           "shared": [
             "manipulation",
             "rl",
@@ -19225,7 +19224,7 @@
         },
         {
           "id": "8b313c23aeae",
-          "score": 0.2197,
+          "score": 0.2198,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -19286,7 +19285,7 @@
       "related": [
         {
           "id": "5425cba54dd6",
-          "score": 0.2926,
+          "score": 0.2927,
           "shared": [
             "locomotion",
             "rl",
@@ -19304,7 +19303,7 @@
         },
         {
           "id": "334bde1459ae",
-          "score": 0.2568,
+          "score": 0.2569,
           "shared": [
             "locomotion",
             "rl",
@@ -19331,7 +19330,7 @@
         },
         {
           "id": "d271b9594227",
-          "score": 0.2329,
+          "score": 0.233,
           "shared": [
             "locomotion",
             "rl",
@@ -19392,7 +19391,7 @@
       "related": [
         {
           "id": "88d5026b8a8c",
-          "score": 0.2878,
+          "score": 0.2877,
           "shared": [
             "manipulation",
             "tactile",
@@ -19429,7 +19428,7 @@
         },
         {
           "id": "3c7ecd104f87",
-          "score": 0.2312,
+          "score": 0.2311,
           "shared": [
             "manipulation",
             "tactile",
@@ -19438,7 +19437,7 @@
         },
         {
           "id": "f96255a2098b",
-          "score": 0.2214,
+          "score": 0.2215,
           "shared": [
             "dexterous_hand",
             "tactile",
@@ -19531,19 +19530,19 @@
       ],
       "related": [
         {
-          "id": "5154f13a5390",
+          "id": "52f408326cda",
           "score": 0.2317,
           "shared": [
             "grasp",
+            "generative_policy",
             "dexterous_hand"
           ]
         },
         {
-          "id": "52f408326cda",
+          "id": "5154f13a5390",
           "score": 0.2316,
           "shared": [
             "grasp",
-            "generative_policy",
             "dexterous_hand"
           ]
         },
@@ -19557,21 +19556,21 @@
           ]
         },
         {
+          "id": "f9c7934d7547",
+          "score": 0.2142,
+          "shared": [
+            "grasp",
+            "rl",
+            "generative_policy",
+            "dexterous_hand"
+          ]
+        },
+        {
           "id": "c2d20ab65ee2",
           "score": 0.2142,
           "shared": [
             "grasp",
             "rl",
-            "dexterous_hand"
-          ]
-        },
-        {
-          "id": "f9c7934d7547",
-          "score": 0.2141,
-          "shared": [
-            "grasp",
-            "rl",
-            "generative_policy",
             "dexterous_hand"
           ]
         },
@@ -19638,7 +19637,7 @@
       "related": [
         {
           "id": "dc4519f9f5de",
-          "score": 0.2454,
+          "score": 0.2455,
           "shared": [
             "manipulation",
             "vla",
@@ -19657,7 +19656,7 @@
         },
         {
           "id": "8b313c23aeae",
-          "score": 0.2126,
+          "score": 0.2127,
           "shared": [
             "manipulation",
             "vla",
@@ -19747,7 +19746,7 @@
         },
         {
           "id": "c1f7b12b3017",
-          "score": 0.2926,
+          "score": 0.2927,
           "shared": [
             "locomotion",
             "rl",
@@ -19859,7 +19858,7 @@
       "related": [
         {
           "id": "2910b38ffdef",
-          "score": 0.3183,
+          "score": 0.3184,
           "shared": [
             "manipulation",
             "vla",
@@ -19913,7 +19912,7 @@
         },
         {
           "id": "bedcbb2393a5",
-          "score": 0.2448,
+          "score": 0.2447,
           "shared": [
             "manipulation",
             "vla",
@@ -19987,7 +19986,7 @@
         },
         {
           "id": "22d267a3875c",
-          "score": 0.1904,
+          "score": 0.1906,
           "shared": [
             "world_model"
           ]
@@ -20001,7 +20000,7 @@
         },
         {
           "id": "8811c4a07404",
-          "score": 0.1716,
+          "score": 0.1715,
           "shared": [
             "rl"
           ]
@@ -20098,7 +20097,7 @@
         },
         {
           "id": "d9cb767c9ad0",
-          "score": 0.2699,
+          "score": 0.2698,
           "shared": [
             "vla",
             "world_model",
@@ -20108,7 +20107,7 @@
         },
         {
           "id": "a469969fe36c",
-          "score": 0.2622,
+          "score": 0.2621,
           "shared": [
             "world_model",
             "vision"
@@ -20168,7 +20167,7 @@
       "related": [
         {
           "id": "2b9a2ebdf89f",
-          "score": 0.2278,
+          "score": 0.2279,
           "shared": [
             "locomotion",
             "humanoid"
@@ -20186,7 +20185,7 @@
         },
         {
           "id": "4781a9441172",
-          "score": 0.2217,
+          "score": 0.2218,
           "shared": [
             "locomotion",
             "imitation",
@@ -20302,7 +20301,7 @@
         },
         {
           "id": "17440b2ce07b",
-          "score": 0.2272,
+          "score": 0.2271,
           "shared": [
             "dexterous_hand",
             "tactile"
@@ -20310,7 +20309,7 @@
         },
         {
           "id": "80baa8a5ed7e",
-          "score": 0.2186,
+          "score": 0.2187,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -20381,7 +20380,7 @@
       "related": [
         {
           "id": "17440b2ce07b",
-          "score": 0.3114,
+          "score": 0.3115,
           "shared": [
             "manipulation",
             "rl",
@@ -20392,7 +20391,7 @@
         },
         {
           "id": "5ba5e325bfdd",
-          "score": 0.2812,
+          "score": 0.2813,
           "shared": [
             "manipulation",
             "rl",
@@ -20436,7 +20435,7 @@
         },
         {
           "id": "16b4cd88127b",
-          "score": 0.2607,
+          "score": 0.2608,
           "shared": [
             "manipulation",
             "rl",
@@ -20500,7 +20499,7 @@
       "related": [
         {
           "id": "d6bc21f6140c",
-          "score": 0.3266,
+          "score": 0.3267,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -20520,7 +20519,7 @@
         },
         {
           "id": "522c3da19f23",
-          "score": 0.292,
+          "score": 0.2921,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -20529,7 +20528,7 @@
         },
         {
           "id": "285ac43395dc",
-          "score": 0.2873,
+          "score": 0.2874,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -20539,7 +20538,7 @@
         },
         {
           "id": "8b313c23aeae",
-          "score": 0.2837,
+          "score": 0.2838,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -20549,7 +20548,7 @@
         },
         {
           "id": "76f0dccd769a",
-          "score": 0.2829,
+          "score": 0.283,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -20616,14 +20615,14 @@
         },
         {
           "id": "199d513c1e2f",
-          "score": 0.1968,
+          "score": 0.1969,
           "shared": [
             "rl"
           ]
         },
         {
           "id": "20f950ab618e",
-          "score": 0.1883,
+          "score": 0.1881,
           "shared": [
             "rl"
           ]
@@ -20702,7 +20701,7 @@
       "related": [
         {
           "id": "11fbdc4c86ca",
-          "score": 0.3091,
+          "score": 0.3093,
           "shared": [
             "grasp",
             "sim2real",
@@ -20744,7 +20743,7 @@
         },
         {
           "id": "1788c6c5b5f4",
-          "score": 0.2404,
+          "score": 0.2405,
           "shared": [
             "sim2real",
             "dexterous_hand",
@@ -20819,7 +20818,7 @@
         },
         {
           "id": "a7005a10fea9",
-          "score": 0.1847,
+          "score": 0.1842,
           "shared": [
             "assembly",
             "rl"
@@ -20827,7 +20826,7 @@
         },
         {
           "id": "ce889227443f",
-          "score": 0.1822,
+          "score": 0.1818,
           "shared": [
             "rl",
             "dexterous_hand"
@@ -20844,14 +20843,14 @@
         },
         {
           "id": "7ca3d83d3b70",
-          "score": 0.1502,
+          "score": 0.1503,
           "shared": [
             "rl"
           ]
         },
         {
           "id": "f656acde39fc",
-          "score": 0.1495,
+          "score": 0.1496,
           "shared": [
             "assembly",
             "rl",
@@ -20933,7 +20932,7 @@
         },
         {
           "id": "334bde1459ae",
-          "score": 0.2573,
+          "score": 0.2574,
           "shared": [
             "locomotion",
             "sim2real",
@@ -21029,7 +21028,7 @@
       "related": [
         {
           "id": "a199e45d177b",
-          "score": 0.2942,
+          "score": 0.2941,
           "shared": [
             "manipulation",
             "sim2real",
@@ -21080,7 +21079,7 @@
         },
         {
           "id": "ab7e369d0b64",
-          "score": 0.2115,
+          "score": 0.2116,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -21156,7 +21155,7 @@
         },
         {
           "id": "023d509ab1fb",
-          "score": 0.2946,
+          "score": 0.2947,
           "shared": [
             "manipulation",
             "vla",
@@ -21176,7 +21175,7 @@
         },
         {
           "id": "b7b0e6ae2885",
-          "score": 0.2891,
+          "score": 0.2892,
           "shared": [
             "manipulation",
             "imitation",
@@ -21186,8 +21185,8 @@
           ]
         },
         {
-          "id": "ebb918baa301",
-          "score": 0.285,
+          "id": "6bb14bb5ffda",
+          "score": 0.2849,
           "shared": [
             "manipulation",
             "vla",
@@ -21196,8 +21195,8 @@
           ]
         },
         {
-          "id": "6bb14bb5ffda",
-          "score": 0.2848,
+          "id": "ebb918baa301",
+          "score": 0.2836,
           "shared": [
             "manipulation",
             "vla",
@@ -21271,7 +21270,7 @@
       "related": [
         {
           "id": "f54f7c6bffb4",
-          "score": 0.2915,
+          "score": 0.2916,
           "shared": [
             "manipulation",
             "vla",
@@ -21295,7 +21294,7 @@
         },
         {
           "id": "d7245d20808c",
-          "score": 0.2427,
+          "score": 0.2428,
           "shared": [
             "manipulation",
             "vla",
@@ -21421,7 +21420,7 @@
         },
         {
           "id": "f223bb245c12",
-          "score": 0.3038,
+          "score": 0.3037,
           "shared": [
             "manipulation",
             "retargeting",
@@ -21444,7 +21443,7 @@
         },
         {
           "id": "8fcb2d661e6d",
-          "score": 0.3002,
+          "score": 0.3003,
           "shared": [
             "manipulation",
             "retargeting",
@@ -21454,7 +21453,7 @@
         },
         {
           "id": "e7d6900606dc",
-          "score": 0.2942,
+          "score": 0.2941,
           "shared": [
             "manipulation",
             "sim2real",
@@ -21465,7 +21464,7 @@
         },
         {
           "id": "195461a7f838",
-          "score": 0.2773,
+          "score": 0.2774,
           "shared": [
             "retargeting",
             "dexterous_hand",
@@ -21532,7 +21531,7 @@
         },
         {
           "id": "b38eb62e913e",
-          "score": 0.2069,
+          "score": 0.2068,
           "shared": [
             "deformable",
             "simulation"
@@ -21540,7 +21539,7 @@
         },
         {
           "id": "995170b80e81",
-          "score": 0.1567,
+          "score": 0.1565,
           "shared": [
             "imitation",
             "simulation"
@@ -21634,7 +21633,7 @@
           ]
         },
         {
-          "id": "ebb918baa301",
+          "id": "b1e094aac4a1",
           "score": 0.2436,
           "shared": [
             "vla",
@@ -21643,8 +21642,8 @@
           ]
         },
         {
-          "id": "b1e094aac4a1",
-          "score": 0.2436,
+          "id": "ebb918baa301",
+          "score": 0.2421,
           "shared": [
             "vla",
             "vision",
@@ -21830,7 +21829,7 @@
       "related": [
         {
           "id": "dbf87959b93b",
-          "score": 0.3077,
+          "score": 0.3078,
           "shared": [
             "manipulation",
             "vla",
@@ -21879,7 +21878,7 @@
         },
         {
           "id": "8b313c23aeae",
-          "score": 0.2659,
+          "score": 0.266,
           "shared": [
             "manipulation",
             "vla",
@@ -21965,7 +21964,7 @@
       "related": [
         {
           "id": "ad6416c562fc",
-          "score": 0.3939,
+          "score": 0.3938,
           "shared": [
             "in_hand",
             "rl",
@@ -21989,7 +21988,7 @@
         },
         {
           "id": "fc24470329b8",
-          "score": 0.3023,
+          "score": 0.3024,
           "shared": [
             "in_hand",
             "rl",
@@ -22001,7 +22000,7 @@
         },
         {
           "id": "9e6b717cf17a",
-          "score": 0.2865,
+          "score": 0.2866,
           "shared": [
             "in_hand",
             "rl",
@@ -22089,7 +22088,7 @@
       "related": [
         {
           "id": "a199e45d177b",
-          "score": 0.3002,
+          "score": 0.3003,
           "shared": [
             "manipulation",
             "retargeting",
@@ -22099,7 +22098,7 @@
         },
         {
           "id": "ab7e369d0b64",
-          "score": 0.2236,
+          "score": 0.2237,
           "shared": [
             "manipulation",
             "human_video"
@@ -22107,7 +22106,7 @@
         },
         {
           "id": "cbe6293c4453",
-          "score": 0.2211,
+          "score": 0.2212,
           "shared": [
             "manipulation",
             "vision",
@@ -22116,7 +22115,7 @@
         },
         {
           "id": "16b4cd88127b",
-          "score": 0.2108,
+          "score": 0.2109,
           "shared": [
             "manipulation",
             "retargeting",
@@ -22126,7 +22125,7 @@
         },
         {
           "id": "75c75b12ca45",
-          "score": 0.2092,
+          "score": 0.209,
           "shared": [
             "manipulation",
             "vision",
@@ -22135,7 +22134,7 @@
         },
         {
           "id": "195461a7f838",
-          "score": 0.207,
+          "score": 0.2071,
           "shared": [
             "retargeting",
             "vision",
@@ -22205,7 +22204,7 @@
         },
         {
           "id": "857287e0a5ab",
-          "score": 0.2122,
+          "score": 0.2121,
           "shared": [
             "rl",
             "sim2real",
@@ -22224,7 +22223,7 @@
         },
         {
           "id": "ae1f2abd67cc",
-          "score": 0.1998,
+          "score": 0.1997,
           "shared": [
             "locomotion",
             "rl",
@@ -22234,7 +22233,7 @@
         },
         {
           "id": "234a0f375dca",
-          "score": 0.1994,
+          "score": 0.1995,
           "shared": [
             "rl",
             "sim2real",
@@ -22345,7 +22344,7 @@
         },
         {
           "id": "023d509ab1fb",
-          "score": 0.2741,
+          "score": 0.2742,
           "shared": [
             "manipulation",
             "vla",
@@ -22368,7 +22367,7 @@
         },
         {
           "id": "bedcbb2393a5",
-          "score": 0.2649,
+          "score": 0.265,
           "shared": [
             "manipulation",
             "vla",
@@ -22502,7 +22501,7 @@
         },
         {
           "id": "da55e3bb4e5f",
-          "score": 0.2278,
+          "score": 0.2277,
           "shared": [
             "generative_policy",
             "sim2real",
@@ -22592,7 +22591,7 @@
       "related": [
         {
           "id": "ef68f512c4df",
-          "score": 0.3652,
+          "score": 0.3651,
           "shared": [
             "manipulation",
             "rl",
@@ -22627,7 +22626,7 @@
         },
         {
           "id": "1788c6c5b5f4",
-          "score": 0.2812,
+          "score": 0.2813,
           "shared": [
             "manipulation",
             "rl",
@@ -22746,7 +22745,7 @@
         },
         {
           "id": "e7543107d325",
-          "score": 0.2643,
+          "score": 0.2644,
           "shared": [
             "manipulation",
             "generative_policy",
@@ -22776,7 +22775,7 @@
         },
         {
           "id": "bedcbb2393a5",
-          "score": 0.2475,
+          "score": 0.2476,
           "shared": [
             "manipulation",
             "generative_policy",
@@ -22884,7 +22883,7 @@
         },
         {
           "id": "9d7596e57dc0",
-          "score": 0.3183,
+          "score": 0.3184,
           "shared": [
             "manipulation",
             "vla",
@@ -22984,7 +22983,7 @@
       "related": [
         {
           "id": "cd6a943ab35b",
-          "score": 0.2915,
+          "score": 0.2916,
           "shared": [
             "manipulation",
             "vla",
@@ -23117,7 +23116,7 @@
       "related": [
         {
           "id": "f96255a2098b",
-          "score": 0.2487,
+          "score": 0.2489,
           "shared": [
             "rl",
             "sim2real",
@@ -23138,7 +23137,7 @@
         },
         {
           "id": "fc24470329b8",
-          "score": 0.227,
+          "score": 0.2273,
           "shared": [
             "rl",
             "sim2real",
@@ -23149,7 +23148,7 @@
         },
         {
           "id": "285ac43395dc",
-          "score": 0.2186,
+          "score": 0.2187,
           "shared": [
             "manipulation",
             "vision",
@@ -23236,7 +23235,7 @@
         },
         {
           "id": "7825ffb9cfe5",
-          "score": 0.1767,
+          "score": 0.1766,
           "shared": [
             "long_horizon",
             "vla"
@@ -23253,14 +23252,14 @@
         },
         {
           "id": "22d267a3875c",
-          "score": 0.1569,
+          "score": 0.1567,
           "shared": [
             "representation"
           ]
         },
         {
           "id": "4ac9027be283",
-          "score": 0.1561,
+          "score": 0.1563,
           "shared": [
             "imitation",
             "vla"
@@ -23268,7 +23267,7 @@
         },
         {
           "id": "7aa75ea358b8",
-          "score": 0.1441,
+          "score": 0.1439,
           "shared": [
             "long_horizon"
           ]
@@ -23322,7 +23321,7 @@
       "related": [
         {
           "id": "0185a87289d0",
-          "score": 0.2784,
+          "score": 0.2785,
           "shared": [
             "manipulation",
             "rl",
@@ -23331,7 +23330,7 @@
         },
         {
           "id": "caf7147e5918",
-          "score": 0.2474,
+          "score": 0.2475,
           "shared": [
             "manipulation",
             "rl",
@@ -23340,7 +23339,7 @@
         },
         {
           "id": "5ab1bbf96884",
-          "score": 0.2427,
+          "score": 0.2428,
           "shared": [
             "manipulation",
             "rl",
@@ -23349,7 +23348,7 @@
         },
         {
           "id": "1788c6c5b5f4",
-          "score": 0.2326,
+          "score": 0.2327,
           "shared": [
             "manipulation",
             "rl",
@@ -23358,7 +23357,7 @@
         },
         {
           "id": "b1f186f47428",
-          "score": 0.2236,
+          "score": 0.2237,
           "shared": [
             "manipulation",
             "rl",
@@ -23367,7 +23366,7 @@
         },
         {
           "id": "c098af6f9ba2",
-          "score": 0.2098,
+          "score": 0.2099,
           "shared": [
             "manipulation",
             "rl",
@@ -23449,7 +23448,7 @@
         },
         {
           "id": "a199e45d177b",
-          "score": 0.2631,
+          "score": 0.2632,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -23490,7 +23489,7 @@
         },
         {
           "id": "8fcb2d661e6d",
-          "score": 0.2211,
+          "score": 0.2212,
           "shared": [
             "manipulation",
             "vision",
@@ -23601,7 +23600,7 @@
         },
         {
           "id": "c57e481f3b43",
-          "score": 0.2398,
+          "score": 0.24,
           "shared": [
             "vla",
             "vision",
@@ -23610,11 +23609,13 @@
           ]
         },
         {
-          "id": "ebb918baa301",
-          "score": 0.2381,
+          "id": "3bef8fac9164",
+          "score": 0.2371,
           "shared": [
             "vla",
+            "generative_policy",
             "vision",
+            "human_video",
             "language"
           ]
         }
@@ -23688,7 +23689,7 @@
         },
         {
           "id": "d75c9c36c685",
-          "score": 0.2875,
+          "score": 0.2877,
           "shared": [
             "imitation",
             "human_video"
@@ -23705,7 +23706,7 @@
         },
         {
           "id": "8fcb2d661e6d",
-          "score": 0.2236,
+          "score": 0.2237,
           "shared": [
             "manipulation",
             "human_video"
@@ -23713,7 +23714,7 @@
         },
         {
           "id": "429f0851e898",
-          "score": 0.2179,
+          "score": 0.218,
           "shared": [
             "manipulation",
             "imitation",
@@ -23800,7 +23801,7 @@
         },
         {
           "id": "c538063d4e18",
-          "score": 0.2837,
+          "score": 0.2838,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -23810,7 +23811,7 @@
         },
         {
           "id": "58a8deb79124",
-          "score": 0.2714,
+          "score": 0.2712,
           "shared": [
             "manipulation",
             "vla",
@@ -23830,7 +23831,7 @@
         },
         {
           "id": "09cd71c6767d",
-          "score": 0.2659,
+          "score": 0.266,
           "shared": [
             "manipulation",
             "vla",
@@ -23920,7 +23921,7 @@
         },
         {
           "id": "634fd2a6460c",
-          "score": 0.2317,
+          "score": 0.2316,
           "shared": [
             "grasp",
             "dexterous_hand"
@@ -23928,7 +23929,7 @@
         },
         {
           "id": "f3fb46945019",
-          "score": 0.2154,
+          "score": 0.2153,
           "shared": [
             "grasp",
             "dexterous_hand",
@@ -24023,7 +24024,7 @@
         },
         {
           "id": "c538063d4e18",
-          "score": 0.2873,
+          "score": 0.2874,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -24150,7 +24151,7 @@
         },
         {
           "id": "c16209038a6d",
-          "score": 0.1716,
+          "score": 0.1717,
           "shared": [
             "in_hand",
             "dexterous_hand",
@@ -24159,7 +24160,7 @@
         },
         {
           "id": "f656acde39fc",
-          "score": 0.1689,
+          "score": 0.1688,
           "shared": [
             "in_hand",
             "dexterous_hand",
@@ -24168,7 +24169,7 @@
         },
         {
           "id": "356eb18341b1",
-          "score": 0.1639,
+          "score": 0.164,
           "shared": [
             "in_hand",
             "dexterous_hand",
@@ -24261,7 +24262,7 @@
         },
         {
           "id": "53f65adebea0",
-          "score": 0.1922,
+          "score": 0.1921,
           "shared": [
             "world_model",
             "vision"
@@ -24395,7 +24396,7 @@
         },
         {
           "id": "269f5d2a62c3",
-          "score": 0.2257,
+          "score": 0.2256,
           "shared": [
             "manipulation",
             "rl",
@@ -24415,7 +24416,7 @@
         },
         {
           "id": "17440b2ce07b",
-          "score": 0.1982,
+          "score": 0.1981,
           "shared": [
             "manipulation",
             "rl",
@@ -24498,7 +24499,7 @@
       "related": [
         {
           "id": "114163bc9e5f",
-          "score": 0.2524,
+          "score": 0.2523,
           "shared": [
             "locomotion",
             "imitation",
@@ -24520,7 +24521,7 @@
         },
         {
           "id": "48ecea43c425",
-          "score": 0.2217,
+          "score": 0.2218,
           "shared": [
             "locomotion",
             "imitation",
@@ -24529,7 +24530,7 @@
         },
         {
           "id": "c5f4869725d3",
-          "score": 0.2141,
+          "score": 0.2142,
           "shared": [
             "imitation",
             "dexterous_hand",
@@ -24613,7 +24614,7 @@
         },
         {
           "id": "885d0761c5aa",
-          "score": 0.1813,
+          "score": 0.1812,
           "shared": [
             "manipulation",
             "imitation"
@@ -24621,7 +24622,7 @@
         },
         {
           "id": "18f622aafe72",
-          "score": 0.1705,
+          "score": 0.1704,
           "shared": [
             "manipulation",
             "imitation",
@@ -24707,7 +24708,7 @@
         },
         {
           "id": "53f65adebea0",
-          "score": 0.2622,
+          "score": 0.2621,
           "shared": [
             "world_model",
             "vision"
@@ -24723,7 +24724,7 @@
         },
         {
           "id": "88664654e0d0",
-          "score": 0.2202,
+          "score": 0.2201,
           "shared": [
             "world_model"
           ]
@@ -24808,7 +24809,7 @@
       "related": [
         {
           "id": "c57e481f3b43",
-          "score": 0.3492,
+          "score": 0.3491,
           "shared": [
             "manipulation",
             "vla",
@@ -24832,7 +24833,7 @@
         },
         {
           "id": "435c28d7118d",
-          "score": 0.3193,
+          "score": 0.3194,
           "shared": [
             "manipulation",
             "vla",
@@ -24855,7 +24856,7 @@
         },
         {
           "id": "429f0851e898",
-          "score": 0.2687,
+          "score": 0.2686,
           "shared": [
             "manipulation",
             "vla",
@@ -24946,7 +24947,7 @@
         },
         {
           "id": "53f65adebea0",
-          "score": 0.2699,
+          "score": 0.2698,
           "shared": [
             "vla",
             "world_model",
@@ -24956,7 +24957,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.2675,
+          "score": 0.2662,
           "shared": [
             "manipulation",
             "vla",
@@ -24966,7 +24967,7 @@
         },
         {
           "id": "2910b38ffdef",
-          "score": 0.2555,
+          "score": 0.2556,
           "shared": [
             "manipulation",
             "vla",
@@ -25046,7 +25047,7 @@
         },
         {
           "id": "8d9e96abed7f",
-          "score": 0.1852,
+          "score": 0.1853,
           "shared": [
             "generative_policy",
             "bimanual"
@@ -25054,7 +25055,7 @@
         },
         {
           "id": "d75c9c36c685",
-          "score": 0.1556,
+          "score": 0.1557,
           "shared": [
             "generative_policy",
             "bimanual"
@@ -25125,7 +25126,7 @@
       "related": [
         {
           "id": "d52d9313e9ff",
-          "score": 0.2891,
+          "score": 0.2892,
           "shared": [
             "manipulation",
             "imitation",
@@ -25157,7 +25158,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.2558,
+          "score": 0.2543,
           "shared": [
             "manipulation",
             "vla",
@@ -25167,7 +25168,7 @@
         },
         {
           "id": "1534583203f2",
-          "score": 0.2344,
+          "score": 0.2346,
           "shared": [
             "vla",
             "vision",
@@ -25238,7 +25239,7 @@
       "related": [
         {
           "id": "bf5964cc5cf2",
-          "score": 0.1887,
+          "score": 0.1888,
           "shared": [
             "rl",
             "world_model"
@@ -25246,7 +25247,7 @@
         },
         {
           "id": "22d267a3875c",
-          "score": 0.1871,
+          "score": 0.187,
           "shared": [
             "world_model",
             "representation"
@@ -25262,7 +25263,7 @@
         },
         {
           "id": "ad096e4dc5cb",
-          "score": 0.1617,
+          "score": 0.1616,
           "shared": [
             "rl",
             "world_model"
@@ -25339,7 +25340,7 @@
       "related": [
         {
           "id": "c57e481f3b43",
-          "score": 0.2569,
+          "score": 0.2571,
           "shared": [
             "manipulation",
             "vision",
@@ -25385,7 +25386,7 @@
         },
         {
           "id": "83d4165a40e4",
-          "score": 0.1927,
+          "score": 0.1928,
           "shared": [
             "manipulation",
             "imitation",
@@ -25470,7 +25471,7 @@
         },
         {
           "id": "75c75b12ca45",
-          "score": 0.3193,
+          "score": 0.3194,
           "shared": [
             "manipulation",
             "vla",
@@ -25573,7 +25574,7 @@
       "related": [
         {
           "id": "4e1addd18ce2",
-          "score": 0.2255,
+          "score": 0.2254,
           "shared": [
             "vla"
           ]
@@ -25680,7 +25681,7 @@
         },
         {
           "id": "2910b38ffdef",
-          "score": 0.2703,
+          "score": 0.2701,
           "shared": [
             "vla",
             "generative_policy",
@@ -25700,7 +25701,7 @@
         },
         {
           "id": "7825ffb9cfe5",
-          "score": 0.2538,
+          "score": 0.2537,
           "shared": [
             "vla",
             "vision",
@@ -25709,7 +25710,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.2519,
+          "score": 0.2503,
           "shared": [
             "vla",
             "vision",
@@ -25718,7 +25719,7 @@
         },
         {
           "id": "4e1addd18ce2",
-          "score": 0.2422,
+          "score": 0.2421,
           "shared": [
             "vla",
             "vision",
@@ -25895,7 +25896,7 @@
         },
         {
           "id": "7825ffb9cfe5",
-          "score": 0.2512,
+          "score": 0.2513,
           "shared": [
             "vla",
             "vision",
@@ -25904,7 +25905,7 @@
         },
         {
           "id": "1534583203f2",
-          "score": 0.2202,
+          "score": 0.2201,
           "shared": [
             "vla",
             "vision",
@@ -25923,7 +25924,7 @@
         },
         {
           "id": "2eea4fdfcb3f",
-          "score": 0.2167,
+          "score": 0.2165,
           "shared": [
             "vla",
             "vision",
@@ -25997,7 +25998,7 @@
         },
         {
           "id": "8360ceead094",
-          "score": 0.1883,
+          "score": 0.1881,
           "shared": [
             "rl"
           ]
@@ -26068,7 +26069,7 @@
         },
         {
           "id": "88664654e0d0",
-          "score": 0.2868,
+          "score": 0.2866,
           "shared": [
             "world_model"
           ]
@@ -26083,7 +26084,7 @@
         },
         {
           "id": "a025156ff12e",
-          "score": 0.2284,
+          "score": 0.2285,
           "shared": [
             "language"
           ]
@@ -26178,7 +26179,7 @@
         },
         {
           "id": "d52d9313e9ff",
-          "score": 0.1802,
+          "score": 0.1803,
           "shared": [
             "manipulation",
             "vla"
@@ -26186,7 +26187,7 @@
         },
         {
           "id": "8811c4a07404",
-          "score": 0.1742,
+          "score": 0.1741,
           "shared": [
             "generative_policy"
           ]
@@ -26243,21 +26244,21 @@
       "related": [
         {
           "id": "d17075d4d331",
-          "score": 0.2868,
+          "score": 0.2866,
           "shared": [
             "world_model"
           ]
         },
         {
           "id": "a469969fe36c",
-          "score": 0.2202,
+          "score": 0.2201,
           "shared": [
             "world_model"
           ]
         },
         {
           "id": "83d4165a40e4",
-          "score": 0.1948,
+          "score": 0.1946,
           "shared": [
             "world_model",
             "human_video"
@@ -26265,21 +26266,21 @@
         },
         {
           "id": "77ce0c8a046f",
-          "score": 0.1844,
+          "score": 0.1843,
           "shared": [
             "human_video"
           ]
         },
         {
           "id": "285ca34f7bce",
-          "score": 0.181,
+          "score": 0.1809,
           "shared": [
             "human_video"
           ]
         },
         {
           "id": "435c28d7118d",
-          "score": 0.1783,
+          "score": 0.1782,
           "shared": [
             "human_video"
           ]
@@ -26333,14 +26334,14 @@
         },
         {
           "id": "b09aa5b8a9b3",
-          "score": 0.1742,
+          "score": 0.1741,
           "shared": [
             "generative_policy"
           ]
         },
         {
           "id": "6a4b8cab99a2",
-          "score": 0.1716,
+          "score": 0.1715,
           "shared": [
             "rl"
           ]
@@ -26425,20 +26426,20 @@
         },
         {
           "id": "4cf2ed2f4478",
-          "score": 0.1828,
-          "shared": [
-            "rl"
-          ]
-        },
-        {
-          "id": "fab90a023fc0",
-          "score": 0.1502,
+          "score": 0.1829,
           "shared": [
             "rl"
           ]
         },
         {
           "id": "15001aab0ec5",
+          "score": 0.1503,
+          "shared": [
+            "rl"
+          ]
+        },
+        {
+          "id": "fab90a023fc0",
           "score": 0.1502,
           "shared": [
             "rl"
@@ -26520,7 +26521,7 @@
         },
         {
           "id": "e6274122d26c",
-          "score": 0.2487,
+          "score": 0.2489,
           "shared": [
             "rl",
             "sim2real",
@@ -26542,7 +26543,7 @@
         },
         {
           "id": "234a0f375dca",
-          "score": 0.2432,
+          "score": 0.2433,
           "shared": [
             "in_hand",
             "rl",
@@ -26639,7 +26640,7 @@
         },
         {
           "id": "c098af6f9ba2",
-          "score": 0.2076,
+          "score": 0.2075,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -26648,7 +26649,7 @@
         },
         {
           "id": "e8a4069565ea",
-          "score": 0.19,
+          "score": 0.1901,
           "shared": [
             "manipulation"
           ]
@@ -26663,7 +26664,7 @@
         },
         {
           "id": "f54f7c6bffb4",
-          "score": 0.1864,
+          "score": 0.1865,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -26745,7 +26746,7 @@
         },
         {
           "id": "c3963efd3d9b",
-          "score": 0.2488,
+          "score": 0.2489,
           "shared": [
             "manipulation",
             "imitation",
@@ -26767,7 +26768,7 @@
         },
         {
           "id": "d6bc21f6140c",
-          "score": 0.2422,
+          "score": 0.2423,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -26855,7 +26856,7 @@
       "related": [
         {
           "id": "54252546ee7a",
-          "score": 0.3344,
+          "score": 0.3343,
           "shared": [
             "manipulation",
             "vla",
@@ -26866,7 +26867,7 @@
         },
         {
           "id": "c57e481f3b43",
-          "score": 0.315,
+          "score": 0.3149,
           "shared": [
             "manipulation",
             "vla",
@@ -26888,7 +26889,7 @@
         },
         {
           "id": "ebb918baa301",
-          "score": 0.2956,
+          "score": 0.294,
           "shared": [
             "manipulation",
             "vla",
@@ -26909,7 +26910,7 @@
         },
         {
           "id": "582046ec1d77",
-          "score": 0.2803,
+          "score": 0.2802,
           "shared": [
             "manipulation",
             "vla",
@@ -26983,7 +26984,7 @@
       "related": [
         {
           "id": "234a0f375dca",
-          "score": 0.3939,
+          "score": 0.3938,
           "shared": [
             "in_hand",
             "rl",
@@ -27132,7 +27133,7 @@
         },
         {
           "id": "4e1addd18ce2",
-          "score": 0.2688,
+          "score": 0.2689,
           "shared": [
             "vla",
             "vision",
@@ -27150,7 +27151,7 @@
         },
         {
           "id": "9d7596e57dc0",
-          "score": 0.2424,
+          "score": 0.2425,
           "shared": [
             "vla",
             "vision",
@@ -27230,7 +27231,7 @@
         },
         {
           "id": "023d509ab1fb",
-          "score": 0.1962,
+          "score": 0.196,
           "shared": [
             "manipulation",
             "vision",
@@ -27248,7 +27249,7 @@
         },
         {
           "id": "d52d9313e9ff",
-          "score": 0.1916,
+          "score": 0.1918,
           "shared": [
             "manipulation",
             "vision",
@@ -27313,21 +27314,21 @@
       "related": [
         {
           "id": "6a4b8cab99a2",
-          "score": 0.1904,
+          "score": 0.1906,
           "shared": [
             "world_model"
           ]
         },
         {
           "id": "9e9870f60f52",
-          "score": 0.1887,
+          "score": 0.1886,
           "shared": [
             "world_model"
           ]
         },
         {
           "id": "8e4e20962d11",
-          "score": 0.1871,
+          "score": 0.187,
           "shared": [
             "world_model",
             "representation"
@@ -27437,7 +27438,7 @@
       "related": [
         {
           "id": "09cd71c6767d",
-          "score": 0.3077,
+          "score": 0.3078,
           "shared": [
             "manipulation",
             "vla",
@@ -27475,7 +27476,7 @@
         },
         {
           "id": "58a8deb79124",
-          "score": 0.2375,
+          "score": 0.2376,
           "shared": [
             "manipulation",
             "vla",
@@ -27487,7 +27488,7 @@
         },
         {
           "id": "c538063d4e18",
-          "score": 0.2361,
+          "score": 0.2362,
           "shared": [
             "manipulation",
             "dexterous_hand",
@@ -27565,7 +27566,7 @@
         },
         {
           "id": "b222ee91650a",
-          "score": 0.1695,
+          "score": 0.1694,
           "shared": [
             "vision",
             "simulation"
@@ -27685,7 +27686,7 @@
         },
         {
           "id": "995170b80e81",
-          "score": 0.2495,
+          "score": 0.2491,
           "shared": [
             "grasp",
             "sim2real",
@@ -27695,7 +27696,7 @@
         },
         {
           "id": "71ccf0edebe3",
-          "score": 0.2385,
+          "score": 0.2386,
           "shared": [
             "sim2real",
             "bimanual",
@@ -27769,7 +27770,7 @@
       "related": [
         {
           "id": "dfc1512831c0",
-          "score": 0.3086,
+          "score": 0.3085,
           "shared": [
             "sim2real",
             "dexterous_hand",
@@ -27787,7 +27788,7 @@
         },
         {
           "id": "995170b80e81",
-          "score": 0.2676,
+          "score": 0.2672,
           "shared": [
             "grasp",
             "sim2real",
@@ -27885,7 +27886,7 @@
       "related": [
         {
           "id": "f3fb46945019",
-          "score": 0.2676,
+          "score": 0.2672,
           "shared": [
             "grasp",
             "sim2real",
@@ -27895,7 +27896,7 @@
         },
         {
           "id": "fe54b19cbd14",
-          "score": 0.2495,
+          "score": 0.2491,
           "shared": [
             "grasp",
             "sim2real",
@@ -27905,7 +27906,7 @@
         },
         {
           "id": "de6ef1fffcc0",
-          "score": 0.2457,
+          "score": 0.2454,
           "shared": [
             "grasp",
             "sim2real",
@@ -27915,7 +27916,7 @@
         },
         {
           "id": "52f408326cda",
-          "score": 0.2333,
+          "score": 0.2331,
           "shared": [
             "grasp",
             "sim2real",
@@ -27925,7 +27926,7 @@
         },
         {
           "id": "43d982822198",
-          "score": 0.2201,
+          "score": 0.2197,
           "shared": [
             "grasp",
             "imitation",
@@ -27936,7 +27937,7 @@
         },
         {
           "id": "11fbdc4c86ca",
-          "score": 0.2175,
+          "score": 0.2172,
           "shared": [
             "grasp",
             "sim2real",
@@ -28034,7 +28035,7 @@
         },
         {
           "id": "a5c9a400ee08",
-          "score": 0.211,
+          "score": 0.2109,
           "shared": [
             "rl",
             "sim2real",
@@ -28126,7 +28127,7 @@
         },
         {
           "id": "2eea4fdfcb3f",
-          "score": 0.2682,
+          "score": 0.2677,
           "shared": [
             "vla",
             "vision",
@@ -28135,7 +28136,7 @@
         },
         {
           "id": "1534583203f2",
-          "score": 0.2538,
+          "score": 0.2537,
           "shared": [
             "vla",
             "vision",
@@ -28144,7 +28145,7 @@
         },
         {
           "id": "3fa9c0e3af2d",
-          "score": 0.2512,
+          "score": 0.2513,
           "shared": [
             "vla",
             "vision",
@@ -28153,7 +28154,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2442,
+          "score": 0.2441,
           "shared": [
             "vla",
             "vision",
@@ -28247,7 +28248,7 @@
         },
         {
           "id": "75c75b12ca45",
-          "score": 0.3492,
+          "score": 0.3491,
           "shared": [
             "manipulation",
             "vla",
@@ -28259,7 +28260,7 @@
         },
         {
           "id": "dc4519f9f5de",
-          "score": 0.315,
+          "score": 0.3149,
           "shared": [
             "manipulation",
             "vla",
@@ -28465,14 +28466,14 @@
       "related": [
         {
           "id": "a469969fe36c",
-          "score": 0.1966,
+          "score": 0.1965,
           "shared": [
             "world_model"
           ]
         },
         {
           "id": "22d267a3875c",
-          "score": 0.1887,
+          "score": 0.1886,
           "shared": [
             "world_model"
           ]
@@ -28486,7 +28487,7 @@
         },
         {
           "id": "ad096e4dc5cb",
-          "score": 0.1812,
+          "score": 0.1811,
           "shared": [
             "manipulation",
             "world_model"
@@ -28502,7 +28503,7 @@
         },
         {
           "id": "f77bbc3febd0",
-          "score": 0.1715,
+          "score": 0.1714,
           "shared": [
             "manipulation"
           ]
@@ -28607,7 +28608,7 @@
         },
         {
           "id": "ae1f2abd67cc",
-          "score": 0.2317,
+          "score": 0.2316,
           "shared": [
             "rl",
             "sim2real",
@@ -28698,7 +28699,7 @@
         },
         {
           "id": "d52d9313e9ff",
-          "score": 0.2159,
+          "score": 0.216,
           "shared": [
             "manipulation",
             "imitation",
@@ -28707,7 +28708,7 @@
         },
         {
           "id": "4ac9027be283",
-          "score": 0.2066,
+          "score": 0.2067,
           "shared": [
             "manipulation",
             "imitation",
@@ -28716,7 +28717,7 @@
         },
         {
           "id": "b7b0e6ae2885",
-          "score": 0.1895,
+          "score": 0.1897,
           "shared": [
             "manipulation",
             "imitation",
@@ -28733,7 +28734,7 @@
         },
         {
           "id": "2802304eb89f",
-          "score": 0.1813,
+          "score": 0.1812,
           "shared": [
             "manipulation",
             "imitation"
@@ -28781,7 +28782,7 @@
       "related": [
         {
           "id": "512a614d1366",
-          "score": 0.1845,
+          "score": 0.1846,
           "shared": [
             "rl",
             "vla"
@@ -28789,14 +28790,14 @@
         },
         {
           "id": "7ca3d83d3b70",
-          "score": 0.1828,
+          "score": 0.1829,
           "shared": [
             "rl"
           ]
         },
         {
           "id": "3fa9c0e3af2d",
-          "score": 0.1811,
+          "score": 0.1808,
           "shared": [
             "rl",
             "vla"
@@ -28818,7 +28819,7 @@
         },
         {
           "id": "885d0761c5aa",
-          "score": 0.1453,
+          "score": 0.1452,
           "shared": [
             "vla"
           ]
@@ -28878,7 +28879,7 @@
         },
         {
           "id": "3a2030aa29c0",
-          "score": 0.2122,
+          "score": 0.2121,
           "shared": [
             "rl",
             "sim2real",
@@ -28887,7 +28888,7 @@
         },
         {
           "id": "f96255a2098b",
-          "score": 0.2036,
+          "score": 0.2035,
           "shared": [
             "rl",
             "sim2real",
@@ -28896,7 +28897,7 @@
         },
         {
           "id": "234a0f375dca",
-          "score": 0.1963,
+          "score": 0.1962,
           "shared": [
             "rl",
             "sim2real",
@@ -28905,7 +28906,7 @@
         },
         {
           "id": "995170b80e81",
-          "score": 0.1894,
+          "score": 0.189,
           "shared": [
             "sim2real",
             "simulation"
@@ -28976,7 +28977,7 @@
         },
         {
           "id": "8e4e20962d11",
-          "score": 0.1887,
+          "score": 0.1888,
           "shared": [
             "rl",
             "world_model"
@@ -28984,14 +28985,14 @@
         },
         {
           "id": "352d407f8baa",
-          "score": 0.1812,
+          "score": 0.1813,
           "shared": [
             "world_model"
           ]
         },
         {
           "id": "fc24470329b8",
-          "score": 0.1621,
+          "score": 0.1622,
           "shared": [
             "rl",
             "world_model"
