@@ -1,0 +1,69 @@
+{% assign motion = site.data.string_card_motion %}
+{% assign end_ms = motion.frames_mm.size | minus: 1 | times: motion.step_ms %}
+<figure markdown="0" lang="{{ include.lang }}" data-string-cards="" style="display:block;margin:1.4em 0;font-variant-numeric:tabular-nums">
+  <figcaption style="color:inherit;font-size:0.9em">
+    {% if include.lang == 'zh' %}每根柱子对应一张牌，柱高是它相对拇指的切向位移（毫米）。虚线表示每叠 27 张牌的平均值。{% else %}Each bar shows one card’s tangential displacement relative to the thumb in millimeters. The dashed lines mark the means of the two 27-card packets.{% endif %}
+  </figcaption>
+  <svg viewBox="0 0 570 260" width="100%" aria-hidden="true" style="display:block">
+    <path d="M43 18H552M43 68H552M43 118H552M43 168H552M43 218H552" stroke="currentColor" opacity=".22"/>
+    <g font-size="20" fill="currentColor" text-anchor="end">
+      <text x="33" y="25">20</text><text x="33" y="75">15</text><text x="33" y="125">10</text><text x="33" y="175">5</text><text x="33" y="225">0</text>
+    </g>
+    {% for side in (0..1) %}
+      {% assign offset = side | times: 27 %}
+      {% assign packet = motion.frames_mm.last | slice: offset, 27 %}
+      {% assign total = 0.0 %}
+      <g data-packet="" transform="translate({{ side | times: 266 | plus: 43 }} 218) scale(1 -1)" fill="{% if side == 0 %}#12867b{% else %}#c26a29{% endif %}">
+        {% for mm in packet %}
+          {% assign total = total | plus: mm %}
+          <rect x="{{ forloop.index0 | times: 9 | plus: 1 }}" width="7" height="{{ mm | times: 10 | round: 3 }}"/>
+        {% endfor %}
+        <path d="M0 0H243" transform="translate(0 {{ total | times: 10 | divided_by: 27 | round: 3 }})" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 4"/>
+      </g>
+    {% endfor %}
+    <g text-anchor="middle" font-size="21" fill="currentColor">
+      <text x="164.5" y="249">{% if include.lang == 'zh' %}左手{% else %}Left{% endif %} · 0–26</text>
+      <text x="430.5" y="249">{% if include.lang == 'zh' %}右手{% else %}Right{% endif %} · 27–53</text>
+    </g>
+  </svg>
+  <label for="string-cards-{{ include.lang }}" style="font-size:0.9em">{% if include.lang == 'zh' %}仿真时间{% else %}Simulation time{% endif %} <strong>{{ end_ms }} ms</strong></label>
+  <input type="range" id="string-cards-{{ include.lang }}" min="0" max="{{ end_ms }}" step="{{ motion.step_ms }}" value="{{ end_ms }}" style="display:none;width:100%;height:2em;padding:0;margin:0;border:none;box-shadow:none;background:transparent;accent-color:#12867b">
+  <output for="string-cards-{{ include.lang }}" style="display:none;grid-template-columns:1fr 1fr;gap:0.5em;margin-top:0.25em;font-size:0.86em">
+    <span>{% if include.lang == 'zh' %}左手均值{% else %}Left mean{% endif %} <b></b><br>{% if include.lang == 'zh' %}范围{% else %}Range{% endif %} <span></span></span>
+    <span>{% if include.lang == 'zh' %}右手均值{% else %}Right mean{% endif %} <b></b><br>{% if include.lang == 'zh' %}范围{% else %}Range{% endif %} <span></span></span>
+  </output>
+  {% if include.lang == 'en' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const frames = {{ motion.frames_mm | jsonify }};
+      const charts = document.querySelectorAll('[data-string-cards]');
+      function draw(time) {
+        charts.forEach(chart => {
+          const input = chart.querySelector('input');
+          const frame = frames[time / Number(input.step)];
+          const label = time + ' ms';
+          input.value = time;
+          input.setAttribute('aria-valuetext', label);
+          chart.querySelector('strong').textContent = label;
+          chart.querySelectorAll('[data-packet]').forEach((packet, side) => {
+            const values = frame.slice(side * 27, (side + 1) * 27);
+            const mean = values.reduce((sum, mm) => sum + mm, 0) / values.length;
+            packet.querySelectorAll('rect').forEach((bar, i) => bar.setAttribute('height', values[i] * 10));
+            packet.querySelector('path').setAttribute('transform', 'translate(0 ' + mean * 10 + ')');
+            const summary = chart.querySelector('output').children[side];
+            summary.querySelector('b').textContent = mean.toFixed(2) + ' mm';
+            summary.querySelector('span').textContent = Math.min(...values).toFixed(2) + '–' + Math.max(...values).toFixed(2) + ' mm';
+          });
+        });
+      }
+      charts.forEach(chart => {
+        const input = chart.querySelector('input');
+        input.addEventListener('input', () => draw(input.valueAsNumber));
+        input.style.display = 'block';
+        chart.querySelector('output').style.display = 'grid';
+      });
+      draw(charts[0].querySelector('input').valueAsNumber);
+    });
+  </script>
+  {% endif %}
+</figure>
