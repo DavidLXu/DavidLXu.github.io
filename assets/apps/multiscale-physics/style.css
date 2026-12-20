@@ -137,7 +137,6 @@ select { display: block; background: var(--paper); border: 1px solid var(--rule)
 #play span:first-child { font-size: 13px; }
 .journal { align-items: start; margin-bottom: 42px; }
 .journal h2, .roadmap h3 { margin-bottom: 28px; }
-.signature { margin-top: 26px; color: var(--blue); font: italic 25px var(--serif); }
 .roadmap details:last-child { border-bottom: 1px solid var(--rule); }
 .roadmap summary { font-size: 18px; }
 .roadmap p { padding-bottom: 22px; }
