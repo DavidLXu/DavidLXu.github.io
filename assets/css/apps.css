@@ -56,6 +56,24 @@
 .app-description { margin: 0 0 26px; font-size: 15px; line-height: 1.8; }
 .app-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--global-border-color); font-size: 11px; }
 .app-open { font-size: 23px; line-height: 1; }
+/* Stretch the main link across the card, keeping the video a separate focus target. */
+.app-card--video { position: relative; }
+.app-card--video .app-card-footer { flex-wrap: wrap; font-size: 13px; }
+.app-card--video .app-card-footer a { color: inherit; text-decoration: none; }
+.app-card-primary { font-weight: 600; }
+.app-card-primary::after { content: ""; position: absolute; inset: 0; }
+.app-card-video {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  font-size: 12px;
+}
+.app-card-video:hover { border-color: currentColor; }
+.app-card--video a:focus-visible { outline: 3px solid var(--global-link-color); outline-offset: 3px; }
 @media (max-width: 600px) {
   #main.apps-hub { padding: 30px 18px 50px; }
   .apps-grid { grid-template-columns: 1fr; gap: 22px; }

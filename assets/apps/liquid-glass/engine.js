@@ -827,7 +827,10 @@ void main() {
       const rect = this.stageEl.getBoundingClientRect();
       const cssW = Math.max(1, Math.round(rect.width));
       const cssH = Math.max(1, Math.round(rect.height));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const baseDpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Cap backing store so tall single-column mobile stages stay fast & memory-safe
+      const maxDim = 2400;
+      const dpr = Math.min(baseDpr, maxDim / Math.max(cssW, cssH, 1));
       const pxW = Math.max(1, Math.round(cssW * dpr));
       const pxH = Math.max(1, Math.round(cssH * dpr));
 

@@ -1,0 +1,95 @@
+{% comment %}
+  https://ora-omni.github.io/demos/spell-agi-2/episode.json
+  One row per entry in chunks, in receipt order. The log's turn includes
+  text turns. age_ms = 1000 * (recv - obsT), rtt_ms = 1000 * (recv - sent).
+  infer_ms is inferMs. Match observations.seq to chunks.obsSeq for repeat.
+{% endcomment %}
+{% assign chunks = site.data.ora_spell_agi %}
+{% assign initial = chunks[13] %}
+<figure markdown="0" lang="{{ include.lang }}" data-ora-timing="" style="display:block;margin:1.4em 0;font-size:0.92em;font-variant-numeric:tabular-nums">
+  <figcaption style="color:inherit;font-size:1em">
+    {% if include.lang == 'zh' %}
+      <strong>拼出 AGI · 真机记录</strong>　横轴为动作块序号，纵轴为毫秒。虚线标出一个动作块的时长，空心圆标出推理后复用画面的动作块。
+    {% else %}
+      <strong>Spell AGI · real robot</strong>　Time in milliseconds by action chunk. The dashed line marks one chunk of motion. Rings mark frames reused after a text turn.
+    {% endif %}
+  </figcaption>
+  <svg viewBox="0 0 600 306" width="100%" aria-hidden="true" style="display:block">
+    <g stroke="currentColor" stroke-opacity=".18">
+      <path d="M60 20H575M60 103.33H575M60 270H575"/>
+      <path d="M60 186.67H575" stroke-opacity=".65" stroke-dasharray="6 5"/>
+    </g>
+    <g fill="currentColor" font-size="19" text-anchor="end">
+      <text x="46" y="26">500</text><text x="46" y="110">333</text>
+      <text x="46" y="193">167</text><text x="46" y="276">0</text>
+    </g>
+    <g fill="currentColor" font-size="19" text-anchor="middle">
+      <text x="60" y="298">1</text><text x="185" y="298">26</text>
+      <text x="315" y="298">52</text><text x="445" y="298">78</text><text x="575" y="298">104</text>
+    </g>
+    <g transform="translate(60 270) scale(5 -0.5)" fill="none" stroke-width="2.5" stroke-linejoin="round">
+      <polyline stroke="#13847f" vector-effect="non-scaling-stroke" points="{% for c in chunks %}{{ forloop.index0 }},{{ c.age_ms }} {% endfor %}"/>
+      <polyline stroke="#b7632c" vector-effect="non-scaling-stroke" points="{% for c in chunks %}{{ forloop.index0 }},{{ c.infer_ms }} {% endfor %}"/>
+    </g>
+    <g fill="none" stroke="#13847f" stroke-width="2.5">
+      {% for c in chunks %}{% if c.repeat %}
+        <circle cx="{{ forloop.index0 | times: 5 | plus: 60 }}" cy="{{ c.age_ms | times: -0.5 | plus: 270 }}" r="7"/>
+      {% endif %}{% endfor %}
+    </g>
+    <g data-cursor="" transform="translate(125 0)">
+      <path d="M0 12V270" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>
+      <circle cy="{{ initial.age_ms | times: -0.5 | plus: 270 }}" r="4" fill="#13847f"/>
+      <circle cy="{{ initial.infer_ms | times: -0.5 | plus: 270 }}" r="4" fill="#b7632c"/>
+    </g>
+  </svg>
+  <input type="range" id="ora-chunk-{{ include.lang }}" min="1" max="{{ chunks.size }}" value="14" step="1" aria-label="{% if include.lang == 'zh' %}动作块序号{% else %}Action chunk number{% endif %}" style="display:none;width:86%;margin:0 0 0 10%;height:2em;padding:0;border:0;box-shadow:none;background:transparent;accent-color:#13847f">
+  <output for="ora-chunk-{{ include.lang }}" style="display:block;font-size:0.94em">
+    <strong>{% if include.lang == 'zh' %}第 14 个动作块 · 第 15 轮 · 复用画面{% else %}Chunk 14 · Turn 15 · Reused frame{% endif %}</strong>
+    <span style="display:flex;flex-wrap:wrap;gap:0.25em 1.3em;margin-top:0.25em">
+      <span><i style="display:inline-block;width:1em;border-top:3px solid #13847f;vertical-align:middle"></i> {% if include.lang == 'zh' %}观测到接收{% else %}Frame to receipt{% endif %} <b>{{ initial.age_ms }} ms</b></span>
+      <span><i style="display:inline-block;width:1em;border-top:3px solid #b7632c;vertical-align:middle"></i> {% if include.lang == 'zh' %}动作推理{% else %}Action inference{% endif %} <b>{{ initial.infer_ms }} ms</b></span>
+      <span>{% if include.lang == 'zh' %}请求往返{% else %}Request round trip{% endif %} <b>{{ initial.rtt_ms }} ms</b></span>
+    </span>
+  </output>
+  {% if include.lang == 'en' %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const chunks = {{ chunks | jsonify }};
+      const figures = document.querySelectorAll('[data-ora-timing]');
+      function selectChunk(n) {
+        const row = chunks[n - 1];
+        const reused = row.repeat;
+        figures.forEach(figure => {
+          const slider = figure.querySelector('input');
+          const cursor = figure.querySelector('[data-cursor]');
+          const label = figure.lang === 'zh'
+            ? '第 ' + n + ' 个动作块 · 第 ' + row.turn + ' 轮 · ' + (reused ? '复用画面' : '新画面')
+            : 'Chunk ' + n + ' · Turn ' + row.turn + ' · ' + (reused ? 'Reused frame' : 'New frame');
+          slider.value = n;
+          slider.setAttribute('aria-valuetext', label);
+          figure.querySelector('output strong').textContent = label;
+          cursor.setAttribute('transform', 'translate(' + (60 + (n - 1) * 5) + ' 0)');
+          cursor.querySelectorAll('circle').forEach((dot, i) => {
+            dot.setAttribute('cy', 270 - [row.age_ms, row.infer_ms][i] * 0.5);
+          });
+          figure.querySelectorAll('output b').forEach((value, i) => {
+            value.textContent = [row.age_ms, row.infer_ms, row.rtt_ms][i].toFixed(1) + ' ms';
+          });
+        });
+      }
+      figures.forEach(figure => {
+        const slider = figure.querySelector('input');
+        slider.style.display = 'block';
+        slider.addEventListener('input', () => selectChunk(slider.valueAsNumber));
+        const chart = figure.querySelector('svg');
+        chart.style.cursor = 'crosshair';
+        chart.addEventListener('click', event => {
+          const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(chart.getScreenCTM().inverse());
+          selectChunk(Math.max(1, Math.min(chunks.length, 1 + Math.round((point.x - 60) / 5))));
+        });
+      });
+      selectChunk(14);
+    });
+  </script>
+  {% endif %}
+</figure>

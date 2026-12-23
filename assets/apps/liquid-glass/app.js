@@ -10,6 +10,38 @@
   /* ---------- Helpers ---------- */
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
+  const SCENE_SWEEP_COLORS = {
+    editorial: [0.35, 0.72, 1.0],
+    ventura:   [1.0, 0.52, 0.22],
+    sonoma:    [0.98, 0.68, 0.36],
+    prism:     [0.24, 0.74, 1.0],
+    aurora:    [0.14, 0.94, 0.68],
+  };
+
+  function sweepFromElement(stage, stageEl, originEl, nextScene, duration = 900) {
+    const sr = stageEl.getBoundingClientRect();
+    const br = originEl ? originEl.getBoundingClientRect() : sr;
+    stage.triggerSweep({
+      x: br.left - sr.left + br.width * 0.5,
+      y: br.top - sr.top + br.height * 0.5,
+      color: SCENE_SWEEP_COLORS[nextScene] || [0.22, 0.68, 1.0],
+      nextScene,
+      duration,
+    });
+  }
+
+  function setLetterSwap(el, text) {
+    if (!el) return;
+    el.innerHTML = '';
+    Array.from(text).forEach((ch, idx) => {
+      const span = document.createElement('span');
+      span.className = 'lg-letter';
+      span.style.setProperty('--c', idx);
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      el.appendChild(span);
+    });
+  }
+
   function makeDraggable(el, stageEl, surfaceEntry, opts = {}) {
     const xSpring = new Spring(opts.initX || 0, opts.stiffness || 210, opts.damping || 19);
     const ySpring = new Spring(opts.initY || 0, opts.stiffness || 210, opts.damping || 19);
@@ -405,10 +437,10 @@
       btn.addEventListener('click', () => {
         const sc = btn.dataset.heroScene;
         sceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        stage.setScene(sc);
         const isLight = sc === 'editorial';
         stage.setDark(!isLight);
         applyHeroSceneChrome(isLight);
+        sweepFromElement(stage, stageEl, btn, sc, 920);
       });
     });
 
@@ -623,12 +655,42 @@
       });
     });
 
+    // Copy live optical shader parameters JSON
+    const labCopyBtn = document.getElementById('lab-copy-btn');
+    const labCopyLabel = document.getElementById('lab-copy-label');
+    if (labCopyBtn && labCopyLabel) {
+      labCopyBtn.addEventListener('click', () => {
+        const payload = JSON.stringify({
+          depth: Number(sliders.depth.value),
+          bend: Number(sliders.bend.value),
+          split: Number(sliders.split.value),
+          zoom: Number(sliders.zoom.value),
+          soft: Number(sliders.soft.value),
+          curve: Number(sliders.curve.value),
+          rim: Number(sliders.rim.value),
+          iridescence: Number(sliders.irid.value),
+          tint: lensSurf.tint.map((v) => Number(v.toFixed(2))),
+        }, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).catch(() => {});
+        }
+        labCopyBtn.classList.add('is-copied');
+        setLetterSwap(labCopyLabel, '✓ Copied');
+        clearTimeout(labCopyBtn._t);
+        labCopyBtn._t = setTimeout(() => {
+          labCopyBtn.classList.remove('is-copied');
+          setLetterSwap(labCopyLabel, 'Copy JSON');
+        }, 1600);
+      });
+    }
+
     syncFromSliders();
     return stage;
   }
 
   /* ========================================================================
-     STAGE 3: INTERACTIVE LIQUID CONTROLS SUITE (Glisse Signature Gallery)
+     STAGE 3: UNIFIED TACTILE LIQUID CONTROLS WORKBENCH
+     All controls live on one shared optical canvas and drive real glass optics!
      ======================================================================== */
   function initControlsStage() {
     const stageEl = document.getElementById('controls-stage');
@@ -639,42 +701,68 @@
       dark: true,
     });
 
-    // Scene switcher for controls showcase
-    const ctrlSceneBtns = document.querySelectorAll('[data-ctrl-scene]');
-    ctrlSceneBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const sc = btn.dataset.ctrlScene;
-        ctrlSceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        if (sc === 'editorial') {
-          stage.setScene('editorial');
-          stage.setDark(false);
-          stageEl.classList.add('is-light-scene');
-        } else {
-          stage.setScene(sc);
-          stage.setDark(true);
-          stageEl.classList.remove('is-light-scene');
-        }
-      });
-    });
+    const cardSurfs = [];
+    const stageTintSurfs = [];
+    let isLightScene = false;
+    let baseCardTint = [0.06, 0.08, 0.14, 0.24];
+    let liveBendScale = 1.0;
+    let liveSoftScale = 1.0;
+    let boostSplit = false;
 
-    // Register outer card containers FIRST in Layer 0 so child controls draw cleanly on top!
     stageEl.querySelectorAll('.lg-ctrl-card').forEach((card) => {
-      stage.register(card, {
+      const s = stage.register(card, {
         preset: 'darkGlass',
         layer: 0,
+        order: 0,
         radius: 26,
         curve: 4.0,
         depth: 22,
         bend: 16,
-        split: 0.30,
+        split: 0.32,
         soft: 2.35,
-        tint: [0.06, 0.08, 0.14, 0.24],
+        tint: [...baseCardTint],
         light: [1.4, 0.56, 13],
+        iridescence: 0.28,
         shadow: [14, 28, 0.28],
       });
+      cardSurfs.push(s);
+      stageTintSurfs.push(s);
     });
 
-    /* --- A. Refracting Tab Bar (press & drag lifts into crystal refracting lens!) --- */
+    function showToastPill(text) {
+      const toast = document.getElementById('lg-menu-toast');
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add('is-visible');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+    }
+
+    function applyCardOptics() {
+      cardSurfs.forEach((s) => {
+        s.bend = Math.round(6 + 26 * liveBendScale);
+        s.soft = Number((0.2 + 3.8 * liveSoftScale).toFixed(2));
+        s.split = boostSplit ? 0.95 : 0.34;
+        s.tint = isLightScene ? [1, 1, 1, 0.34] : [...baseCardTint];
+      });
+    }
+
+    // Scene switcher with real-time Optical Sweep wave!
+    const SCENE_ORDER = ['sonoma', 'ventura', 'prism', 'aurora', 'editorial'];
+    const ctrlSceneBtns = document.querySelectorAll('[data-ctrl-scene]');
+    function switchCtrlScene(sc, originEl) {
+      ctrlSceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ctrlScene === sc)));
+      isLightScene = sc === 'editorial';
+      stage.setDark(!isLightScene);
+      stageEl.classList.toggle('is-light-scene', isLightScene);
+      applyCardOptics();
+      sweepFromElement(stage, stageEl, originEl || stageEl, sc, 920);
+    }
+    ctrlSceneBtns.forEach((btn) => {
+      btn.addEventListener('click', () => switchCtrlScene(btn.dataset.ctrlScene, btn));
+    });
+
+    /* --- 1. Refracting Tab Bar (press & drag lifts into crystal lens + shifts tint!) --- */
     const tabBarEl = document.getElementById('lg-tab-bar');
     const tabLensEl = document.getElementById('lg-tab-lens');
     const tabBtns = Array.from(tabBarEl.querySelectorAll('.lg-tab-item'));
@@ -683,6 +771,7 @@
     stage.register(tabBarEl, {
       preset: 'frosted',
       layer: 0,
+      order: 1,
       radius: 999,
       curve: 3.6,
       depth: 18,
@@ -696,6 +785,7 @@
     const tabLensSurf = stage.register(tabLensEl, {
       preset: 'clear',
       layer: 1,
+      order: 2,
       radius: 999,
       curve: 3.6,
       depth: 16,
@@ -720,10 +810,7 @@
 
     function getTabTargetRect(idx) {
       const btn = tabBtns[idx];
-      return {
-        x: btn.offsetLeft,
-        w: btn.offsetWidth,
-      };
+      return { x: btn.offsetLeft, w: btn.offsetWidth };
     }
 
     function selectTab(idx, immediate = false) {
@@ -737,10 +824,14 @@
         tabX.target = x;
         tabW.target = w;
       }
-      if (tabStatus) tabStatus.textContent = tabBtns[activeTabIdx].dataset.tabLabel;
+      const activeBtn = tabBtns[activeTabIdx];
+      if (tabStatus) tabStatus.textContent = activeBtn.dataset.tabLabel;
+      if (!immediate && activeBtn.dataset.tabTint) {
+        baseCardTint = activeBtn.dataset.tabTint.split(',').map(Number);
+        applyCardOptics();
+      }
     }
 
-    // Initialize after layout
     selectTab(0, true);
     requestAnimationFrame(() => selectTab(0, true));
     window.addEventListener('resize', () => selectTab(activeTabIdx, true));
@@ -752,7 +843,6 @@
       tabDragLastX = e.clientX;
       tabBarEl.setPointerCapture(e.pointerId);
       tabScale.target = 1.13;
-      // Switch lens into pure transparent high-refraction crystal mode while dragging!
       Object.assign(tabLensSurf, {
         soft: 0.0,
         bend: 26,
@@ -764,7 +854,6 @@
         shadow: [10, 20, 0.30],
       });
       tabLensSurf.pressBoost = 1;
-
       const idx = clamp(Math.floor((relX / Math.max(barR.width, 1)) * tabBtns.length), 0, tabBtns.length - 1);
       selectTab(idx);
     });
@@ -778,7 +867,6 @@
       const lw = tabW.value;
       tabX.target = clamp(relX - lw * 0.5, 4, barR.width - lw - 4);
       tabStretch.target = clamp(1 + Math.abs(dx) * 0.014, 1, 1.20);
-
       const idx = clamp(Math.floor((relX / Math.max(barR.width, 1)) * tabBtns.length), 0, tabBtns.length - 1);
       if (idx !== activeTabIdx) {
         activeTabIdx = idx;
@@ -793,7 +881,6 @@
       tabScale.target = 1.0;
       tabStretch.target = 1.0;
       tabLensSurf.pressBoost = 0;
-      // Return to calm frosted liquid pill
       Object.assign(tabLensSurf, {
         soft: 1.1,
         bend: 14,
@@ -822,13 +909,15 @@
       requestAnimationFrame(animateTabBar);
     })(performance.now());
 
-    /* --- B. Segmented Control --- */
+    /* --- 2. Segmented Control (controls live Motion Tempo of the whole stage!) --- */
     const segEl = document.getElementById('lg-segmented');
     const segPillEl = document.getElementById('lg-seg-pill');
+    const segStatus = document.getElementById('lg-seg-status');
     const segBtns = Array.from(segEl.querySelectorAll('button'));
     stage.register(segEl, {
       preset: 'frosted',
       layer: 0,
+      order: 1,
       radius: 999,
       soft: 2.0,
       tint: [0.06, 0.08, 0.14, 0.26],
@@ -837,6 +926,7 @@
     stage.register(segPillEl, {
       preset: 'clear',
       layer: 1,
+      order: 2,
       radius: 999,
       depth: 12,
       bend: 12,
@@ -845,9 +935,23 @@
       tint: [1, 1, 1, 0.18],
       shadow: [4, 10, 0.18],
     });
+
     let segIdx = 0;
+    function setStageTempo(tempoKey) {
+      stageEl.dataset.tempo = tempoKey;
+      const matchIdx = segBtns.findIndex((b) => b.dataset.segTempo === tempoKey);
+      if (matchIdx >= 0) {
+        segIdx = matchIdx;
+        updateSeg(false);
+      }
+      stageEl.querySelectorAll('[data-tempo-set]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.tempoSet === (tempoKey === 'quick' ? 'quick' : 'default')));
+      });
+    }
+
     function updateSeg(immediate = false) {
       const btn = segBtns[segIdx];
+      if (!btn) return;
       if (immediate) segPillEl.style.transition = 'none';
       segPillEl.style.width = `${btn.offsetWidth}px`;
       segPillEl.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
@@ -856,18 +960,57 @@
         segPillEl.style.transition = '';
       }
       segBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === segIdx)));
+      if (segStatus && btn.dataset.segLabel) segStatus.textContent = btn.dataset.segLabel;
     }
-    segBtns.forEach((btn, i) => btn.addEventListener('click', () => { segIdx = i; updateSeg(false); }));
+
+    segBtns.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        segIdx = i;
+        stageEl.dataset.tempo = btn.dataset.segTempo || 'default';
+        updateSeg(false);
+        stageEl.querySelectorAll('[data-tempo-set]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.tempoSet === (btn.dataset.segTempo === 'quick' ? 'quick' : 'default')));
+        });
+      });
+    });
     updateSeg(true);
     requestAnimationFrame(() => updateSeg(true));
     window.addEventListener('resize', () => updateSeg(true));
 
-    /* --- C. Liquid Droplet Switches --- */
+    /* --- 3. Marquee Lens Badges --- */
+    const BADGE_TINTS = {
+      clear:   [1, 1, 1, 0.14],
+      blue:    [0.10, 0.52, 1.0, 0.36],
+      emerald: [0.10, 0.78, 0.52, 0.34],
+      rose:    [0.96, 0.26, 0.48, 0.36],
+    };
+    stageEl.querySelectorAll('.lg-badge').forEach((badge) => {
+      const tint = BADGE_TINTS[badge.dataset.badgeTint] || BADGE_TINTS.clear;
+      stage.register(badge, {
+        preset: 'clear',
+        layer: 1,
+        order: 2,
+        radius: 999,
+        depth: 12,
+        bend: 16,
+        split: 0.58,
+        zoom: 1.10,
+        soft: 0.25,
+        tint,
+        light: [1.4, 0.76, 8],
+        iridescence: 0.42,
+        shadow: [4, 10, 0.20],
+      });
+    });
+
+    /* --- 4. Liquid Droplet Switches (LIVE-CONTROL stage shader flags!) --- */
+    const FLAG_INDEX = { frost: 0, refract: 1, dispersion: 2, rim: 3 };
     stageEl.querySelectorAll('.lg-switch').forEach((sw) => {
       const thumb = sw.querySelector('.lg-switch-thumb');
       const trackSurf = stage.register(sw, {
         preset: 'clear',
         layer: 0,
+        order: 1,
         radius: 999,
         depth: 10,
         bend: 8,
@@ -881,12 +1024,20 @@
       function syncTrack() {
         const checked = sw.getAttribute('aria-checked') === 'true';
         trackSurf.tint = checked ? [0.10, 0.78, 0.48, 0.74] : [1, 1, 1, 0.18];
+        const flagKey = sw.dataset.liveFlag;
+        if (flagKey && FLAG_INDEX[flagKey] !== undefined) {
+          const idx = FLAG_INDEX[flagKey];
+          for (const surf of stage.surfaces.values()) {
+            surf.flags[idx] = checked ? 1 : 0;
+          }
+        }
       }
       syncTrack();
 
       const thumbSurf = stage.register(thumb, {
         preset: 'clear',
         layer: 1,
+        order: 3,
         radius: 999,
         depth: 12,
         bend: 12,
@@ -900,7 +1051,6 @@
 
       function setDropletMode(active) {
         if (active) {
-          // Turn opaque white thumb into a pure transparent magnifying water droplet!
           Object.assign(thumbSurf, {
             soft: 0.0,
             bend: 22,
@@ -935,17 +1085,74 @@
       });
     });
 
-    /* --- D. Elastic Liquid Glass Sliders --- */
+    /* --- 5. Glass Cap Checkboxes (LIVE-CONTROL sheen, bloom & split boost!) --- */
+    const checkboxEls = Array.from(stageEl.querySelectorAll('.lg-checkbox'));
+    function syncCheckboxesToStage() {
+      const iridOn = checkboxEls[0] && checkboxEls[0].getAttribute('aria-checked') === 'true';
+      const glowOn = checkboxEls[1] && checkboxEls[1].getAttribute('aria-checked') === 'true';
+      boostSplit = !!(checkboxEls[2] && checkboxEls[2].getAttribute('aria-checked') === 'true');
+      for (const s of stage.surfaces.values()) {
+        s.interactiveGlow = glowOn;
+      }
+      cardSurfs.forEach((s) => {
+        s.iridescence = iridOn ? 0.34 : 0.0;
+      });
+      applyCardOptics();
+    }
+
+    checkboxEls.forEach((cb) => {
+      const cap = cb.querySelector('.lg-checkbox-cap');
+      const capSurf = stage.register(cap, {
+        preset: 'clear',
+        layer: 1,
+        order: 3,
+        radius: 9,
+        curve: 3.6,
+        depth: 10,
+        bend: 14,
+        split: 0.52,
+        zoom: 1.15,
+        soft: 0.0,
+        tint: [1, 1, 1, 0.06],
+        light: [1.5, 0.86, 8],
+        iridescence: 0.48,
+        shadow: [3, 8, 0.22],
+      });
+      const press = () => {
+        cb.classList.add('is-pressed');
+        capSurf.zoom = 1.32;
+        capSurf.bend = 22;
+        capSurf.pressBoost = 1.0;
+      };
+      const release = () => {
+        cb.classList.remove('is-pressed');
+        capSurf.zoom = 1.15;
+        capSurf.bend = 14;
+        capSurf.pressBoost = 0;
+      };
+      cb.addEventListener('pointerdown', press);
+      cb.addEventListener('pointerup', release);
+      cb.addEventListener('pointerleave', release);
+      cb.addEventListener('click', () => {
+        const next = cb.getAttribute('aria-checked') !== 'true';
+        cb.setAttribute('aria-checked', String(next));
+        syncCheckboxesToStage();
+      });
+    });
+
+    /* --- 6. Elastic Liquid Glass Sliders (LIVE-TUNE bend & frost!) --- */
     stageEl.querySelectorAll('.lg-slider').forEach((slider) => {
       const track = slider.querySelector('.lg-slider-track');
       const fill = slider.querySelector('.lg-slider-fill');
       const thumb = slider.querySelector('.lg-slider-thumb');
       const out = document.getElementById(slider.dataset.output);
+      const mode = slider.dataset.liveSlider;
       let val = parseFloat(slider.dataset.value || '50');
 
       stage.register(track, {
         preset: 'clear',
         layer: 0,
+        order: 1,
         radius: 999,
         depth: 4,
         bend: 4,
@@ -958,6 +1165,7 @@
       stage.register(fill, {
         preset: 'clear',
         layer: 0,
+        order: 2,
         radius: 999,
         depth: 4,
         bend: 4,
@@ -971,6 +1179,7 @@
       const thumbSurf = stage.register(thumb, {
         preset: 'clear',
         layer: 1,
+        order: 4,
         radius: 999,
         depth: 14,
         bend: 14,
@@ -986,6 +1195,13 @@
         fill.style.width = `${val}%`;
         thumb.style.left = `${val}%`;
         if (out) out.textContent = `${Math.round(val)}%`;
+        if (mode === 'bend') {
+          liveBendScale = val / 100;
+          applyCardOptics();
+        } else if (mode === 'soft') {
+          liveSoftScale = val / 100;
+          applyCardOptics();
+        }
       }
       renderVal();
 
@@ -1009,9 +1225,7 @@
         });
         updateFromPointer(e);
       });
-      slider.addEventListener('pointermove', (e) => {
-        if (dragging) updateFromPointer(e);
-      });
+      slider.addEventListener('pointermove', (e) => { if (dragging) updateFromPointer(e); });
       function release() {
         if (!dragging) return;
         dragging = false;
@@ -1029,276 +1243,7 @@
       slider.addEventListener('pointercancel', release);
     });
 
-    /* --- E. Glass Buttons & Floating Popover / Context Menu --- */
-    stageEl.querySelectorAll('.lg-btn').forEach((btn) => {
-      const variant = btn.dataset.variant || 'clear';
-      let cfg = { preset: 'clear', layer: 0, radius: 999, depth: 18, bend: 19, split: 0.48, soft: 1.05, tint: [1, 1, 1, 0.16], light: [1.5, 0.74, 12], shadow: [8, 16, 0.24] };
-      if (variant === 'accent') cfg.tint = [0.10, 0.52, 1.0, 0.42];
-      else if (variant === 'destructive') cfg.tint = [0.95, 0.22, 0.28, 0.42];
-      else if (variant === 'icon') { cfg.depth = 16; cfg.bend = 22; cfg.split = 0.58; cfg.soft = 0.75; }
-
-      const surf = stage.register(btn, cfg);
-      btn.addEventListener('pointerdown', () => { surf.pressBoost = 1.2; btn.classList.add('is-pressed'); });
-      const up = () => { surf.pressBoost = 0; btn.classList.remove('is-pressed'); };
-      btn.addEventListener('pointerup', up);
-      btn.addEventListener('pointerleave', up);
-    });
-
-    // Interactive Popover & Context Menu (Layer 1 — refracts buttons & cards underneath!)
-    const menuEl = document.getElementById('lg-context-menu');
-    const menuTrigger = document.getElementById('lg-menu-trigger');
-    const menuSurf = stage.register(menuEl, {
-      preset: 'frosted',
-      layer: 1,
-      radius: 22,
-      curve: 4.0,
-      depth: 24,
-      bend: 22,
-      split: 0.52,
-      zoom: 1.04,
-      soft: 2.35,
-      tint: [0.09, 0.11, 0.17, 0.36],
-      light: [1.5, 0.68, 14],
-      iridescence: 0.30,
-      shadow: [18, 34, 0.42],
-      opacity: 0,
-    });
-    menuSurf.hidden = true;
-
-    let menuOpen = false;
-    function openMenuAt(x, y) {
-      const r = stageEl.getBoundingClientRect();
-      const mw = 216;
-      const mh = 228;
-      const clampedX = clamp(x, 14, Math.max(14, r.width - mw - 14));
-      const clampedY = clamp(y, 14, Math.max(14, r.height - mh - 14));
-      menuEl.style.left = `${clampedX}px`;
-      menuEl.style.top = `${clampedY}px`;
-      menuEl.classList.add('is-open');
-      menuSurf.hidden = false;
-      menuSurf.opacity = 1;
-      menuOpen = true;
-    }
-
-    function closeMenu() {
-      if (!menuOpen) return;
-      menuEl.classList.remove('is-open');
-      menuSurf.opacity = 0;
-      menuSurf.hidden = true;
-      menuOpen = false;
-    }
-
-    if (menuTrigger) {
-      menuTrigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (menuOpen) { closeMenu(); return; }
-        const sr = stageEl.getBoundingClientRect();
-        const br = menuTrigger.getBoundingClientRect();
-        openMenuAt(br.left - sr.left, br.bottom - sr.top + 10);
-      });
-    }
-
-    stageEl.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      const sr = stageEl.getBoundingClientRect();
-      openMenuAt(e.clientX - sr.left, e.clientY - sr.top);
-    });
-
-    menuEl.querySelectorAll('button').forEach((item) => {
-      item.addEventListener('click', () => {
-        const toast = document.getElementById('lg-menu-toast');
-        if (toast) {
-          toast.textContent = `Executed: ${item.dataset.action}`;
-          toast.classList.add('is-visible');
-          clearTimeout(toast._t);
-          toast._t = setTimeout(() => toast.classList.remove('is-visible'), 2000);
-        }
-        closeMenu();
-      });
-    });
-
-    document.addEventListener('pointerdown', (e) => {
-      if (menuOpen && !menuEl.contains(e.target) && e.target !== menuTrigger) {
-        closeMenu();
-      }
-    });
-
-    return stage;
-  }
-
-  /* ========================================================================
-     STAGE 4: ACTIONS, INPUTS & SELECTION (Inspired by Liquid Glass UI)
-     ======================================================================== */
-  function initKitStage() {
-    const stageEl = document.getElementById('kit-stage');
-    if (!stageEl) return null;
-
-    const stage = new Stage(stageEl, {
-      scene: 'ventura',
-      dark: true,
-    });
-
-    const cardSurfs = [];
-    stageEl.querySelectorAll('.lg-ctrl-card').forEach((card) => {
-      cardSurfs.push(stage.register(card, {
-        preset: 'darkGlass',
-        layer: 0,
-        order: 0,
-        radius: 26,
-        curve: 4.0,
-        depth: 22,
-        bend: 16,
-        split: 0.30,
-        soft: 2.35,
-        tint: [0.06, 0.08, 0.14, 0.24],
-        light: [1.4, 0.56, 13],
-        shadow: [14, 28, 0.28],
-      }));
-    });
-
-    // Scene switcher
-    const sceneBtns = document.querySelectorAll('[data-kit-scene]');
-    sceneBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const sc = btn.dataset.kitScene;
-        sceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        const isLight = sc === 'editorial';
-        stage.setScene(sc);
-        stage.setDark(!isLight);
-        stageEl.classList.toggle('is-light-scene', isLight);
-        cardSurfs.forEach((s) => {
-          s.tint = isLight ? [1, 1, 1, 0.34] : [0.06, 0.08, 0.14, 0.24];
-        });
-      });
-    });
-
-    function setLetterSwap(el, text) {
-      if (!el) return;
-      el.innerHTML = '';
-      Array.from(text).forEach((ch, idx) => {
-        const span = document.createElement('span');
-        span.className = 'lg-letter';
-        span.style.setProperty('--c', idx);
-        span.textContent = ch === ' ' ? '\u00A0' : ch;
-        el.appendChild(span);
-      });
-    }
-
-    /* --- 1. Action Button (Merge Droplet + Async States + Letter Swap) --- */
-    const actionCluster = document.getElementById('lg-action-cluster');
-    const actionBtn = document.getElementById('lg-action-btn');
-    const actionDroplet = document.getElementById('lg-action-droplet');
-    const actionLabel = document.getElementById('lg-action-label');
-    const actionIcon = document.getElementById('lg-action-icon');
-    const actionHint = document.getElementById('lg-action-hint');
-    const actionFailToggle = document.getElementById('lg-action-fail-toggle');
-    const actionReset = document.getElementById('lg-action-reset');
-
-    const actionMainSurf = stage.register(actionBtn, {
-      preset: 'clear',
-      layer: 1,
-      order: 2,
-      radius: 999,
-      depth: 18,
-      bend: 20,
-      split: 0.48,
-      soft: 0.85,
-      tint: [0.06, 0.48, 1.0, 0.54],
-      light: [1.6, 0.80, 14],
-      iridescence: 0.36,
-      shadow: [10, 20, 0.28],
-    });
-    const actionDropSurf = stage.register(actionDroplet, {
-      preset: 'clear',
-      layer: 1,
-      order: 1,
-      radius: 999,
-      depth: 16,
-      bend: 22,
-      split: 0.62,
-      zoom: 1.12,
-      soft: 0.45,
-      tint: [0.06, 0.48, 1.0, 0.50],
-      light: [1.6, 0.84, 12],
-      iridescence: 0.48,
-      shadow: [10, 18, 0.26],
-    });
-
-    let actionState = 'idle';
-    let actionFailMode = false;
-    let actionTimer = null;
-
-    if (actionFailToggle) {
-      actionFailToggle.addEventListener('click', () => {
-        actionFailMode = !actionFailMode;
-        actionFailToggle.setAttribute('aria-pressed', String(actionFailMode));
-      });
-    }
-
-    function resetActionButton() {
-      clearTimeout(actionTimer);
-      actionState = 'idle';
-      actionCluster.dataset.state = 'idle';
-      actionIcon.innerHTML = '';
-      setLetterSwap(actionLabel, 'Publish Release');
-      actionMainSurf.tint = [0.06, 0.48, 1.0, 0.54];
-      actionMainSurf.pressBoost = 0;
-      actionDropSurf.hidden = false;
-      actionDropSurf.opacity = 1;
-      if (actionHint) actionHint.textContent = '点击触发水滴融合';
-    }
-
-    function triggerActionButton() {
-      if (actionState === 'loading' || actionState === 'done') return;
-      actionState = 'loading';
-      actionCluster.dataset.state = 'loading';
-      actionDropSurf.opacity = 0;
-      actionMainSurf.tint = [0.06, 0.48, 1.0, 0.58];
-      actionMainSurf.pressBoost = 0.9;
-      actionIcon.innerHTML = '<span class="spinner-ring" aria-hidden="true"></span>';
-      setLetterSwap(actionLabel, 'Publishing…');
-      if (actionHint) actionHint.textContent = '水滴融进主胶囊，等待异步提交…';
-
-      actionTimer = setTimeout(() => {
-        if (actionFailMode) {
-          actionState = 'error';
-          actionCluster.dataset.state = 'idle';
-          actionDropSurf.opacity = 1;
-          actionMainSurf.tint = [0.92, 0.20, 0.28, 0.58];
-          actionMainSurf.pressBoost = 0;
-          actionIcon.innerHTML = '';
-          setLetterSwap(actionLabel, 'Retry Publish');
-          actionCluster.classList.remove('is-shaking');
-          void actionCluster.offsetWidth;
-          actionCluster.classList.add('is-shaking');
-          if (actionHint) actionHint.textContent = '提交失败 · 按钮抖动并保持可重试';
-        } else {
-          actionState = 'done';
-          actionCluster.dataset.state = 'done';
-          actionMainSurf.tint = [0.08, 0.74, 0.48, 0.56];
-          actionMainSurf.pressBoost = 1.45;
-          setTimeout(() => { actionMainSurf.pressBoost = 0; }, 380);
-          actionIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="lg-draw-check" d="M5 12.5 10 17.5 19 7.5"/></svg>';
-          setLetterSwap(actionLabel, 'Published');
-          if (actionHint) actionHint.textContent = '已融合定格为完成态 · 伴随光学波纹';
-          // Send a subtle blue optical wave across the stage from the button!
-          const sr = stageEl.getBoundingClientRect();
-          const br = actionBtn.getBoundingClientRect();
-          stage.triggerSweep({
-            x: br.left - sr.left + br.width * 0.5,
-            y: br.top - sr.top + br.height * 0.5,
-            color: [0.16, 0.62, 1.0],
-            duration: 820,
-          });
-        }
-      }, 1050);
-    }
-
-    actionBtn.addEventListener('click', triggerActionButton);
-    actionDroplet.addEventListener('click', triggerActionButton);
-    if (actionReset) actionReset.addEventListener('click', resetActionButton);
-
-    /* --- 2. Slide to Confirm (Crystal Lens Thumb + Flick Velocity) --- */
+    /* --- 7. Slide to Confirm (Crystal Thumb + Flick Confirm -> Optical Sweep!) --- */
     const slideTrack = document.getElementById('lg-slide-confirm');
     const slideThumb = document.getElementById('lg-slide-thumb');
     const slideFill = document.getElementById('lg-slide-fill');
@@ -1308,7 +1253,7 @@
     stage.register(slideTrack, {
       preset: 'frosted',
       layer: 0,
-      order: 2,
+      order: 1,
       radius: 999,
       depth: 16,
       bend: 14,
@@ -1390,11 +1335,17 @@
       slideTrack.classList.remove('is-dragging');
       slideTrack.classList.add('is-confirmed');
       slideX.target = getSlideMaxX();
-      slideLabel.textContent = 'Confirmed · 已通过滑动确认';
+      slideLabel.textContent = 'Confirmed · 已触发光学波浪切场';
       slideTrack.setAttribute('aria-valuenow', '100');
       setSlideCrystal(false);
       slideThumbSurf.pressBoost = 1.4;
       setTimeout(() => { slideThumbSurf.pressBoost = 0; }, 320);
+
+      // Cycle to next scenic wallpaper via real WebGL2 Optical Sweep!
+      const curIdx = SCENE_ORDER.indexOf(stage.scene);
+      const nextScene = SCENE_ORDER[(curIdx + 1) % 4];
+      switchCtrlScene(nextScene, slideThumb);
+      showToastPill(`Confirmed → Optical Sweep to ${nextScene}`);
     }
 
     function resetSlide() {
@@ -1402,7 +1353,7 @@
       slideDragging = false;
       slideTrack.classList.remove('is-dragging', 'is-confirmed');
       slideX.target = 0;
-      slideLabel.textContent = 'Slide to confirm · 滑动或轻甩确认';
+      slideLabel.textContent = 'Slide to confirm · 滑动或轻甩触发波浪';
       slideTrack.setAttribute('aria-valuenow', '0');
       setSlideCrystal(false);
     }
@@ -1418,7 +1369,6 @@
       slideLastTime = performance.now();
       setSlideCrystal(true);
     });
-
     slideTrack.addEventListener('pointermove', (e) => {
       if (!slideDragging || slideConfirmed) return;
       const now = performance.now();
@@ -1426,17 +1376,12 @@
       slideVelocityPxMs = slideVelocityPxMs * 0.5 + ((e.clientX - slideLastX) / dtMs) * 0.5;
       slideLastX = e.clientX;
       slideLastTime = now;
-
       const maxX = getSlideMaxX();
       const next = clamp(slideStartVal + (e.clientX - slideStartX), 0, maxX);
       slideX.target = next;
-      const pct = Math.round((next / maxX) * 100);
-      slideTrack.setAttribute('aria-valuenow', String(pct));
-      if (next >= maxX * 0.93) {
-        confirmSlide();
-      }
+      slideTrack.setAttribute('aria-valuenow', String(Math.round((next / maxX) * 100)));
+      if (next >= maxX * 0.93) confirmSlide();
     });
-
     function releaseSlide() {
       if (!slideDragging || slideConfirmed) return;
       const maxX = getSlideMaxX();
@@ -1470,15 +1415,117 @@
       const x = clamp(slideX.step(dt), 0, maxX);
       slideThumb.style.transform = `translate3d(${x.toFixed(2)}px, -50%, 0)`;
       slideFill.style.width = `${(x + (slideDragging ? 68 : 56)).toFixed(1)}px`;
-      if (!slideConfirmed) {
-        slideLabel.style.opacity = String(clamp(1 - (x / maxX) * 1.15, 0.15, 1));
-      } else {
-        slideLabel.style.opacity = '1';
-      }
+      slideLabel.style.opacity = slideConfirmed ? '1' : String(clamp(1 - (x / maxX) * 1.15, 0.15, 1));
       requestAnimationFrame(tickSlide);
     })(performance.now());
 
-    /* --- 3. Button Group (Shared Lens + Hover Reveal) --- */
+    /* --- 8. Action Button (Droplet Merge + Async Letter Swap + Sweep) --- */
+    const actionCluster = document.getElementById('lg-action-cluster');
+    const actionBtn = document.getElementById('lg-action-btn');
+    const actionDroplet = document.getElementById('lg-action-droplet');
+    const actionLabel = document.getElementById('lg-action-label');
+    const actionIcon = document.getElementById('lg-action-icon');
+    const actionHint = document.getElementById('lg-action-hint');
+    const actionFailToggle = document.getElementById('lg-action-fail-toggle');
+    const actionReset = document.getElementById('lg-action-reset');
+
+    const actionMainSurf = stage.register(actionBtn, {
+      preset: 'clear',
+      layer: 1,
+      order: 3,
+      radius: 999,
+      depth: 18,
+      bend: 20,
+      split: 0.48,
+      soft: 0.85,
+      tint: [0.06, 0.48, 1.0, 0.54],
+      light: [1.6, 0.80, 14],
+      iridescence: 0.36,
+      shadow: [10, 20, 0.28],
+    });
+    const actionDropSurf = stage.register(actionDroplet, {
+      preset: 'clear',
+      layer: 1,
+      order: 2,
+      radius: 999,
+      depth: 16,
+      bend: 22,
+      split: 0.62,
+      zoom: 1.12,
+      soft: 0.45,
+      tint: [0.06, 0.48, 1.0, 0.50],
+      light: [1.6, 0.84, 12],
+      iridescence: 0.48,
+      shadow: [10, 18, 0.26],
+    });
+
+    let actionState = 'idle';
+    let actionFailMode = false;
+    let actionTimer = null;
+
+    if (actionFailToggle) {
+      actionFailToggle.addEventListener('click', () => {
+        actionFailMode = !actionFailMode;
+        actionFailToggle.setAttribute('aria-pressed', String(actionFailMode));
+      });
+    }
+
+    function resetActionButton() {
+      clearTimeout(actionTimer);
+      actionState = 'idle';
+      actionCluster.dataset.state = 'idle';
+      actionIcon.innerHTML = '';
+      setLetterSwap(actionLabel, 'Publish Release');
+      actionMainSurf.tint = [0.06, 0.48, 1.0, 0.54];
+      actionMainSurf.pressBoost = 0;
+      actionDropSurf.hidden = false;
+      actionDropSurf.opacity = 1;
+      if (actionHint) actionHint.textContent = '点击水滴融进主胶囊';
+    }
+
+    function triggerActionButton() {
+      if (actionState === 'loading' || actionState === 'done') return;
+      actionState = 'loading';
+      actionCluster.dataset.state = 'loading';
+      actionDropSurf.opacity = 0;
+      actionMainSurf.tint = [0.06, 0.48, 1.0, 0.58];
+      actionMainSurf.pressBoost = 0.9;
+      actionIcon.innerHTML = '<span class="spinner-ring" aria-hidden="true"></span>';
+      setLetterSwap(actionLabel, 'Publishing…');
+      if (actionHint) actionHint.textContent = '水滴融合中，等待异步完成…';
+
+      actionTimer = setTimeout(() => {
+        if (actionFailMode) {
+          actionState = 'error';
+          actionCluster.dataset.state = 'idle';
+          actionDropSurf.opacity = 1;
+          actionMainSurf.tint = [0.92, 0.20, 0.28, 0.58];
+          actionMainSurf.pressBoost = 0;
+          actionIcon.innerHTML = '';
+          setLetterSwap(actionLabel, 'Retry Publish');
+          actionCluster.classList.remove('is-shaking');
+          void actionCluster.offsetWidth;
+          actionCluster.classList.add('is-shaking');
+          if (actionHint) actionHint.textContent = '提交失败 · 按钮抖动可重试';
+        } else {
+          actionState = 'done';
+          actionCluster.dataset.state = 'done';
+          actionMainSurf.tint = [0.08, 0.74, 0.48, 0.56];
+          actionMainSurf.pressBoost = 1.45;
+          setTimeout(() => { actionMainSurf.pressBoost = 0; }, 380);
+          actionIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="lg-draw-check" d="M5 12.5 10 17.5 19 7.5"/></svg>';
+          setLetterSwap(actionLabel, 'Published');
+          if (actionHint) actionHint.textContent = '已完成并定格 · 伴随光学波浪';
+          sweepFromElement(stage, stageEl, actionBtn, stage.scene, 820);
+        }
+      }, 980);
+    }
+
+    actionBtn.addEventListener('click', triggerActionButton);
+    actionDroplet.addEventListener('click', triggerActionButton);
+    if (actionReset) actionReset.addEventListener('click', resetActionButton);
+
+    /* --- 9. Shared-Lens Button Group & Glass Buttons --- */
     const btnGroup = document.getElementById('lg-btn-group');
     const groupStatus = document.getElementById('lg-group-status');
     const groupItems = Array.from(btnGroup.querySelectorAll('.lg-group-item'));
@@ -1502,86 +1549,52 @@
         groupItems.forEach((b) => b.setAttribute('aria-pressed', String(b === item)));
         groupSurf.pressBoost = 1.1;
         setTimeout(() => { groupSurf.pressBoost = 0; }, 190);
-        if (groupStatus) groupStatus.textContent = `Selected: ${item.dataset.groupAction} · 共享透镜`;
+        if (groupStatus) groupStatus.textContent = `Group: ${item.dataset.groupAction}`;
+        showToastPill(`Shared Lens Action: ${item.dataset.groupAction}`);
       });
       item.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          groupItems[(idx + 1) % groupItems.length].focus();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          groupItems[(idx - 1 + groupItems.length) % groupItems.length].focus();
-        }
+        if (e.key === 'ArrowRight') { e.preventDefault(); groupItems[(idx + 1) % groupItems.length].focus(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); groupItems[(idx - 1 + groupItems.length) % groupItems.length].focus(); }
       });
     });
 
-    /* --- 4. Clear-Cap Glass Checkboxes --- */
-    stageEl.querySelectorAll('.lg-checkbox').forEach((cb) => {
-      const cap = cb.querySelector('.lg-checkbox-cap');
-      const capSurf = stage.register(cap, {
-        preset: 'clear',
-        layer: 1,
-        order: 3,
-        radius: 9,
-        curve: 3.6,
-        depth: 10,
-        bend: 14,
-        split: 0.52,
-        zoom: 1.15,
-        soft: 0.0,
-        tint: [1, 1, 1, 0.06],
-        light: [1.5, 0.86, 8],
-        iridescence: 0.48,
-        shadow: [3, 8, 0.22],
-      });
-      const press = () => {
-        cb.classList.add('is-pressed');
-        capSurf.zoom = 1.32;
-        capSurf.bend = 22;
-        capSurf.pressBoost = 1.0;
-      };
-      const release = () => {
-        cb.classList.remove('is-pressed');
-        capSurf.zoom = 1.15;
-        capSurf.bend = 14;
-        capSurf.pressBoost = 0;
-      };
-      cb.addEventListener('pointerdown', press);
-      cb.addEventListener('pointerup', release);
-      cb.addEventListener('pointerleave', release);
-      cb.addEventListener('click', () => {
-        const next = cb.getAttribute('aria-checked') !== 'true';
-        cb.setAttribute('aria-checked', String(next));
-      });
+    stageEl.querySelectorAll('.lg-btn').forEach((btn) => {
+      const variant = btn.dataset.variant || 'clear';
+      let cfg = { preset: 'clear', layer: 1, order: 2, radius: 999, depth: 18, bend: 19, split: 0.48, soft: 1.0, tint: [1, 1, 1, 0.16], light: [1.5, 0.74, 12], shadow: [8, 16, 0.24] };
+      if (variant === 'accent') cfg.tint = [0.10, 0.52, 1.0, 0.46];
+      else if (variant === 'destructive') cfg.tint = [0.95, 0.22, 0.28, 0.44];
+      else if (variant === 'icon') { cfg.depth = 16; cfg.bend = 22; cfg.split = 0.58; cfg.soft = 0.7; }
+
+      const surf = stage.register(btn, cfg);
+      btn.addEventListener('pointerdown', () => { surf.pressBoost = 1.2; btn.classList.add('is-pressed'); });
+      const up = () => { surf.pressBoost = 0; btn.classList.remove('is-pressed'); };
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointerleave', up);
     });
 
-    /* --- 5. Marquee Lens Badges --- */
-    const BADGE_TINTS = {
-      clear:   [1, 1, 1, 0.14],
-      blue:    [0.10, 0.52, 1.0, 0.36],
-      emerald: [0.10, 0.78, 0.52, 0.34],
-      rose:    [0.96, 0.26, 0.48, 0.36],
-    };
-    stageEl.querySelectorAll('.lg-badge').forEach((badge) => {
-      const tint = BADGE_TINTS[badge.dataset.badgeTint] || BADGE_TINTS.clear;
-      stage.register(badge, {
-        preset: 'clear',
-        layer: 1,
-        order: 2,
-        radius: 999,
-        depth: 12,
-        bend: 16,
-        split: 0.58,
-        zoom: 1.10,
-        soft: 0.25,
-        tint,
-        light: [1.4, 0.76, 8],
-        iridescence: 0.42,
-        shadow: [4, 10, 0.20],
+    const likeBtn = document.getElementById('lg-like-btn');
+    if (likeBtn) {
+      likeBtn.addEventListener('click', () => {
+        const liked = likeBtn.dataset.liked === 'true';
+        likeBtn.dataset.liked = String(!liked);
+        const s = stage.getSurface(likeBtn);
+        if (s) s.tint = !liked ? [0.98, 0.24, 0.48, 0.48] : [1, 1, 1, 0.16];
+        showToastPill(!liked ? '♥ Liked optical preset' : 'Removed like');
       });
-    });
+    }
+    const deleteResetBtn = document.getElementById('lg-delete-btn');
+    if (deleteResetBtn) {
+      deleteResetBtn.addEventListener('click', () => {
+        baseCardTint = [0.06, 0.08, 0.14, 0.24];
+        boostSplit = false;
+        resetActionButton();
+        resetSlide();
+        applyCardOptics();
+        showToastPill('↺ Reset controls & optical tints');
+      });
+    }
 
-    /* --- 6. Glass Input (Pinching Clear Droplet & Validation Shake) --- */
+    /* --- 10. Glass Input (Pinching Clear Droplet & Validation Shake) --- */
     const inputRow = document.getElementById('lg-input-row');
     const inputShell = document.getElementById('lg-input-shell');
     const emailInput = document.getElementById('lg-email-input');
@@ -1592,7 +1605,7 @@
     const inputShellSurf = stage.register(inputShell, {
       preset: 'frosted',
       layer: 0,
-      order: 2,
+      order: 1,
       radius: 999,
       depth: 16,
       bend: 14,
@@ -1629,7 +1642,6 @@
       inputFeedback.classList.remove('is-shown', 'is-error', 'is-ok');
       inputShellSurf.tint = [0.06, 0.08, 0.14, 0.28];
     });
-
     inputClear.addEventListener('click', () => {
       emailInput.value = '';
       syncInputDroplet();
@@ -1637,7 +1649,6 @@
       inputShellSurf.tint = [0.06, 0.08, 0.14, 0.28];
       emailInput.focus();
     });
-
     function validateInput() {
       const val = emailInput.value.trim();
       const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
@@ -1647,7 +1658,7 @@
         void inputRow.offsetWidth;
         inputRow.classList.add('is-shaking');
         inputShellSurf.tint = [0.95, 0.22, 0.32, 0.28];
-        inputFeedback.textContent = '格式校验失败 · 请输入如 optics@liquid.glass 的有效邮箱';
+        inputFeedback.textContent = '校验失败 · 请输入有效邮箱，例如 optics@liquid.glass';
         inputFeedback.classList.add('is-shown', 'is-error');
       } else {
         inputShellSurf.tint = [0.10, 0.78, 0.50, 0.24];
@@ -1658,415 +1669,7 @@
     inputSubmit.addEventListener('click', validateInput);
     emailInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') validateInput(); });
 
-    /* --- 7. Multi-Layer Glass Search (Budding Droplets -> Growing Results) --- */
-    const searchWrap = document.getElementById('lg-search-wrap');
-    const searchShell = document.getElementById('lg-search-shell');
-    const searchInput = document.getElementById('lg-search-input');
-    const searchClear = document.getElementById('lg-search-clear');
-    const searchResults = document.getElementById('lg-search-results');
-    const budBtns = Array.from(stageEl.querySelectorAll('.lg-bud-pill'));
-
-    stage.register(searchShell, {
-      preset: 'frosted',
-      layer: 0,
-      order: 2,
-      radius: 22,
-      curve: 4.0,
-      depth: 18,
-      bend: 15,
-      split: 0.30,
-      soft: 2.3,
-      tint: [0.06, 0.08, 0.14, 0.28],
-      light: [1.4, 0.62, 12],
-      shadow: [10, 20, 0.24],
-    });
-    const budSurfs = budBtns.map((b) => stage.register(b, {
-      preset: 'clear',
-      layer: 1,
-      order: 2,
-      radius: 999,
-      depth: 12,
-      bend: 16,
-      split: 0.42,
-      soft: 0.65,
-      tint: [1, 1, 1, 0.14],
-      light: [1.4, 0.72, 9],
-      shadow: [4, 10, 0.20],
-    }));
-
-    const SEARCH_CATALOG = [
-      { title: 'Action Button', layer: 'Control', note: 'Droplet merge & async swap' },
-      { title: 'Slide to Confirm', layer: 'Control', note: 'Crystal thumb & flick confirm' },
-      { title: 'Date Reel', layer: 'Control', note: 'Momentum drum wheel picker' },
-      { title: 'Accordion', layer: 'Control', note: 'Pill to card glass morph' },
-      { title: 'Toast Stack', layer: 'Control', note: 'Stacked pile & swipe dismiss' },
-      { title: 'Superellipse SDF', layer: 'Shader', note: '|x|ᵉ + |y|ᵉ = 1 bevel normal' },
-      { title: '7-Tap Dispersion', layer: 'Shader', note: 'Anti-banding spectral RGB split' },
-      { title: 'Optical Sweep Wave', layer: 'Shader', note: 'Chromatic wave scene transition' },
-      { title: 'Harmonic Spring', layer: 'Spring', note: 'Underdamped tactile overshoot' },
-      { title: 'Velocity Squish', layer: 'Spring', note: 'Elastic stretch on drag' },
-    ];
-
-    let activeSearchIdx = 0;
-    function renderSearch() {
-      const q = searchInput.value.trim().toLowerCase();
-      const expanded = q.length > 0;
-      searchWrap.dataset.expanded = String(expanded);
-      searchClear.hidden = !expanded;
-      budSurfs.forEach((s) => { s.opacity = expanded ? 0 : 1; });
-
-      if (!expanded) {
-        searchResults.innerHTML = '';
-        return;
-      }
-      const hits = SEARCH_CATALOG.filter((item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.layer.toLowerCase().includes(q) ||
-        item.note.toLowerCase().includes(q)
-      ).slice(0, 4);
-
-      activeSearchIdx = 0;
-      if (hits.length === 0) {
-        searchResults.innerHTML = '<div class="lg-search-hit"><span>No matching optics found</span><small>0 hits</small></div>';
-        return;
-      }
-      searchResults.innerHTML = hits.map((h, i) => `
-        <button type="button" class="lg-search-hit ${i === 0 ? 'is-active' : ''}" data-hit-title="${h.title}">
-          <span><strong>${h.title}</strong> · ${h.note}</span>
-          <small>${h.layer}</small>
-        </button>
-      `).join('');
-      searchResults.querySelectorAll('.lg-search-hit').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          searchInput.value = btn.dataset.hitTitle;
-          renderSearch();
-        });
-      });
-    }
-
-    searchInput.addEventListener('input', renderSearch);
-    searchInput.addEventListener('keydown', (e) => {
-      const items = Array.from(searchResults.querySelectorAll('button.lg-search-hit'));
-      if (e.key === 'Escape') {
-        searchInput.value = '';
-        renderSearch();
-      } else if (e.key === 'ArrowDown' && items.length) {
-        e.preventDefault();
-        activeSearchIdx = (activeSearchIdx + 1) % items.length;
-        items.forEach((b, i) => b.classList.toggle('is-active', i === activeSearchIdx));
-      } else if (e.key === 'ArrowUp' && items.length) {
-        e.preventDefault();
-        activeSearchIdx = (activeSearchIdx - 1 + items.length) % items.length;
-        items.forEach((b, i) => b.classList.toggle('is-active', i === activeSearchIdx));
-      } else if (e.key === 'Enter' && items[activeSearchIdx]) {
-        e.preventDefault();
-        items[activeSearchIdx].click();
-      }
-    });
-    searchClear.addEventListener('click', () => {
-      searchInput.value = '';
-      renderSearch();
-      searchInput.focus();
-    });
-    budBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        searchInput.value = b.dataset.layerQuery;
-        renderSearch();
-        searchInput.focus();
-      });
-    });
-
-    /* --- 8. Kit Buttons (Verify & Popover Trigger) --- */
-    stageEl.querySelectorAll('.lg-kit-btn').forEach((btn) => {
-      const variant = btn.dataset.variant || 'clear';
-      const surf = stage.register(btn, {
-        preset: 'clear',
-        layer: 1,
-        order: 2,
-        radius: 999,
-        depth: 16,
-        bend: 18,
-        split: 0.45,
-        soft: 0.95,
-        tint: variant === 'accent' ? [0.10, 0.52, 1.0, 0.46] : [1, 1, 1, 0.16],
-        light: [1.5, 0.74, 12],
-        shadow: [8, 16, 0.24],
-      });
-      btn.addEventListener('pointerdown', () => { surf.pressBoost = 1.2; btn.classList.add('is-pressed'); });
-      const up = () => { surf.pressBoost = 0; btn.classList.remove('is-pressed'); };
-      btn.addEventListener('pointerup', up);
-      btn.addEventListener('pointerleave', up);
-    });
-
-    /* --- 9. Liquid Select (Stretching Neck + Layer-1 List) --- */
-    const selectTrigger = document.getElementById('lg-select-trigger');
-    const selectVal = document.getElementById('lg-select-val');
-    const selectDot = document.getElementById('lg-select-dot');
-    const selectNeck = document.getElementById('lg-select-neck');
-    const selectList = document.getElementById('lg-select-list');
-    const selectOptions = Array.from(selectList.querySelectorAll('[role="option"]'));
-
-    const selectTrigSurf = stage.register(selectTrigger, {
-      preset: 'frosted',
-      layer: 0,
-      order: 2,
-      radius: 18,
-      curve: 3.8,
-      depth: 18,
-      bend: 16,
-      split: 0.36,
-      soft: 1.8,
-      tint: [0.22, 0.74, 0.97, 0.16],
-      light: [1.4, 0.66, 12],
-      shadow: [8, 18, 0.22],
-    });
-    const selectNeckSurf = stage.register(selectNeck, {
-      preset: 'clear',
-      layer: 1,
-      order: 9,
-      radius: 999,
-      depth: 8,
-      bend: 14,
-      split: 0.4,
-      soft: 1.4,
-      tint: [0.09, 0.11, 0.18, 0.38],
-      shadow: [4, 10, 0.18],
-      opacity: 0,
-    });
-    selectNeckSurf.hidden = true;
-
-    const selectListSurf = stage.register(selectList, {
-      preset: 'frosted',
-      layer: 1,
-      order: 10,
-      radius: 22,
-      curve: 4.0,
-      depth: 24,
-      bend: 22,
-      split: 0.56,
-      zoom: 1.04,
-      soft: 2.2,
-      tint: [0.09, 0.11, 0.18, 0.42],
-      light: [1.6, 0.74, 14],
-      iridescence: 0.36,
-      shadow: [18, 36, 0.44],
-      opacity: 0,
-    });
-    selectListSurf.hidden = true;
-
-    let selectOpen = false;
-    function openSelect() {
-      closePopover();
-      const sr = stageEl.getBoundingClientRect();
-      const tr = selectTrigger.getBoundingClientRect();
-      const listW = Math.max(260, Math.min(320, tr.width));
-      const left = clamp(tr.left - sr.left, 14, Math.max(14, sr.width - listW - 14));
-      const listH = 264;
-      const openAbove = (tr.bottom - sr.top + listH + 18) > sr.height;
-      const top = openAbove
-        ? Math.max(14, tr.top - sr.top - listH - 8)
-        : Math.min(sr.height - listH - 14, tr.bottom - sr.top + 8);
-
-      selectList.style.width = `${listW}px`;
-      selectList.style.left = `${left}px`;
-      selectList.style.top = `${top}px`;
-      selectList.style.transformOrigin = openAbove ? 'bottom center' : 'top center';
-
-      // Position stretching liquid neck bridge
-      selectNeck.style.left = `${left + listW * 0.5 - 28}px`;
-      selectNeck.style.top = `${openAbove ? tr.top - sr.top - 11 : tr.bottom - sr.top - 3}px`;
-
-      selectTrigger.setAttribute('aria-expanded', 'true');
-      selectNeck.classList.add('is-open');
-      selectList.classList.add('is-open');
-      selectNeckSurf.hidden = false;
-      selectNeckSurf.opacity = 1;
-      selectListSurf.hidden = false;
-      selectListSurf.opacity = 1;
-      selectOpen = true;
-    }
-
-    function closeSelect() {
-      if (!selectOpen) return;
-      selectTrigger.setAttribute('aria-expanded', 'false');
-      selectNeck.classList.remove('is-open');
-      selectList.classList.remove('is-open');
-      selectNeckSurf.opacity = 0;
-      selectNeckSurf.hidden = true;
-      selectListSurf.opacity = 0;
-      selectListSurf.hidden = true;
-      selectOpen = false;
-    }
-
-    selectTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (selectOpen) closeSelect();
-      else openSelect();
-    });
-
-    selectOptions.forEach((opt) => {
-      opt.addEventListener('click', () => {
-        selectOptions.forEach((o) => o.setAttribute('aria-selected', String(o === opt)));
-        selectVal.textContent = opt.dataset.value;
-        selectDot.style.background = opt.dataset.color;
-        if (opt.dataset.tint) {
-          selectTrigSurf.tint = opt.dataset.tint.split(',').map(Number);
-        }
-        selectTrigSurf.pressBoost = 1.1;
-        setTimeout(() => { selectTrigSurf.pressBoost = 0; }, 220);
-        closeSelect();
-      });
-    });
-
-    /* --- 10. Unfolding Popover (In-Place Morph) --- */
-    const popTrigger = document.getElementById('lg-popover-trigger');
-    const popCard = document.getElementById('lg-popover-card');
-    const popClose = document.getElementById('lg-popover-close');
-    const popReadout = document.getElementById('lg-selection-readout');
-
-    const popCardSurf = stage.register(popCard, {
-      preset: 'frosted',
-      layer: 1,
-      order: 12,
-      radius: 24,
-      curve: 4.0,
-      depth: 26,
-      bend: 24,
-      split: 0.60,
-      zoom: 1.05,
-      soft: 2.15,
-      tint: [0.10, 0.14, 0.24, 0.42],
-      light: [1.6, 0.78, 15],
-      iridescence: 0.42,
-      shadow: [20, 38, 0.46],
-      opacity: 0,
-    });
-    popCardSurf.hidden = true;
-
-    let popOpen = false;
-    let currentTempo = 'Default';
-    let currentPopTint = 'Sky';
-
-    function updateReadout() {
-      if (popReadout) popReadout.textContent = `Tempo: ${currentTempo} · Accent: ${currentPopTint}`;
-    }
-
-    function openPopover() {
-      closeSelect();
-      const sr = stageEl.getBoundingClientRect();
-      const tr = popTrigger.getBoundingClientRect();
-      const pw = 286;
-      const ph = 186;
-      const left = clamp(tr.left - sr.left, 14, Math.max(14, sr.width - pw - 14));
-      const top = clamp(tr.top - sr.top - ph + tr.height, 14, Math.max(14, sr.height - ph - 14));
-      popCard.style.left = `${left}px`;
-      popCard.style.top = `${top}px`;
-      popTrigger.setAttribute('aria-expanded', 'true');
-      popCard.classList.add('is-open');
-      popCardSurf.hidden = false;
-      popCardSurf.opacity = 1;
-      popOpen = true;
-    }
-
-    function closePopover() {
-      if (!popOpen) return;
-      popTrigger.setAttribute('aria-expanded', 'false');
-      popCard.classList.remove('is-open');
-      popCardSurf.opacity = 0;
-      popCardSurf.hidden = true;
-      popOpen = false;
-    }
-
-    popTrigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (popOpen) closePopover();
-      else openPopover();
-    });
-    if (popClose) popClose.addEventListener('click', closePopover);
-
-    popCard.querySelectorAll('[data-tempo-set]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.tempoSet;
-        stageEl.dataset.tempo = t;
-        currentTempo = t === 'quick' ? 'Quick' : 'Default';
-        popCard.querySelectorAll('[data-tempo-set]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        updateReadout();
-      });
-    });
-
-    popCard.querySelectorAll('[data-pop-tint]').forEach((dot) => {
-      dot.addEventListener('click', () => {
-        currentPopTint = dot.dataset.popTint;
-        popCardSurf.tint = dot.dataset.rgba.split(',').map(Number);
-        popCard.querySelectorAll('[data-pop-tint]').forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
-        updateReadout();
-      });
-    });
-
-    document.addEventListener('pointerdown', (e) => {
-      if (selectOpen && !selectList.contains(e.target) && !selectTrigger.contains(e.target)) closeSelect();
-      if (popOpen && !popCard.contains(e.target) && !popTrigger.contains(e.target)) closePopover();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeSelect();
-        closePopover();
-      }
-    });
-
-    return stage;
-  }
-
-  /* ========================================================================
-     STAGE 5: DATE REEL, ACCORDION, TOAST STACK, DIALOG & OPTICAL SWEEP
-     ======================================================================== */
-  function initMotionStage() {
-    const stageEl = document.getElementById('motion-stage');
-    if (!stageEl) return null;
-
-    const stage = new Stage(stageEl, {
-      scene: 'aurora',
-      dark: true,
-    });
-
-    const cardSurfs = [];
-    stageEl.querySelectorAll('.lg-ctrl-card').forEach((card) => {
-      cardSurfs.push(stage.register(card, {
-        preset: 'darkGlass',
-        layer: 0,
-        order: 0,
-        radius: 26,
-        curve: 4.0,
-        depth: 22,
-        bend: 16,
-        split: 0.30,
-        soft: 2.35,
-        tint: [0.06, 0.08, 0.14, 0.24],
-        light: [1.4, 0.56, 13],
-        shadow: [14, 28, 0.28],
-      }));
-    });
-
-    const motionSceneBtns = document.querySelectorAll('[data-motion-scene]');
-    function applyMotionSceneUI(sc) {
-      motionSceneBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.motionScene === sc)));
-      const isLight = sc === 'editorial';
-      stage.setDark(!isLight);
-      stageEl.classList.toggle('is-light-scene', isLight);
-      cardSurfs.forEach((s) => {
-        s.tint = isLight ? [1, 1, 1, 0.34] : [0.06, 0.08, 0.14, 0.24];
-      });
-    }
-
-    motionSceneBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const sc = btn.dataset.motionScene;
-        stage.setScene(sc);
-        applyMotionSceneUI(sc);
-      });
-    });
-
-    /* --- 1. Date Reel (Momentum Drum Wheels + Central Clear Lens Bar) --- */
+    /* --- 11. Date Reel (Momentum Drum Wheels + Central Clear Lens Bar) --- */
     const reelLensEl = document.getElementById('lg-reel-lens');
     const reelValueEl = document.getElementById('lg-reel-value');
     const reelLensSurf = stage.register(reelLensEl, {
@@ -2139,7 +1742,6 @@
         lastT = performance.now();
         reelLensSurf.pressBoost = 0.85;
       });
-
       colEl.addEventListener('pointermove', (e) => {
         if (!dragging) return;
         const now = performance.now();
@@ -2148,16 +1750,13 @@
         vel = vel * 0.45 + (-dy / dt) * 16 * 0.55;
         lastY = e.clientY;
         lastT = now;
-
         const raw = startPos - (e.clientY - startY);
-        // Rubber-band overstretch past ends
         if (raw < 0) pos = raw * 0.34;
         else if (raw > maxPos) pos = maxPos + (raw - maxPos) * 0.34;
         else pos = raw;
         target = pos;
         syncSelection(Math.round(clamp(pos, 0, maxPos) / ITEM_H));
       });
-
       function endDrag() {
         if (!dragging) return;
         dragging = false;
@@ -2169,15 +1768,12 @@
       }
       colEl.addEventListener('pointerup', endDrag);
       colEl.addEventListener('pointercancel', endDrag);
-
       colEl.addEventListener('wheel', (e) => {
         e.preventDefault();
-        const dir = e.deltaY > 0 ? 1 : -1;
-        const nextIdx = clamp(index + dir, 0, items.length - 1);
+        const nextIdx = clamp(index + (e.deltaY > 0 ? 1 : -1), 0, items.length - 1);
         target = nextIdx * ITEM_H;
         syncSelection(nextIdx);
       }, { passive: false });
-
       colEl.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
@@ -2252,55 +1848,375 @@
       });
     });
 
-    /* --- 2. Morphing Glass Accordion (Pills <-> Tiles + Up/Down Stepping) --- */
-    const accEl = document.getElementById('lg-accordion');
-    const accItems = Array.from(accEl.querySelectorAll('.lg-acc-item'));
-    const accVariantBtn = document.getElementById('lg-acc-variant');
-    const accPrevBtn = document.getElementById('lg-acc-prev');
-    const accNextBtn = document.getElementById('lg-acc-next');
-
-    const accSurfs = accItems.map((item) => stage.register(item, {
-      preset: 'clear',
+    /* --- 12. Layer-1 Floating Overlays: Context Menu, Liquid Select & Unfolding Popover --- */
+    const menuEl = document.getElementById('lg-context-menu');
+    const menuTrigger = document.getElementById('lg-menu-trigger');
+    const menuSurf = stage.register(menuEl, {
+      preset: 'frosted',
       layer: 1,
-      order: 2,
+      order: 18,
+      radius: 22,
+      curve: 4.0,
+      depth: 24,
+      bend: 22,
+      split: 0.52,
+      zoom: 1.04,
+      soft: 2.35,
+      tint: [0.09, 0.11, 0.17, 0.40],
+      light: [1.5, 0.68, 14],
+      iridescence: 0.30,
+      shadow: [18, 34, 0.42],
+      opacity: 0,
+    });
+    menuSurf.hidden = true;
+
+    const selectTrigger = document.getElementById('lg-select-trigger');
+    const selectVal = document.getElementById('lg-select-val');
+    const selectDot = document.getElementById('lg-select-dot');
+    const selectNeck = document.getElementById('lg-select-neck');
+    const selectList = document.getElementById('lg-select-list');
+    const selectOptions = Array.from(selectList.querySelectorAll('[role="option"]'));
+
+    const selectTrigSurf = stage.register(selectTrigger, {
+      preset: 'frosted',
+      layer: 0,
+      order: 1,
+      radius: 18,
       curve: 3.8,
       depth: 18,
-      bend: 18,
-      split: 0.42,
-      soft: 1.35,
-      tint: [1, 1, 1, 0.12],
-      light: [1.5, 0.72, 12],
-      iridescence: 0.32,
+      bend: 16,
+      split: 0.36,
+      soft: 1.8,
+      tint: [0.22, 0.74, 0.97, 0.16],
+      light: [1.4, 0.66, 12],
       shadow: [8, 18, 0.22],
-    }));
-
-    let openAccIdx = 0;
-    function setAccOpen(idx) {
-      openAccIdx = clamp(idx, 0, accItems.length - 1);
-      accItems.forEach((item, i) => {
-        const open = i === openAccIdx;
-        item.classList.toggle('is-open', open);
-        item.querySelector('.lg-acc-trigger').setAttribute('aria-expanded', String(open));
-        accSurfs[i].tint = open ? [1, 1, 1, 0.18] : [1, 1, 1, 0.11];
-        accSurfs[i].soft = open ? 1.85 : 1.05;
-      });
-    }
-    setAccOpen(0);
-
-    accItems.forEach((item, i) => {
-      item.querySelector('.lg-acc-trigger').addEventListener('click', () => setAccOpen(i));
     });
-    if (accPrevBtn) accPrevBtn.addEventListener('click', () => setAccOpen((openAccIdx - 1 + accItems.length) % accItems.length));
-    if (accNextBtn) accNextBtn.addEventListener('click', () => setAccOpen((openAccIdx + 1) % accItems.length));
-    if (accVariantBtn) {
-      accVariantBtn.addEventListener('click', () => {
-        const next = accEl.dataset.variant === 'pills' ? 'tiles' : 'pills';
-        accEl.dataset.variant = next;
-        accVariantBtn.textContent = next === 'pills' ? 'Mode: Pills' : 'Mode: Tiles';
+    const selectNeckSurf = stage.register(selectNeck, {
+      preset: 'clear',
+      layer: 1,
+      order: 14,
+      radius: 999,
+      depth: 8,
+      bend: 14,
+      split: 0.4,
+      soft: 1.4,
+      tint: [0.09, 0.11, 0.18, 0.40],
+      shadow: [4, 10, 0.18],
+      opacity: 0,
+    });
+    selectNeckSurf.hidden = true;
+
+    const selectListSurf = stage.register(selectList, {
+      preset: 'frosted',
+      layer: 1,
+      order: 15,
+      radius: 22,
+      curve: 4.0,
+      depth: 24,
+      bend: 22,
+      split: 0.56,
+      zoom: 1.04,
+      soft: 2.2,
+      tint: [0.09, 0.11, 0.18, 0.44],
+      light: [1.6, 0.74, 14],
+      iridescence: 0.36,
+      shadow: [18, 36, 0.44],
+      opacity: 0,
+    });
+    selectListSurf.hidden = true;
+
+    const popTrigger = document.getElementById('lg-popover-trigger');
+    const popCard = document.getElementById('lg-popover-card');
+    const popClose = document.getElementById('lg-popover-close');
+    const popCardSurf = stage.register(popCard, {
+      preset: 'frosted',
+      layer: 1,
+      order: 16,
+      radius: 24,
+      curve: 4.0,
+      depth: 26,
+      bend: 24,
+      split: 0.60,
+      zoom: 1.05,
+      soft: 2.15,
+      tint: [0.10, 0.16, 0.26, 0.44],
+      light: [1.6, 0.78, 15],
+      iridescence: 0.42,
+      shadow: [20, 38, 0.46],
+      opacity: 0,
+    });
+    popCardSurf.hidden = true;
+
+    let menuOpen = false;
+    let selectOpen = false;
+    let popOpen = false;
+
+    function closeMenu() {
+      if (!menuOpen) return;
+      menuEl.classList.remove('is-open');
+      menuSurf.opacity = 0;
+      menuSurf.hidden = true;
+      menuOpen = false;
+    }
+    function closeSelect() {
+      if (!selectOpen) return;
+      selectTrigger.setAttribute('aria-expanded', 'false');
+      selectNeck.classList.remove('is-open');
+      selectList.classList.remove('is-open');
+      selectNeckSurf.opacity = 0;
+      selectNeckSurf.hidden = true;
+      selectListSurf.opacity = 0;
+      selectListSurf.hidden = true;
+      selectOpen = false;
+    }
+    function closePopover() {
+      if (!popOpen) return;
+      popTrigger.setAttribute('aria-expanded', 'false');
+      popCard.classList.remove('is-open');
+      popCardSurf.opacity = 0;
+      popCardSurf.hidden = true;
+      popOpen = false;
+    }
+
+    function openMenuAt(x, y) {
+      closeSelect();
+      closePopover();
+      const r = stageEl.getBoundingClientRect();
+      const mw = 216;
+      const mh = 228;
+      menuEl.style.left = `${clamp(x, 14, Math.max(14, r.width - mw - 14))}px`;
+      menuEl.style.top = `${clamp(y, 14, Math.max(14, r.height - mh - 14))}px`;
+      menuEl.classList.add('is-open');
+      menuSurf.hidden = false;
+      menuSurf.opacity = 1;
+      menuOpen = true;
+    }
+
+    if (menuTrigger) {
+      menuTrigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (menuOpen) { closeMenu(); return; }
+        const sr = stageEl.getBoundingClientRect();
+        const br = menuTrigger.getBoundingClientRect();
+        openMenuAt(br.left - sr.left, br.bottom - sr.top + 10);
+      });
+    }
+    stageEl.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      const sr = stageEl.getBoundingClientRect();
+      openMenuAt(e.clientX - sr.left, e.clientY - sr.top);
+    });
+    menuEl.querySelectorAll('button').forEach((item) => {
+      item.addEventListener('click', () => {
+        const cmd = item.dataset.menuCmd;
+        if (cmd === 'sweep-prism') switchCtrlScene('prism', menuEl);
+        else if (cmd === 'sweep-aurora') switchCtrlScene('aurora', menuEl);
+        else if (cmd === 'boost-split') {
+          boostSplit = !boostSplit;
+          if (checkboxEls[2]) checkboxEls[2].setAttribute('aria-checked', String(boostSplit));
+          applyCardOptics();
+        } else if (cmd === 'reset-stage') {
+          baseCardTint = [0.06, 0.08, 0.14, 0.24];
+          boostSplit = false;
+          resetActionButton();
+          resetSlide();
+          applyCardOptics();
+        }
+        showToastPill(`Executed: ${item.dataset.action}`);
+        closeMenu();
+      });
+    });
+
+    function openSelect() {
+      closeMenu();
+      closePopover();
+      const sr = stageEl.getBoundingClientRect();
+      const tr = selectTrigger.getBoundingClientRect();
+      const listW = Math.max(250, Math.min(310, tr.width));
+      const left = clamp(tr.left - sr.left, 14, Math.max(14, sr.width - listW - 14));
+      const listH = 264;
+      const openAbove = (tr.bottom - sr.top + listH + 18) > sr.height;
+      const top = openAbove
+        ? Math.max(14, tr.top - sr.top - listH - 8)
+        : Math.min(sr.height - listH - 14, tr.bottom - sr.top + 8);
+
+      selectList.style.width = `${listW}px`;
+      selectList.style.left = `${left}px`;
+      selectList.style.top = `${top}px`;
+      selectList.style.transformOrigin = openAbove ? 'bottom center' : 'top center';
+      selectNeck.style.left = `${left + listW * 0.5 - 28}px`;
+      selectNeck.style.top = `${openAbove ? tr.top - sr.top - 11 : tr.bottom - sr.top - 3}px`;
+
+      selectTrigger.setAttribute('aria-expanded', 'true');
+      selectNeck.classList.add('is-open');
+      selectList.classList.add('is-open');
+      selectNeckSurf.hidden = false;
+      selectNeckSurf.opacity = 1;
+      selectListSurf.hidden = false;
+      selectListSurf.opacity = 1;
+      selectOpen = true;
+    }
+
+    selectTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (selectOpen) closeSelect();
+      else openSelect();
+    });
+    selectOptions.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        selectOptions.forEach((o) => o.setAttribute('aria-selected', String(o === opt)));
+        selectVal.textContent = opt.dataset.value;
+        selectDot.style.background = opt.dataset.color;
+        if (opt.dataset.tint) {
+          baseCardTint = opt.dataset.tint.split(',').map(Number);
+          selectTrigSurf.tint = [...baseCardTint];
+          applyCardOptics();
+        }
+        selectTrigSurf.pressBoost = 1.1;
+        setTimeout(() => { selectTrigSurf.pressBoost = 0; }, 220);
+        showToastPill(`Material: ${opt.dataset.value}`);
+        closeSelect();
+      });
+    });
+
+    function openPopover() {
+      closeMenu();
+      closeSelect();
+      const sr = stageEl.getBoundingClientRect();
+      const tr = popTrigger.getBoundingClientRect();
+      const pw = 286;
+      const ph = 186;
+      popCard.style.left = `${clamp(tr.right - sr.left - pw, 14, Math.max(14, sr.width - pw - 14))}px`;
+      popCard.style.top = `${clamp(tr.top - sr.top - ph + tr.height, 14, Math.max(14, sr.height - ph - 14))}px`;
+      popTrigger.setAttribute('aria-expanded', 'true');
+      popCard.classList.add('is-open');
+      popCardSurf.hidden = false;
+      popCardSurf.opacity = 1;
+      popOpen = true;
+    }
+
+    popTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (popOpen) closePopover();
+      else openPopover();
+    });
+    if (popClose) popClose.addEventListener('click', closePopover);
+
+    popCard.querySelectorAll('[data-tempo-set]').forEach((btn) => {
+      btn.addEventListener('click', () => setStageTempo(btn.dataset.tempoSet));
+    });
+    popCard.querySelectorAll('[data-pop-tint]').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        popCardSurf.tint = dot.dataset.rgba.split(',').map(Number);
+        popCard.querySelectorAll('[data-pop-tint]').forEach((d) => d.setAttribute('aria-pressed', String(d === dot)));
+      });
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (menuOpen && !menuEl.contains(e.target) && e.target !== menuTrigger) closeMenu();
+      if (selectOpen && !selectList.contains(e.target) && !selectTrigger.contains(e.target)) closeSelect();
+      if (popOpen && !popCard.contains(e.target) && !popTrigger.contains(e.target)) closePopover();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeMenu(); closeSelect(); closePopover(); }
+    });
+
+    return stage;
+  }
+
+  /* ========================================================================
+     STAGE 4: LIVING SPATIAL OS (Multi-Layer Search, Accordion, Toast Stack,
+     Centered Glass Dialog & Optical Sweep over Live Audio Spectrum)
+     ======================================================================== */
+  function initSpatialStage() {
+    const stageEl = document.getElementById('spatial-stage');
+    if (!stageEl) return null;
+
+    let isPlaying = true;
+    let trackIdx = 0;
+    let progress = 0.36;
+
+    const TRACKS = [
+      { title: 'Glasshouse Reverie', artist: 'Solstice Ensemble', dur: '4:12', colors: ['#38bdf8', '#818cf8', '#f472b6'] },
+      { title: 'Chromatic Horizon', artist: 'K. Takahashi', dur: '3:48', colors: ['#34d399', '#22d3ee', '#a78bfa'] },
+      { title: 'Ventura Nocturne', artist: 'Pacific Optics', dur: '5:04', colors: ['#fb923c', '#f43f5e', '#facc15'] },
+    ];
+
+    function paintSpatialOverlay(ctx, w, h, t) {
+      const tr = TRACKS[trackIdx];
+      const barCount = 34;
+      const areaX = w * 0.44;
+      const areaW = w * 0.52;
+      const baseY = h * 0.42;
+      const bw = areaW / barCount;
+
+      for (let i = 0; i < barCount; i++) {
+        const u = i / (barCount - 1);
+        const envelope = Math.sin(u * Math.PI);
+        const wave = isPlaying
+          ? (0.35 + 0.65 * Math.abs(Math.sin(t * 2.6 + i * 0.42) * Math.cos(t * 1.4 - i * 0.23)))
+          : 0.16;
+        const bh = (28 + 145 * wave) * (0.35 + 0.65 * envelope);
+        const grad = ctx.createLinearGradient(0, baseY - bh * 0.6, 0, baseY + bh * 0.6);
+        grad.addColorStop(0, tr.colors[0]);
+        grad.addColorStop(0.5, tr.colors[1]);
+        grad.addColorStop(1, tr.colors[2]);
+        ctx.fillStyle = grad;
+        ctx.globalAlpha = 0.82;
+        const x = areaX + i * bw + bw * 0.18;
+        ctx.beginPath();
+        ctx.roundRect(x, baseY - bh * 0.5, Math.max(4, bw * 0.58), bh, 6);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      return true;
+    }
+
+    const stage = new Stage(stageEl, {
+      scene: 'prism',
+      dark: true,
+      animated: true,
+      overlayPainter: paintSpatialOverlay,
+    });
+
+    // Register spatial OS Layer-0 glass panels & bar
+    stageEl.querySelectorAll('.sp-glass-panel').forEach((el) => {
+      stage.register(el, {
+        preset: 'darkGlass',
+        layer: 0,
+        order: 0,
+        radius: 28,
+        curve: 4.0,
+        depth: 26,
+        bend: 22,
+        split: 0.45,
+        soft: 1.95,
+        tint: [0.07, 0.09, 0.16, 0.26],
+        light: [1.5, 0.65, 14],
+        iridescence: 0.32,
+        shadow: [16, 30, 0.34],
+      });
+    });
+
+    const actionBarEl = stageEl.querySelector('.sp-action-bar');
+    if (actionBarEl) {
+      stage.register(actionBarEl, {
+        preset: 'darkGlass',
+        layer: 0,
+        order: 0,
+        radius: 20,
+        curve: 3.8,
+        depth: 18,
+        bend: 16,
+        split: 0.34,
+        soft: 1.8,
+        tint: [0.07, 0.09, 0.16, 0.28],
+        light: [1.4, 0.60, 12],
+        shadow: [10, 20, 0.26],
       });
     }
 
-    /* --- 3. Stacked Glass Toasts (Pile -> Expand -> Swipe Dismiss) --- */
+    /* --- Stacked Glass Toasts (Pile -> Expand -> Swipe Dismiss) --- */
     const toastDock = document.getElementById('lg-toast-dock');
     const toastHeader = document.getElementById('lg-toast-header');
     const toastCount = document.getElementById('lg-toast-count');
@@ -2319,13 +2235,13 @@
         bend: 12,
         split: 0.32,
         soft: 1.2,
-        tint: [0.08, 0.10, 0.16, 0.42],
+        tint: [0.08, 0.10, 0.16, 0.46],
         light: [1.4, 0.72, 8],
         shadow: [4, 10, 0.24],
       });
     });
 
-    const activeToasts = []; // newest first
+    const activeToasts = [];
     let toastExpanded = false;
 
     function pulseStageLean() {
@@ -2340,12 +2256,9 @@
       toastDock.dataset.expanded = String(toastExpanded);
       toastHeader.hidden = !toastExpanded || count === 0;
       if (toastCount) toastCount.textContent = `${count} Notification${count > 1 ? 's' : ''}`;
-
-      if (!toastExpanded) {
-        toastStack.style.height = count ? `${72 + Math.min(count - 1, 2) * 12}px` : '0px';
-      } else {
-        toastStack.style.height = 'auto';
-      }
+      toastStack.style.height = !toastExpanded
+        ? (count ? `${72 + Math.min(count - 1, 2) * 12}px` : '0px')
+        : 'auto';
 
       activeToasts.forEach((t, idx) => {
         if (toastExpanded) {
@@ -2358,9 +2271,7 @@
         } else {
           const depth = Math.min(idx, 3);
           const visible = idx < 3;
-          const ty = -depth * 11;
-          const sc = 1 - depth * 0.055;
-          t.el.style.transform = `translate3d(0, ${ty}px, 0) scale(${sc.toFixed(3)})`;
+          t.el.style.transform = `translate3d(0, ${-depth * 11}px, 0) scale(${(1 - depth * 0.055).toFixed(3)})`;
           t.el.style.opacity = visible ? String(1 - depth * 0.22) : '0';
           t.el.style.zIndex = String(100 - idx);
           t.surf.hidden = !visible;
@@ -2379,13 +2290,13 @@
       layoutToasts();
     }
 
-    function pushToast(kind) {
+    function pushToast(kind, customTitle, customSub) {
       pulseStageLean();
       const presets = {
-        success: { badge: '✓', title: 'Shader compiled', sub: 'WebGL2 optical pipeline ready at 120Hz', tint: [0.06, 0.20, 0.16, 0.44] },
-        promise: { badge: '◌', title: 'Uploading LUT texture…', sub: 'Generating 9-tap Gaussian mipmap chain', tint: [0.07, 0.14, 0.24, 0.46] },
-        message: { badge: '✉', title: 'Bilal · Liquid Glass UI', sub: '“Every surface refracts what lives behind it.”', tint: [0.10, 0.11, 0.20, 0.46] },
-        warning: { badge: '!', title: 'High chromatic dispersion', sub: 'Split > 2.0× enabled on prism edges', tint: [0.24, 0.08, 0.12, 0.48] },
+        success: { badge: '✓', title: customTitle || 'Spatial mix synced', sub: customSub || 'WebGL2 optical pipeline live at 120Hz', tint: [0.06, 0.22, 0.16, 0.48] },
+        promise: { badge: '◌', title: customTitle || 'Uploading spatial LUT…', sub: customSub || 'Building 9-tap Gaussian mipmap chain', tint: [0.07, 0.14, 0.24, 0.48] },
+        message: { badge: '✉', title: customTitle || 'Liquid Glass UI', sub: customSub || 'Click pile to expand · Swipe right to dismiss', tint: [0.10, 0.11, 0.22, 0.48] },
+        warning: { badge: '!', title: customTitle || 'High dispersion active', sub: customSub || 'Chromatic split boosted on glass edges', tint: [0.24, 0.08, 0.12, 0.50] },
       };
       const p = presets[kind] || presets.success;
 
@@ -2422,12 +2333,10 @@
       activeToasts.unshift(rec);
       if (activeToasts.length > 5) removeToast(activeToasts[activeToasts.length - 1]);
 
-      // Start slightly lower then spring into stack
       el.style.transform = 'translate3d(0, 26px, 0) scale(0.92)';
       el.style.opacity = '0';
       requestAnimationFrame(() => layoutToasts());
 
-      // Async Promise toast morphs into success after 1.4s
       if (kind === 'promise') {
         const badgeEl = el.querySelector('.lg-toast-badge');
         badgeEl.innerHTML = '<span class="spinner-ring" style="width:13px;height:13px;" aria-hidden="true"></span>';
@@ -2436,20 +2345,18 @@
           el.dataset.kind = 'success';
           badgeEl.textContent = '✓';
           el.querySelector('strong').textContent = 'LUT uploaded · 4.2ms';
-          el.querySelector('small').textContent = 'Mipmap chain synced to GPU framebuffer';
-          surf.tint = [0.06, 0.22, 0.16, 0.46];
+          el.querySelector('small').textContent = 'Synced to WebGL2 framebuffer';
+          surf.tint = [0.06, 0.22, 0.16, 0.48];
           surf.pressBoost = 1.0;
           setTimeout(() => { surf.pressBoost = 0; }, 240);
-        }, 1450);
+        }, 1400);
       }
 
-      // Close button
       el.querySelector('.lg-toast-x').addEventListener('click', (e) => {
         e.stopPropagation();
         removeToast(rec);
       });
 
-      // Swipe right to dismiss OR click collapsed pile to expand
       let swiping = false;
       let sx = 0;
       let dx = 0;
@@ -2495,204 +2402,34 @@
       el.addEventListener('pointercancel', finishSwipe);
     }
 
-    if (toastCollapseBtn) {
-      toastCollapseBtn.addEventListener('click', () => {
-        toastExpanded = false;
-        layoutToasts();
-      });
-    }
-    if (toastClearBtn) {
-      toastClearBtn.addEventListener('click', () => {
-        while (activeToasts.length) removeToast(activeToasts[0]);
-      });
-    }
+    if (toastCollapseBtn) toastCollapseBtn.addEventListener('click', () => { toastExpanded = false; layoutToasts(); });
+    if (toastClearBtn) toastClearBtn.addEventListener('click', () => { while (activeToasts.length) removeToast(activeToasts[0]); });
 
-    /* --- 4. Motion Stage Buttons (Toast triggers, Dialog & Optical Sweep) --- */
-    stageEl.querySelectorAll('.lg-motion-btn').forEach((btn) => {
-      const variant = btn.dataset.variant || 'clear';
-      let tint = [1, 1, 1, 0.15];
-      if (variant === 'accent') tint = [0.10, 0.52, 1.0, 0.44];
-      else if (variant === 'destructive') tint = [0.95, 0.22, 0.28, 0.44];
-
-      const surf = stage.register(btn, {
-        preset: 'clear',
-        layer: 1,
-        order: 2,
-        radius: 999,
-        depth: 16,
-        bend: 18,
-        split: 0.46,
-        soft: 0.9,
-        tint,
-        light: [1.5, 0.74, 12],
-        shadow: [8, 16, 0.24],
-      });
-      btn.addEventListener('pointerdown', () => { surf.pressBoost = 1.2; btn.classList.add('is-pressed'); });
-      const up = () => { surf.pressBoost = 0; btn.classList.remove('is-pressed'); };
-      btn.addEventListener('pointerup', up);
-      btn.addEventListener('pointerleave', up);
-
-      if (btn.dataset.toastKind) {
-        btn.addEventListener('click', () => pushToast(btn.dataset.toastKind));
-      }
+    stageEl.querySelectorAll('[data-sp-toast]').forEach((btn) => {
+      btn.addEventListener('click', () => pushToast(btn.dataset.spToast));
     });
 
-    /* --- 5. Optical Sweep Wave Buttons --- */
-    const SWEEP_PRESETS = {
-      blue:    { nextScene: 'prism',   color: [0.18, 0.62, 1.0] },
-      emerald: { nextScene: 'aurora',  color: [0.12, 0.92, 0.66] },
-      amber:   { nextScene: 'ventura', color: [1.0, 0.54, 0.20] },
-    };
-
-    function fireSweepFromEl(el, presetKey) {
-      const p = SWEEP_PRESETS[presetKey] || SWEEP_PRESETS.blue;
-      const sr = stageEl.getBoundingClientRect();
-      const br = el.getBoundingClientRect();
+    /* --- Optical Sweep Scene Switcher inside Spatial OS --- */
+    const spSweepBtns = Array.from(stageEl.querySelectorAll('[data-sp-sweep]'));
+    function sweepSpatialScene(sc, originEl) {
+      spSweepBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spSweep === sc)));
       pulseStageLean();
-      applyMotionSceneUI(p.nextScene);
-      stage.triggerSweep({
-        x: br.left - sr.left + br.width * 0.5,
-        y: br.top - sr.top + br.height * 0.5,
-        color: p.color,
-        nextScene: p.nextScene,
-        duration: 980,
-      });
+      sweepFromElement(stage, stageEl, originEl || stageEl, sc, 960);
     }
-
-    stageEl.querySelectorAll('[data-sweep-preset]').forEach((btn) => {
-      btn.addEventListener('click', () => fireSweepFromEl(btn, btn.dataset.sweepPreset));
-    });
-
-    /* --- 6. Centered Frosted Glass Dialog --- */
-    const dialogEl = document.getElementById('lg-dialog');
-    const dialogBackdrop = document.getElementById('lg-dialog-backdrop');
-    const dialogOpenBtn = document.getElementById('lg-dialog-open');
-    const dialogCancelBtn = document.getElementById('lg-dialog-cancel');
-    const dialogConfirmBtn = document.getElementById('lg-dialog-confirm');
-
-    const dialogSurf = stage.register(dialogEl, {
-      preset: 'frosted',
-      layer: 1,
-      order: 30,
-      radius: 30,
-      curve: 4.0,
-      depth: 32,
-      bend: 28,
-      split: 0.72,
-      zoom: 1.06,
-      soft: 2.35,
-      tint: [0.08, 0.10, 0.18, 0.40],
-      light: [1.6, 0.80, 16],
-      iridescence: 0.45,
-      shadow: [24, 46, 0.52],
-      opacity: 0,
-    });
-    dialogSurf.hidden = true;
-
-    let dialogOpen = false;
-    function setDialog(open) {
-      dialogOpen = open;
-      dialogEl.classList.toggle('is-open', open);
-      dialogBackdrop.classList.toggle('is-open', open);
-      dialogSurf.hidden = !open;
-      dialogSurf.opacity = open ? 1 : 0;
-      if (open && dialogConfirmBtn) dialogConfirmBtn.focus();
-    }
-
-    if (dialogOpenBtn) dialogOpenBtn.addEventListener('click', () => setDialog(true));
-    if (dialogCancelBtn) dialogCancelBtn.addEventListener('click', () => setDialog(false));
-    if (dialogBackdrop) dialogBackdrop.addEventListener('click', () => setDialog(false));
-    if (dialogConfirmBtn) {
-      dialogConfirmBtn.addEventListener('click', () => {
-        setDialog(false);
-        fireSweepFromEl(dialogOpenBtn || stageEl, 'blue');
-        pushToast('success');
-      });
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && dialogOpen) setDialog(false);
-    });
-
-    return stage;
-  }
-
-  /* ========================================================================
-     STAGE 4: SPATIAL MEDIA & CONTROL CENTER (Live Audio Spectrum + Modal Sheet)
-     ======================================================================== */
-  function initSpatialStage() {
-    const stageEl = document.getElementById('spatial-stage');
-    if (!stageEl) return null;
-
-    let isPlaying = true;
-    let trackIdx = 0;
-    let progress = 0.36;
-
-    const TRACKS = [
-      { title: 'Glasshouse Reverie', artist: 'Solstice Ensemble', dur: '4:12', colors: ['#38bdf8', '#818cf8', '#f472b6'] },
-      { title: 'Chromatic Horizon', artist: 'K. Takahashi', dur: '3:48', colors: ['#34d399', '#22d3ee', '#a78bfa'] },
-      { title: 'Ventura Nocturne', artist: 'Pacific Optics', dur: '5:04', colors: ['#fb923c', '#f43f5e', '#facc15'] },
-    ];
-
-    function paintSpatialOverlay(ctx, w, h, t) {
-      // Paint glowing animated frequency waves directly behind the spatial player so the glass refracts them!
-      const tr = TRACKS[trackIdx];
-      const barCount = 34;
-      const areaX = w * 0.44;
-      const areaW = w * 0.52;
-      const baseY = h * 0.42;
-      const bw = areaW / barCount;
-
-      for (let i = 0; i < barCount; i++) {
-        const u = i / (barCount - 1);
-        const envelope = Math.sin(u * Math.PI);
-        const wave = isPlaying
-          ? (0.35 + 0.65 * Math.abs(Math.sin(t * 2.6 + i * 0.42) * Math.cos(t * 1.4 - i * 0.23)))
-          : 0.16;
-        const bh = (28 + 145 * wave) * (0.35 + 0.65 * envelope);
-        const grad = ctx.createLinearGradient(0, baseY - bh * 0.6, 0, baseY + bh * 0.6);
-        grad.addColorStop(0, tr.colors[0]);
-        grad.addColorStop(0.5, tr.colors[1]);
-        grad.addColorStop(1, tr.colors[2]);
-        ctx.fillStyle = grad;
-        ctx.globalAlpha = 0.82;
-        const x = areaX + i * bw + bw * 0.18;
-        ctx.beginPath();
-        ctx.roundRect(x, baseY - bh * 0.5, Math.max(4, bw * 0.58), bh, 6);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      return true;
-    }
-
-    const stage = new Stage(stageEl, {
-      scene: 'prism',
-      dark: true,
-      animated: true,
-      overlayPainter: paintSpatialOverlay,
-    });
-
-    // Register spatial OS glass surfaces
-    stageEl.querySelectorAll('.sp-glass-panel').forEach((el) => {
-      stage.register(el, {
-        preset: 'darkGlass',
-        layer: 0,
-        radius: 28,
-        curve: 4.0,
-        depth: 26,
-        bend: 22,
-        split: 0.45,
-        soft: 1.95,
-        tint: [0.07, 0.09, 0.16, 0.26],
-        light: [1.5, 0.65, 14],
-        iridescence: 0.32,
-        shadow: [16, 30, 0.34],
+    spSweepBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sc = btn.dataset.spSweep;
+        sweepSpatialScene(sc, btn);
+        pushToast('success', `Optical Sweep · ${sc}`, 'Chromatic wave transitioned backdrop');
       });
     });
 
+    /* --- Control Center Tiles & Vertical Capsules --- */
     stageEl.querySelectorAll('.sp-tile').forEach((tile) => {
       const surf = stage.register(tile, {
         preset: 'clear',
         layer: 0,
+        order: 1,
         radius: 22,
         curve: 4.0,
         depth: 20,
@@ -2719,10 +2456,11 @@
         const next = tile.getAttribute('aria-pressed') !== 'true';
         tile.setAttribute('aria-pressed', String(next));
         syncTileTint();
+        const name = tile.dataset.tileName || 'Control';
+        pushToast(next ? 'success' : 'message', `${name} ${next ? 'On' : 'Off'}`, 'Control Center state synced');
       });
     });
 
-    // Vertical Control Center Glass Capsules (Brightness & Volume)
     stageEl.querySelectorAll('.sp-capsule').forEach((cap) => {
       const fill = cap.querySelector('.sp-capsule-fill');
       const pctEl = cap.querySelector('.sp-capsule-pct');
@@ -2730,6 +2468,7 @@
       stage.register(cap, {
         preset: 'clear',
         layer: 0,
+        order: 1,
         radius: 24,
         curve: 4.0,
         depth: 20,
@@ -2753,17 +2492,13 @@
         v = clamp((1 - (e.clientY - r.top) / Math.max(r.height, 1)) * 100, 6, 100);
         renderCap();
       }
-      cap.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        cap.setPointerCapture(e.pointerId);
-        setFromY(e);
-      });
+      cap.addEventListener('pointerdown', (e) => { dragging = true; cap.setPointerCapture(e.pointerId); setFromY(e); });
       cap.addEventListener('pointermove', (e) => { if (dragging) setFromY(e); });
       cap.addEventListener('pointerup', () => { dragging = false; });
       cap.addEventListener('pointercancel', () => { dragging = false; });
     });
 
-    // Music Player controls
+    /* --- Music Player & Playlist --- */
     const titleEl = document.getElementById('sp-track-title');
     const artistEl = document.getElementById('sp-track-artist');
     const playBtn = document.getElementById('sp-play');
@@ -2772,15 +2507,16 @@
     const progBar = document.getElementById('sp-progress');
     const progFill = document.getElementById('sp-progress-fill');
 
-    function syncTrack() {
+    function syncTrack(announce = false) {
       const tr = TRACKS[trackIdx];
       if (titleEl) titleEl.textContent = tr.title;
       if (artistEl) artistEl.textContent = tr.artist;
       stageEl.querySelectorAll('.sp-note-item').forEach((item, i) => {
         item.classList.toggle('is-active', i === trackIdx);
       });
+      if (announce) pushToast('message', `Now Playing · ${tr.title}`, `${tr.artist} · Spatial Lossless`);
     }
-    syncTrack();
+    syncTrack(false);
 
     stageEl.querySelectorAll('.sp-note-item').forEach((item, i) => {
       item.addEventListener('click', () => {
@@ -2788,7 +2524,7 @@
         progress = 0.08;
         isPlaying = true;
         if (playBtn) playBtn.setAttribute('aria-pressed', 'true');
-        syncTrack();
+        syncTrack(true);
       });
     });
 
@@ -2798,8 +2534,8 @@
         playBtn.setAttribute('aria-pressed', String(isPlaying));
       });
     }
-    if (prevBtn) prevBtn.addEventListener('click', () => { trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length; progress = 0.1; syncTrack(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { trackIdx = (trackIdx + 1) % TRACKS.length; progress = 0.1; syncTrack(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length; progress = 0.1; syncTrack(true); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { trackIdx = (trackIdx + 1) % TRACKS.length; progress = 0.1; syncTrack(true); });
 
     if (progBar && progFill) {
       progBar.addEventListener('pointerdown', (e) => {
@@ -2815,46 +2551,214 @@
       }, 150);
     }
 
-    // Layer 1 Modal Sheet Drawer over the Spatial OS stage!
+    /* --- Multi-Layer Glass Search (budding layer droplets -> live Spatial OS actions!) --- */
+    const spSearchWrap = document.getElementById('sp-search-wrap');
+    const spSearchShell = document.getElementById('sp-search-shell');
+    const spSearchInput = document.getElementById('sp-search-input');
+    const spSearchClear = document.getElementById('sp-search-clear');
+    const spSearchResults = document.getElementById('sp-search-results');
+    const spBudBtns = Array.from(stageEl.querySelectorAll('.lg-bud-pill'));
+
+    stage.register(spSearchShell, {
+      preset: 'frosted',
+      layer: 1,
+      order: 2,
+      radius: 20,
+      curve: 3.8,
+      depth: 16,
+      bend: 14,
+      split: 0.28,
+      soft: 2.0,
+      tint: [0.06, 0.08, 0.14, 0.30],
+      light: [1.4, 0.62, 11],
+      shadow: [8, 16, 0.22],
+    });
+    const spBudSurfs = spBudBtns.map((b) => stage.register(b, {
+      preset: 'clear',
+      layer: 1,
+      order: 2,
+      radius: 999,
+      depth: 12,
+      bend: 15,
+      split: 0.40,
+      soft: 0.7,
+      tint: [1, 1, 1, 0.14],
+      light: [1.4, 0.72, 9],
+      shadow: [4, 10, 0.20],
+    }));
+
+    const SP_SEARCH_ITEMS = [
+      { title: 'Glasshouse Reverie', layer: 'Track', note: 'Play Solstice Ensemble', run: () => { trackIdx = 0; progress = 0.08; isPlaying = true; syncTrack(true); } },
+      { title: 'Chromatic Horizon', layer: 'Track', note: 'Play K. Takahashi', run: () => { trackIdx = 1; progress = 0.08; isPlaying = true; syncTrack(true); } },
+      { title: 'Ventura Nocturne', layer: 'Track', note: 'Play Pacific Optics', run: () => { trackIdx = 2; progress = 0.08; isPlaying = true; syncTrack(true); } },
+      { title: 'Sweep to Aurora', layer: 'Sweep', note: 'Optical wave transition', run: () => sweepSpatialScene('aurora', spSearchShell) },
+      { title: 'Sweep to Ventura', layer: 'Sweep', note: 'Warm silk wave', run: () => sweepSpatialScene('ventura', spSearchShell) },
+      { title: 'Sweep to Prism', layer: 'Sweep', note: 'Iridescent prism wave', run: () => sweepSpatialScene('prism', spSearchShell) },
+      { title: 'Open Glass Dialog', layer: 'Action', note: 'Layer-2 modal refraction', run: () => toggleSheet(true) },
+      { title: 'Send Async Toast', layer: 'Action', note: 'Push loading notification', run: () => pushToast('promise') },
+    ];
+
+    let spSearchIdx = 0;
+    function renderSpSearch() {
+      const q = spSearchInput.value.trim().toLowerCase();
+      const expanded = q.length > 0;
+      spSearchWrap.dataset.expanded = String(expanded);
+      spSearchClear.hidden = !expanded;
+      spBudSurfs.forEach((s) => { s.opacity = expanded ? 0 : 1; });
+      if (!expanded) { spSearchResults.innerHTML = ''; return; }
+
+      const hits = SP_SEARCH_ITEMS.filter((it) =>
+        it.title.toLowerCase().includes(q) ||
+        it.layer.toLowerCase().includes(q) ||
+        it.note.toLowerCase().includes(q)
+      ).slice(0, 4);
+
+      spSearchIdx = 0;
+      if (!hits.length) {
+        spSearchResults.innerHTML = '<div class="lg-search-hit"><span>No matching items</span><small>0 hits</small></div>';
+        return;
+      }
+      spSearchResults.innerHTML = hits.map((h, i) => `
+        <button type="button" class="lg-search-hit ${i === 0 ? 'is-active' : ''}" data-hit-idx="${i}">
+          <span><strong>${h.title}</strong> · ${h.note}</span>
+          <small>${h.layer}</small>
+        </button>
+      `).join('');
+      spSearchResults.querySelectorAll('button.lg-search-hit').forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          hits[i].run();
+          spSearchInput.value = '';
+          renderSpSearch();
+        });
+      });
+    }
+
+    spSearchInput.addEventListener('input', renderSpSearch);
+    spSearchInput.addEventListener('keydown', (e) => {
+      const items = Array.from(spSearchResults.querySelectorAll('button.lg-search-hit'));
+      if (e.key === 'Escape') { spSearchInput.value = ''; renderSpSearch(); }
+      else if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        spSearchIdx = (spSearchIdx + 1) % items.length;
+        items.forEach((b, i) => b.classList.toggle('is-active', i === spSearchIdx));
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        spSearchIdx = (spSearchIdx - 1 + items.length) % items.length;
+        items.forEach((b, i) => b.classList.toggle('is-active', i === spSearchIdx));
+      } else if (e.key === 'Enter' && items[spSearchIdx]) {
+        e.preventDefault();
+        items[spSearchIdx].click();
+      }
+    });
+    spSearchClear.addEventListener('click', () => { spSearchInput.value = ''; renderSpSearch(); spSearchInput.focus(); });
+    spBudBtns.forEach((b) => {
+      b.addEventListener('click', () => { spSearchInput.value = b.dataset.spQuery; renderSpSearch(); spSearchInput.focus(); });
+    });
+
+    /* --- Morphing Glass Accordion inside Spatial Studio --- */
+    const accEl = document.getElementById('lg-accordion');
+    const accItems = Array.from(accEl.querySelectorAll('.lg-acc-item'));
+    const accVariantBtn = document.getElementById('lg-acc-variant');
+    const accPrevBtn = document.getElementById('lg-acc-prev');
+    const accNextBtn = document.getElementById('lg-acc-next');
+
+    const accSurfs = accItems.map((item) => stage.register(item, {
+      preset: 'clear',
+      layer: 1,
+      order: 2,
+      curve: 3.8,
+      depth: 16,
+      bend: 16,
+      split: 0.38,
+      soft: 1.35,
+      tint: [1, 1, 1, 0.12],
+      light: [1.5, 0.70, 11],
+      iridescence: 0.30,
+      shadow: [6, 14, 0.22],
+    }));
+
+    let openAccIdx = 0;
+    function setAccOpen(idx) {
+      openAccIdx = clamp(idx, 0, accItems.length - 1);
+      accItems.forEach((item, i) => {
+        const open = i === openAccIdx;
+        item.classList.toggle('is-open', open);
+        item.querySelector('.lg-acc-trigger').setAttribute('aria-expanded', String(open));
+        accSurfs[i].tint = open ? [1, 1, 1, 0.18] : [1, 1, 1, 0.10];
+        accSurfs[i].soft = open ? 1.85 : 1.05;
+      });
+    }
+    setAccOpen(0);
+
+    accItems.forEach((item, i) => item.querySelector('.lg-acc-trigger').addEventListener('click', () => setAccOpen(i)));
+    if (accPrevBtn) accPrevBtn.addEventListener('click', () => setAccOpen((openAccIdx - 1 + accItems.length) % accItems.length));
+    if (accNextBtn) accNextBtn.addEventListener('click', () => setAccOpen((openAccIdx + 1) % accItems.length));
+    if (accVariantBtn) {
+      accVariantBtn.addEventListener('click', () => {
+        const next = accEl.dataset.variant === 'pills' ? 'tiles' : 'pills';
+        accEl.dataset.variant = next;
+        accVariantBtn.textContent = next === 'pills' ? 'Pills' : 'Tiles';
+      });
+    }
+
+    /* --- Layer 1 Centered Frosted Glass Dialog --- */
     const sheetEl = document.getElementById('sp-sheet');
     const sheetBackdrop = document.getElementById('sp-sheet-backdrop');
     const openSheetBtn = document.getElementById('sp-open-sheet');
     const closeSheetBtn = document.getElementById('sp-close-sheet');
+    const confirmSweepBtn = document.getElementById('sp-confirm-sweep');
 
     const sheetSurf = stage.register(sheetEl, {
-      preset: 'clear',
+      preset: 'frosted',
       layer: 1,
+      order: 30,
       radius: 30,
       curve: 4.0,
       depth: 32,
       bend: 28,
       split: 0.72,
       zoom: 1.06,
-      soft: 2.1,
-      tint: [0.08, 0.10, 0.18, 0.34],
+      soft: 2.25,
+      tint: [0.08, 0.10, 0.18, 0.40],
       light: [1.6, 0.78, 16],
-      iridescence: 0.42,
-      shadow: [22, 42, 0.48],
+      iridescence: 0.45,
+      shadow: [24, 44, 0.50],
       opacity: 0,
     });
     sheetSurf.hidden = true;
 
+    let sheetOpen = false;
     function toggleSheet(open) {
+      sheetOpen = open;
       sheetEl.classList.toggle('is-open', open);
       sheetBackdrop.classList.toggle('is-open', open);
       sheetSurf.hidden = !open;
       sheetSurf.opacity = open ? 1 : 0;
+      if (open && confirmSweepBtn) confirmSweepBtn.focus();
     }
 
     if (openSheetBtn) openSheetBtn.addEventListener('click', () => toggleSheet(true));
     if (closeSheetBtn) closeSheetBtn.addEventListener('click', () => toggleSheet(false));
     if (sheetBackdrop) sheetBackdrop.addEventListener('click', () => toggleSheet(false));
+    if (confirmSweepBtn) {
+      confirmSweepBtn.addEventListener('click', () => {
+        toggleSheet(false);
+        const order = ['prism', 'aurora', 'ventura', 'sonoma'];
+        const next = order[(order.indexOf(stage.scene) + 1) % order.length];
+        sweepSpatialScene(next, openSheetBtn || stageEl);
+        pushToast('success', 'Dialog Confirmed', `Optical Sweep transitioned to ${next}`);
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sheetOpen) toggleSheet(false);
+    });
 
     return stage;
   }
 
   /* ========================================================================
      STAGE 5: MAGNETIC LIQUID GLASS DOCK & MORPHING DYNAMIC ISLAND
+     Dock icons now morph the Dynamic Island & fire real Optical Sweeps!
      ======================================================================== */
   function initDockStage() {
     const stageEl = document.getElementById('dock-stage');
@@ -2871,6 +2775,7 @@
     const islandSurf = stage.register(islandEl, {
       preset: 'darkGlass',
       layer: 1,
+      order: 4,
       radius: 40,
       curve: 3.8,
       depth: 22,
@@ -2886,15 +2791,15 @@
 
     const islandModes = document.querySelectorAll('[data-island-mode]');
     const islandViews = islandEl.querySelectorAll('[data-island-view]');
+    function setIslandMode(mode) {
+      islandModes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.islandMode === mode)));
+      islandEl.dataset.mode = mode;
+      islandViews.forEach((v) => { v.hidden = v.dataset.islandView !== mode; });
+      islandSurf.pressBoost = 0.85;
+      setTimeout(() => { islandSurf.pressBoost = 0; }, 240);
+    }
     islandModes.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.dataset.islandMode;
-        islandModes.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        islandEl.dataset.mode = mode;
-        islandViews.forEach((v) => { v.hidden = v.dataset.islandView !== mode; });
-        islandSurf.pressBoost = 0.85;
-        setTimeout(() => { islandSurf.pressBoost = 0; }, 240);
-      });
+      btn.addEventListener('click', () => setIslandMode(btn.dataset.islandMode));
     });
 
     /* --- Magnetic Liquid Glass Dock --- */
@@ -2903,6 +2808,7 @@
     const dockSurf = stage.register(dockEl, {
       preset: 'clear',
       layer: 0,
+      order: 0,
       radius: 28,
       curve: 4.0,
       depth: 24,
@@ -2921,12 +2827,8 @@
     let mouseX = null;
     let lastTime = performance.now();
 
-    dockEl.addEventListener('pointermove', (e) => {
-      mouseX = e.clientX;
-    });
-    dockEl.addEventListener('pointerleave', () => {
-      mouseX = null;
-    });
+    dockEl.addEventListener('pointermove', (e) => { mouseX = e.clientX; });
+    dockEl.addEventListener('pointerleave', () => { mouseX = null; });
 
     dockItems.forEach((item, idx) => {
       item.addEventListener('click', () => {
@@ -2934,6 +2836,12 @@
         item.classList.add('has-dot');
         dockSurf.pressBoost = 0.7;
         setTimeout(() => { dockSurf.pressBoost = 0; }, 180);
+        if (item.dataset.dockIsland) {
+          setIslandMode(item.dataset.dockIsland);
+        }
+        if (item.dataset.dockSweep) {
+          sweepFromElement(stage, stageEl, item, item.dataset.dockSweep, 960);
+        }
       });
     });
 
@@ -3075,8 +2983,6 @@
     initHeroStage();
     initOpticsLab();
     initControlsStage();
-    initKitStage();
-    initMotionStage();
     initSpatialStage();
     initDockStage();
     initAnatomyStage();

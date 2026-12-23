@@ -336,6 +336,19 @@ button { font: inherit; color: inherit; }
 .hero-pill.is-dragging { cursor: grabbing; }
 .hero-pill strong { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; pointer-events: none; }
 .hero-pill small { display: block; font-size: 11px; opacity: 0.72; font-family: var(--font-mono); pointer-events: none; }
+.hero-pill-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.hero-prism-badge {
+  width: 176px;
+  height: 20px;
+  font-size: 10px;
+  opacity: 0.85;
+}
 
 /* Bottom Floating Liquid Glass Toolbar inside Hero */
 .hero-toolbar {
@@ -592,6 +605,27 @@ button { font: inherit; color: inherit; }
   width: 100%;
   accent-color: var(--accent);
   cursor: pointer;
+}
+
+.lab-formula-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lab-formula-row .formula-bar {
+  flex: 1;
+  min-width: 0;
+}
+.lab-copy-btn {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.lab-copy-btn.is-copied {
+  background: #10b981;
+  border-color: #10b981;
+  color: #fff;
 }
 
 .formula-bar {
@@ -985,25 +1019,49 @@ button { font: inherit; color: inherit; }
 }
 .menu-toast.is-visible { opacity: 1; transform: translateY(0); }
 
-/* ---------- Section 04 & 05: Extended Liquid Glass UI Kit ---------- */
-#kit-stage,
-#motion-stage {
-  min-height: 600px;
+/* ---------- Unified Controls & Spatial OS Extended UI Kit ---------- */
+#controls-stage,
+#spatial-stage,
+#dock-stage {
   --kit-dur: 0.42s;
   --kit-ease: cubic-bezier(0.22, 1.32, 0.36, 1);
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
-#kit-stage[data-tempo="quick"],
-#motion-stage[data-tempo="quick"] {
-  --kit-dur: 0.24s;
+#controls-stage[data-tempo="quick"] {
+  --kit-dur: 0.22s;
   --kit-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
-#kit-stage.is-light-scene .controls-grid,
-#motion-stage.is-light-scene .controls-grid {
-  color: #111622;
+#controls-stage[data-tempo="bouncy"] {
+  --kit-dur: 0.48s;
+  --kit-ease: cubic-bezier(0.18, 1.56, 0.32, 1);
 }
-#motion-stage.is-leaning {
+#controls-stage[data-tempo="calm"] {
+  --kit-dur: 0.56s;
+  --kit-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+#controls-stage.is-leaning,
+#spatial-stage.is-leaning {
   transform: scale(0.992);
+}
+
+.lg-btn-row-mix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lg-select-pop-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lg-select-pop-row .lg-select-trigger {
+  flex: 1;
+  min-width: 0;
+}
+.lg-select-pop-row .lg-btn {
+  flex-shrink: 0;
+  height: 46px;
 }
 
 .lg-card-note {
@@ -2133,9 +2191,64 @@ button { font: inherit; color: inherit; }
   }
 }
 
-/* ---------- Section 06: Spatial Media & Control Center ---------- */
+/* ---------- Section 04: Living Spatial Media & Control Center ---------- */
 #spatial-stage {
-  min-height: 540px;
+  min-height: 600px;
+}
+
+.sp-acc-block {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.sp-player-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sp-lossless-badge {
+  width: 118px;
+  height: 22px;
+  font-size: 9.5px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sp-transport-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sp-sweep-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sp-action-bar {
+  border-radius: 20px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sp-bar-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #fff;
+  padding: 7px 12px;
+}
+.sp-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .spatial-grid {
@@ -2345,29 +2458,34 @@ button { font: inherit; color: inherit; }
   font-weight: 600;
 }
 
-/* Layer 1 Liquid Glass Modal Sheet */
+/* Layer 1 Liquid Glass Centered Dialog */
 .sp-sheet-backdrop {
   position: absolute;
   inset: 0;
-  z-index: 18;
-  background: transparent;
+  z-index: 28;
+  background: rgba(5, 8, 16, 0.46);
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.24s ease;
 }
-.sp-sheet-backdrop.is-open { pointer-events: auto; }
+.sp-sheet-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
 
 .sp-sheet {
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: 25;
+  z-index: 30;
   width: min(440px, calc(100% - 36px));
   border-radius: 30px;
   padding: 26px 28px;
   color: #fff;
-  transform: translate(-50%, -44%) scale(0.92);
+  transform: translate(-50%, -44%) scale(0.88);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.32s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.22s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1.38, 0.36, 1), opacity 0.22s ease;
 }
 .sp-sheet.is-open {
   transform: translate(-50%, -50%) scale(1);

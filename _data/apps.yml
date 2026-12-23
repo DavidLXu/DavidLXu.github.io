@@ -90,8 +90,8 @@
   zh_category: 光学交互实验
   description: Explore real-time WebGL2 Liquid Glass with superellipse refraction, 7-tap spectral dispersion, draggable magnifying lenses, 20+ tactile UI controls (Action Button, Slide to Confirm, Date Reel, Accordion, Toast Stack, Optical Sweep), a magnetic dock, and an interactive shader anatomy breakdown.
   zh_description: 用 WebGL2 实时渲染超椭圆折射、7 采样光谱色散与双轴镜面高光。体验可拖拽放大镜片、水滴融合按钮、滑动确认、惯性滚轮、药丸手风琴、堆叠通知、光谱波浪切场、空间媒体控制中心、磁吸 Dock 与光学分层拆解。
-  detail: 8 interactive stages · 20+ controls · WebGL2
-  zh_detail: 八大交互展区 · 20+ 控件 · WebGL2 实时光学
+  detail: 6 interactive stages · 20+ controls · WebGL2
+  zh_detail: 六大联动展区 · 20+ 控件 · WebGL2 实时光学
   url: /apps/liquid-glass/
 
 - id: mono-color
@@ -177,6 +177,31 @@
   detail: 13 progressions · Jazz backing · 中文
   zh_detail: 13 组进行 · 爵士伴奏 · 中文
   url: /apps/guitar-practice/
+
+- id: frankensim-piano
+  group: arts-life-travel
+  title: FrankenSim · Grand Piano
+  zh_title: FrankenSim · 三角钢琴
+  category: Acoustic simulation
+  zh_category: 乐器声学仿真
+  description: Why do C4, E4 and G4 ring when the hammer strikes only C3? The model simulates all 234 strings coupled to one soundboard. Compare the same strike with the upper strings damped and free to vibrate.
+  zh_description: 只弹一下 C3，为什么还能听见 C4、E4 和 G4？模型同时计算 234 根琴弦与音板的耦合振动。对比两次相同的击键，听听这三个音的止音器抬起后，多了哪些余音。
+  detail: 88 keys · 234 strings · EN
+  zh_detail: 88 个琴键 · 234 根琴弦 · 英文
+  url: https://frankensim.org/music/#piano
+
+- id: frankensim-cello
+  group: arts-life-travel
+  title: FrankenSim · Cello
+  zh_title: FrankenSim · 大提琴
+  category: Acoustic simulation
+  zh_category: 乐器声学仿真
+  description: Follow vibrations from the bowed strings through the bridge and body into the air. Switch between wood and 14-karat gold at the same point in Bach’s Prelude and compare the sound pressure and spectrum.
+  zh_description: 弓毛带动琴弦后，振动如何经琴马传到琴身，变成空气中的声波？在巴赫前奏曲的同一处切换木质与 14K 金大提琴，听辨音色差异，再对照声压图和频谱。
+  detail: Explore the simulation
+  zh_detail: 体验声学仿真
+  url: https://frankensim.org/cello/
+  video_url: https://x.com/doodlestein/status/2133925414728876211/video/1
 
 - id: geometry-and-design
   group: arts-life-travel
