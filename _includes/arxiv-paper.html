@@ -1,0 +1,22 @@
+{% assign abstract = 'https://arxiv.org/abs/' | append: include.arxiv -%}
+{% assign pdf = 'https://arxiv.org/pdf/' | append: include.arxiv -%}
+<article style="min-width: 0; border: 1px solid #dde3ea; border-radius: 12px; padding: 0.9rem 1rem;">
+  <div style="display: inline-block; font-size: 0.76rem; padding: 0.12rem 0.5rem; border-radius: 999px; background: #eef2f7; margin-bottom: 0.45rem;">arXiv</div>
+  <h3 style="margin: 0 0 0.35rem; font-size: 1.04rem;">{{ include.title | escape }}</h3>
+  <p style="margin: 0 0 0.55rem; font-size: 0.92rem;">{{ include.authors | escape | replace: 'Lixin Xu', '<strong>Lixin Xu</strong>' }}</p>
+  <a href="{{ include.website | default: pdf }}" style="display: block; margin-bottom: 0.6rem;">
+    <img src="{{ '/images/publications/' | append: include.image | append: '.webp' | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" decoding="async" style="display: block; margin: auto; max-width: 100%; max-height: 240px; height: auto; object-fit: contain; border-radius: 8px;" />
+  </a>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+    {% if include.website %}
+    <a href="{{ include.website }}" style="padding: 4px 10px; border-radius: 999px; background: #e8eefc; color: #2a4f93; text-decoration: none; font-size: 0.82rem; line-height: 1.2;">Website</a>
+    {% endif %}
+    {% if include.code %}
+    <a href="{{ include.code }}" style="padding: 4px 10px; border-radius: 999px; background: #e7f5ed; color: #1f6f50; text-decoration: none; font-size: 0.82rem; line-height: 1.2;">Code</a>
+    {% endif %}
+    <a href="{{ abstract }}" style="padding: 4px 10px; border-radius: 999px; background: #f4f1ff; color: #5b4b8a; text-decoration: none; font-size: 0.82rem; line-height: 1.2; border: 1px solid #e4dcff;">arXiv</a>
+    {% unless include.website %}
+    <a href="{{ pdf }}" style="padding: 4px 10px; border-radius: 999px; background: #e8eefc; color: #2a4f93; text-decoration: none; font-size: 0.82rem; line-height: 1.2;">PDF</a>
+    {% endunless %}
+  </div>
+</article>
