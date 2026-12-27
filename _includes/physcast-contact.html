@@ -1,0 +1,124 @@
+{% comment %}
+  MOVi-S, simulation_00, physicalvision/physcast @ d8d9ef32be3591414d234e6d52f435bac897bdc8.
+  Each sample (mm, 50 Hz from t=0) contains the signed separation for ground_truth,
+  physcast and rigidformer, then the two PhysCast center errors against ground_truth.
+  Separation = 1000 * norm(positions[3] - positions[8]) - 200, using all three axes.
+{% endcomment %}
+{% capture pc_trace %}
+  38.043031,38.043031,38.043031,0.000000,0.000000 19.177307,33.722286,19.177307,4.984525,11.317225 0.407715,30.499651,0.591180,13.755827,17.319669
+  -0.135452,25.322534,-4.604362,12.971302,14.736057 4.577432,17.401774,-3.031369,8.314199,10.465855 9.398238,6.688229,1.588662,5.195642,11.039082
+  14.319416,-5.277672,6.849152,9.848022,17.697817 19.334421,-16.449594,12.242913,16.994335,24.883923 24.436888,-25.997676,17.730107,24.548617,29.811081
+  29.620894,-34.114897,23.292670,32.754163,32.831498 34.881203,-41.109638,28.923899,41.347529,35.639521 40.212824,-46.805948,34.617312,48.991525,39.399330
+  45.611296,-49.994628,40.373242,53.894879,44.107716 51.072135,-47.482572,46.186874,54.837754,48.052816 56.591173,-35.848382,52.050324,52.352166,48.505921
+  62.164940,-18.522863,57.984384,48.970130,45.788046 67.789931,-8.072738,63.779396,45.084242,42.621982 59.932354,-10.334755,50.257697,39.807771,41.432583
+  46.948115,-2.787431,41.985166,33.103724,29.055662 51.076842,19.579519,46.900740,19.223472,18.478154 53.730179,37.505942,49.735480,11.446569,10.388329
+  56.652059,51.437684,52.764434,6.931467,4.470805 59.833427,62.381965,55.984751,4.306922,7.869355 63.264875,70.826057,59.388283,2.013671,14.680491
+  66.936753,77.195039,62.967509,8.895109,17.387074 70.415918,81.879190,66.560812,15.832198,15.434217 73.011888,85.255894,69.808283,12.132568,9.940200
+  76.115304,87.683283,73.148845,11.079173,8.641924 79.250904,89.484540,76.481166,9.281841,6.250461 82.386779,90.933419,79.805319,7.742330,4.921926
+  85.495011,92.244287,83.108772,6.340759,3.675555 88.581302,93.570668,86.393859,5.135634,2.674264 91.643782,95.011020,89.660144,4.195155,1.978443
+  94.682426,96.619779,92.908899,3.571692,1.679904 97.697009,98.421239,96.139173,3.268823,1.747282 100.687488,100.420858,99.351324,3.224274,1.988703
+  103.653729,102.611976,102.544407,3.326409,2.245880 106.595676,104.981487,105.718426,3.475201,2.447736 109.513156,107.511702,108.872417,3.612400,2.570500
+  112.406038,110.181237,112.006956,3.710787,2.613573 115.274394,112.965632,115.121497,3.763376,2.589502 118.117982,115.839930,118.216680,3.767909,2.519174
+  120.936782,118.778573,121.292603,3.730253,2.429572 123.730632,121.756561,124.349604,3.657506,2.350807 126.499648,124.752147,127.387951,3.558362,2.311442
+  129.243570,127.746033,130.407422,3.442122,2.331749 131.962818,130.723614,133.408454,3.313621,2.417542 134.673596,133.673845,136.400991,3.175833,2.564799
+  137.386639,136.589933,139.391591,3.034830,2.762857 140.102159,139.469023,142.379899,2.895609,2.998785 142.820095,142.310258,145.365882,2.762223,3.249683
+  145.540392,145.116314,148.349580,2.639431,3.501001 148.262993,147.890916,151.330834,2.516321,3.739534 150.987845,150.639692,154.309917,2.397953,3.953005
+  153.714897,153.367902,157.287179,2.283772,4.156318 156.444097,156.082050,160.262413,2.174295,4.336152 159.175396,158.787573,163.234883,2.072014,4.489194
+  161.908748,161.490893,166.204871,1.973863,4.611646 164.644106,164.196409,169.172136,1.869910,4.698232 167.381425,166.908869,172.135024,1.765577,4.752252
+  170.120662,169.631387,175.094470,1.661249,4.784397 172.861773,172.367221,178.050283,1.559556,4.788804 175.604720,175.118288,181.002600,1.465395,4.765118
+  178.349460,177.885466,183.951202,1.363289,4.712440 181.095957,180.669714,186.895698,1.257866,4.626671 183.844171,183.470210,189.835672,1.150878,4.527321
+  186.594067,186.287307,192.770735,1.044045,4.410474 189.345608,189.118989,195.700331,0.941620,4.276360 192.098760,191.964415,198.624738,0.843211,4.124927
+  194.853490,194.822715,201.543752,0.738667,3.953004 197.609764,197.691124,204.456997,0.640259,3.763838 200.367551,200.569132,207.365277,0.558774,3.572305
+  203.126820,203.455333,210.269277,0.511514,3.371863 205.887540,206.347911,213.167865,0.516591,3.162814 208.649682,209.246112,216.060817,0.570021,2.944067
+  211.413217,212.148843,218.947726,0.668171,2.713126 214.178118,215.055250,221.829181,0.799532,2.487653 216.944357,217.964798,224.706276,0.951781,2.272088
+  219.711908,220.876356,227.579487,1.115762,2.070716 222.480745,223.789657,230.448603,1.284295,1.893959 225.250843,226.703056,233.313338,1.457724,1.755467
+  228.022177,229.615167,236.174471,1.630477,1.675073 230.794724,232.524521,239.032621,1.800255,1.676894 233.568460,235.427662,241.888414,1.963337,1.757104
+  236.343363,238.320688,244.742614,2.115926,1.904852 239.119410,241.197942,247.595328,2.260718,2.100484 241.896581,244.051606,250.446696,2.398035,2.323690
+  244.674853,246.870447,253.296789,2.525371,2.549252 247.454207,249.641999,256.146636,2.641601,2.755226 250.234622,252.349768,258.996198,2.744312,2.925337
+  253.016079,254.976340,261.845431,2.831448,3.050438 255.798558,257.504877,264.694547,2.911751,3.132717 258.582042,259.922161,267.543684,2.979283,3.190558
+  261.366512,262.226549,270.392479,3.033363,3.241911 264.151950,264.427116,273.239820,3.075184,3.333821 266.938338,266.549412,276.086628,3.108648,3.497058
+  269.725661,268.632959,278.933067,3.154708,3.737230 272.513901,270.722947,281.778794,3.241656,4.034899 275.303043,272.860919,284.624077,3.396267,4.349653
+  278.093070,275.080437,287.468788,3.644010,4.659092 280.883967,277.401889,290.313937,4.000155,4.973803
+{% endcapture %}
+{% assign pc_rows = pc_trace | split: ' ' %}
+{% assign pc_start = pc_rows[12] | split: ',' %}
+{% assign pc_labels = 'Reference,PhysCast,RigidFormer' | split: ',' %}
+{% if include.lang == 'zh' %}{% assign pc_labels = '参考仿真,PhysCast,RigidFormer' | split: ',' %}{% endif %}
+<figure markdown="0" lang="{{ include.lang }}" data-physcast="{{ pc_trace | strip }}" style="display:block;margin:1.5em 0;font-variant-numeric:tabular-nums">
+  <figcaption style="color:inherit;font-size:.86em;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3em 1em">
+    <b>MOVi-S · {% if include.lang == 'zh' %}示例 1 · 球面间隙{% else %}Example 1 · Surface gap{% endif %}</b>
+    <span>{% if include.lang == 'zh' %}第 <b data-frame="">12</b> 帧{% else %}Frame <b data-frame="">12</b>{% endif %} · <b data-time="">0.24</b> s</span>
+  </figcaption>
+  {% for label in pc_labels %}
+  {% assign pc_gap = pc_start[forloop.index0] | plus: 0.0 %}
+  {% assign pc_offset = pc_gap | plus: 200 | divided_by: 2.0 %}
+  <div data-pair="" style="display:grid;grid-template-columns:1fr 46% 1fr;align-items:center;padding:.35em 0;border-bottom:1px solid rgba(128,128,128,.25);font-size:clamp(12px,3.4vw,16px)">
+    <b>{{ label }}</b>
+    <svg viewBox="0 0 710 212" width="100%" style="display:block" aria-hidden="true">
+      <path d="M8 106H702" stroke="currentColor" stroke-width="2" stroke-dasharray="8 9" opacity=".32"/>
+      <g font-size="54" font-weight="bold" fill="currentColor" text-anchor="middle">
+        <g data-ball="4" transform="translate({{ 355 | minus: pc_offset }} 106)">
+          <circle r="100" stroke="#128479" stroke-width="5" fill="#128479" fill-opacity=".26"/>
+          <text y="19">4</text>
+        </g>
+        <g data-ball="9" transform="translate({{ 355 | plus: pc_offset }} 106)">
+          <circle r="100" stroke="#c36521" stroke-width="5" fill="#c36521" fill-opacity=".26"/>
+          <text y="19">9</text>
+        </g>
+      </g>
+    </svg>
+    <b data-gap="" style="text-align:right;white-space:nowrap">{% if pc_gap < 0 %}−{% else %}+{% endif %}{{ pc_gap | abs | round: 2 }} mm</b>
+  </div>
+  {% endfor %}
+  <div style="font-size:.84em;margin:.65em 0;display:flex;flex-wrap:wrap;gap:.2em 1.2em">
+    <span>{% if include.lang == 'zh' %}PhysCast 球心位置误差{% else %}PhysCast center errors{% endif %}</span>
+    <span>{% if include.lang == 'zh' %}球 4{% else %}Obj 4{% endif %} · <b data-error="4">{{ pc_start[3] | round: 2 }} mm</b></span>
+    <span>{% if include.lang == 'zh' %}球 9{% else %}Obj 9{% endif %} · <b data-error="9">{{ pc_start[4] | round: 2 }} mm</b></span>
+  </div>
+  <div data-controls="" style="display:none">
+    <input type="range" min="0" max="100" step="1" value="12" aria-label="{% if include.lang == 'zh' %}仿真帧{% else %}Simulation frame{% endif %}" style="display:block;margin:0;padding:0;width:100%;height:1.8em;accent-color:#128479;cursor:pointer;box-shadow:none;border:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:.5em;font-size:.84em">
+      <span>0 s</span>
+      {% assign pc_frames = '3,12,100' | split: ',' %}
+      {% for frame in pc_frames %}
+      <button type="button" data-jump="{{ frame }}" style="font:inherit;color:inherit;background:transparent;border:1px solid;border-radius:.4em;padding:.3em .55em;cursor:pointer">{% if include.lang == 'zh' %}第 {{ frame }} 帧{% else %}Frame {{ frame }}{% endif %}</button>
+      {% endfor %}
+      <span>2 s</span>
+    </div>
+  </div>
+  <script>
+    (function (figure) {
+      const samples = figure.dataset.physcast.trim().split(/\s+/).map(row => row.split(',').map(Number));
+      const mm = value => value.toFixed(2) + ' mm';
+      function show(chart, index) {
+        const sample = samples[index];
+        const seconds = (index / 50).toFixed(2);
+        const slider = chart.querySelector('input');
+        slider.value = index;
+        chart.querySelector('[data-frame]').textContent = index;
+        chart.querySelector('[data-time]').textContent = seconds;
+        chart.querySelectorAll('[data-pair]').forEach((row, i) => {
+          const gap = sample[i];
+          const offset = (200 + gap) / 2;
+          row.querySelector('[data-ball="4"]').setAttribute('transform', 'translate(' + (355 - offset) + ' 106)');
+          row.querySelector('[data-ball="9"]').setAttribute('transform', 'translate(' + (355 + offset) + ' 106)');
+          row.querySelector('[data-gap]').textContent = (gap < 0 ? '−' : '+') + mm(Math.abs(gap));
+        });
+        chart.querySelector('[data-error="4"]').textContent = mm(sample[3]);
+        chart.querySelector('[data-error="9"]').textContent = mm(sample[4]);
+        const time = chart.lang === 'zh' ? '第 ' + index + ' 帧，' + seconds + ' 秒' : 'Frame ' + index + ', ' + seconds + ' seconds';
+        slider.setAttribute('aria-valuetext', time + ', ' + Array.from(chart.querySelectorAll('[data-pair]'), row => row.firstElementChild.textContent + ' ' + row.lastElementChild.textContent).join(', '));
+      }
+      function seek(index) {
+        document.querySelectorAll('[data-physcast]').forEach(chart => show(chart, index));
+      }
+      const slider = figure.querySelector('input');
+      slider.addEventListener('input', () => seek(slider.valueAsNumber));
+      figure.querySelectorAll('[data-jump]').forEach(button => {
+        button.addEventListener('click', () => seek(Number(button.dataset.jump)));
+      });
+      show(figure, slider.valueAsNumber);
+      figure.querySelector('[data-controls]').style.display = 'block';
+    })(document.currentScript.closest('figure'));
+  </script>
+</figure>

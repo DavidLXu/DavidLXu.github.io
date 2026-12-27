@@ -252,3 +252,7 @@
   facets:
     task: [grasp, manipulation, assembly]
   reason: "Sections 3–5 cover object-centric grasp design, bimanual manipulation including can placement and hammer use, and jigsaw assembly on Bench2Dex."
+/posts/2026/12/physcast-paper-notes/:
+  facets:
+    task: [locomotion, manipulation]
+  reason: "Table 3 and Appendix A.2 evaluate simulated SOMA humanoid locomotion and five Franka Panda manipulation tasks, including opening a drawer and emptying a dishwasher."
