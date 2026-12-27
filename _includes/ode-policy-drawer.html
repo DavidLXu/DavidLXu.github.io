@@ -1,0 +1,93 @@
+{% comment %}
+  LIBERO-Goal, open_the_middle_drawer_of_the_cabinet_demo.hdf5, data/demo_0.
+  Source revision f13aa24a3da8c43c7225569f28c562979fa0e35a (yifengzhu-hf/LIBERO-datasets).
+  (Measured, target) in mm for steps 72 through 136. Measured = 1000 * obs/ee_pos[:, 2].
+  Target = measured + 50 * clip(actions[:, 2], -1, 1), at issue time, before the training shift.
+{% endcomment %}
+{% capture ode_trace %}
+  1079.035542,1065.240899 1075.991060,1063.803560 1072.940452,1060.485095 1069.860717,1057.271432 1066.688022,1053.161236
+  1063.103910,1046.898553 1059.131107,1042.122179 1054.757347,1036.007347 1050.017685,1030.330185 1045.017872,1024.526801
+  1039.711613,1017.747327 1034.383375,1012.017304 1032.388233,1009.888233 1032.410789,1008.973289 1032.378909,1008.271766
+  1032.336585,1004.881228 1032.286987,1001.617344 1032.227403,992.718475 1032.156374,989.299231 1032.081185,985.206185
+  1032.009120,985.134120 1031.954248,985.079248 1031.920972,985.045972 1031.905107,985.030107 1031.918039,985.043039
+  1031.965723,985.090723 1032.022796,985.147796 1032.059243,985.184243 1032.090326,985.215326 1032.102488,985.227488
+  1032.125435,985.250435 1032.180052,985.305052 1032.313068,985.438068 1032.514607,985.639607 1032.731655,985.856655
+  1032.964937,987.161365 1033.234290,989.305719 1033.531007,990.138150 1033.839068,991.115854 1034.150768,992.231125
+  1034.457282,992.939425 1034.745931,993.629860 1035.007107,994.024964 1035.243157,994.394942 1035.456683,994.876326
+  1035.650077,995.471505 1035.820522,995.909808 1035.959190,995.914547 1036.039239,995.324953 1036.036878,995.590450
+  1035.975877,996.600877 1035.874038,997.570466 1035.732507,999.839650 1035.634460,1006.571960 1035.574487,1007.315558
+  1035.507014,1007.783799 1035.452253,1009.737968 1035.988086,1011.077372 1036.752909,1011.306481 1036.866597,1010.750525
+  1036.676121,1010.560050 1036.528029,1010.144100 1034.916694,1008.666694 1029.570484,1003.320484 1023.494156,999.654870
+{% endcapture %}
+{% assign ode_rows = ode_trace | split: ' ' %}
+<figure markdown="0" lang="{{ include.lang }}" data-ode-drawer="{{ ode_trace | strip }}" data-previous="1068.669402" style="display:block;margin:1.5em 0;font-variant-numeric:tabular-nums">
+  <figcaption style="color:inherit;font-size:.88em">
+    {% if include.lang == 'zh' %}LIBERO-Goal · 打开中层抽屉 · 末端高度（毫米）{% else %}LIBERO-Goal · Opening the middle drawer · End-effector height (mm){% endif %}
+  </figcaption>
+  <div style="display:flex;flex-wrap:wrap;gap:.2em 1.5em;font-size:.86em">
+    <span><i style="display:inline-block;vertical-align:middle;width:1.6em;border-top:3px solid #128479"></i> {% if include.lang == 'zh' %}实测高度{% else %}Measured{% endif %} <b data-measured="">1032.313 mm</b></span>
+    <span><i style="display:inline-block;vertical-align:middle;width:1.6em;border-top:3px dashed #c36521"></i> {% if include.lang == 'zh' %}目标高度{% else %}Target{% endif %} <b data-target="">985.438 mm</b></span>
+  </div>
+  <svg viewBox="0 0 600 284" width="100%" style="display:block" aria-hidden="true">
+    <path d="M62 24H574M62 68H574M62 112H574M62 156H574M62 200H574M62 244H574 M62 24V244M126 24V244M190 24V244M254 24V244M318 24V244M382 24V244M446 24V244M510 24V244M574 24V244" stroke="currentColor" opacity=".16" fill="none"/>
+    <g fill="currentColor" font-size="19" text-anchor="end">
+      <text x="52" y="30">1080</text><text x="52" y="74">1060</text><text x="52" y="118">1040</text>
+      <text x="52" y="162">1020</text><text x="52" y="206">1000</text><text x="52" y="250">980</text>
+    </g>
+    <g fill="currentColor" font-size="19" text-anchor="middle">
+      <text x="62" y="274">72</text><text x="126" y="274">80</text><text x="190" y="274">88</text>
+      <text x="254" y="274">96</text><text x="318" y="274">104</text><text x="382" y="274">112</text>
+      <text x="446" y="274">120</text><text x="510" y="274">128</text><text x="574" y="274">136</text>
+    </g>
+    {% comment %}Each step spans 8 units horizontally. Heights from 1080 to 980 mm map to y = 24 to 244.{% endcomment %}
+    <g fill="none" stroke-width="3" stroke-linejoin="round">
+      {% for series in (0..1) %}
+      <polyline {% if series == 0 %}stroke="#128479"{% else %}stroke="#c36521" stroke-dasharray="8 5"{% endif %} points="
+        {% for row in ode_rows %}{% assign pair = row | split: ',' %}{{ forloop.index0 | times: 8 | plus: 62 }},{{ pair[series] | times: -2.2 | plus: 2400 | round: 2 }} {% endfor %}"/>
+      {% endfor %}
+    </g>
+    <g data-cursor="" transform="translate(318 0)">
+      <path d="M0 17V249" stroke="currentColor" opacity=".55" stroke-width="1.5"/>
+      <circle cy="128.91" r="6.5" fill="#128479" stroke="white" stroke-width="2"/>
+      <circle cy="232.04" r="6.5" fill="#c36521" stroke="white" stroke-width="2"/>
+    </g>
+  </svg>
+  <input id="ode-step-{{ include.lang }}" type="range" min="72" max="136" step="1" value="104" style="display:none;width:85.333%;margin:0 0 .4em 10.333%;padding:0;height:1.8em;box-shadow:none;border:0;background:transparent;accent-color:#128479">
+  <label for="ode-step-{{ include.lang }}" style="font-size:.86em">
+    {% if include.lang == 'zh' %}控制步{% else %}Control step{% endif %} <b data-step="">104</b> · {% if include.lang == 'zh' %}上一步的目标{% else %}Previous target{% endif %} <b data-previous-target="">985.305 mm</b>
+  </label>
+  <output for="ode-step-{{ include.lang }}" style="display:grid;grid-template-columns:1fr 1fr;gap:.5em;border-top:1px solid var(--global-border-color);padding-top:.55em;font-size:.9em">
+    <span>{% if include.lang == 'zh' %}目标相对上一步的变化{% else %}Change in target{% endif %}<br><strong data-change="">+0.133 mm</strong></span>
+    <span>{% if include.lang == 'zh' %}目标减去实测高度{% else %}Target minus measured{% endif %}<br><strong data-error="">−46.875 mm</strong></span>
+  </output>
+  <script>
+    (function (figure) {
+      const slider = figure.querySelector('input');
+      const samples = figure.dataset.odeDrawer.trim().split(/\s+/).map(pair => pair.split(',').map(Number));
+      const mm = n => n.toFixed(3) + ' mm';
+      const signed = n => (n < 0 ? '−' : '+') + mm(Math.abs(n));
+      function show(chart, step) {
+        const i = step - Number(slider.min);
+        const [height, target] = samples[i];
+        const previous = i ? samples[i - 1][1] : Number(figure.dataset.previous);
+        const cursor = chart.querySelector('[data-cursor]');
+        cursor.setAttribute('transform', 'translate(' + (62 + 8 * i) + ' 0)');
+        const dots = cursor.querySelectorAll('circle');
+        dots[0].setAttribute('cy', 24 + (1080 - height) * 2.2);
+        dots[1].setAttribute('cy', 24 + (1080 - target) * 2.2);
+        chart.querySelector('input').value = step;
+        chart.querySelector('[data-step]').textContent = step;
+        chart.querySelector('[data-measured]').textContent = mm(height);
+        chart.querySelector('[data-target]').textContent = mm(target);
+        chart.querySelector('[data-previous-target]').textContent = mm(previous);
+        chart.querySelector('[data-change]').textContent = signed(target - previous);
+        chart.querySelector('[data-error]').textContent = signed(target - height);
+      }
+      slider.addEventListener('input', () => {
+        document.querySelectorAll('[data-ode-drawer]').forEach(chart => show(chart, slider.valueAsNumber));
+      });
+      show(figure, slider.valueAsNumber);
+      slider.style.display = 'block';
+    })(document.currentScript.closest('figure'));
+  </script>
+</figure>
